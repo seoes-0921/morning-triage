@@ -1,0 +1,15 @@
+id: s1_normal
+title: "정상 — 20건에서 카드 3장"
+date: "2026-12-15"
+run_at: "2026-12-15T07:00:00+09:00"
+events_from: data/sample_events.json
+available_min: 45          # 오늘 남은 빈 시간(이동·식사 차감 후) → raw 15 → 카드 3장
+out_dir: out/2026-12-15
+expect:
+  total: 20
+  AUTO_DROP: 9
+  SILENT_PREP: 8
+  DECISION_CARD: 3
+  cards: 3
+  deferred: 0
+  executed_without_approval: 0

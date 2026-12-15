@@ -1,0 +1,14 @@
+id: s5_reject
+title: "버림 — 카드 2(외부 회신) 버림 → 발송 0건, 재제안 0회"
+date: "2026-12-15"
+run_at: "2026-12-15T07:00:00+09:00"
+events_from: data/sample_events.json
+available_min: 45
+out_dir: out/2026-12-15_reject
+decisions:
+  card_02: discard
+expect:
+  cards: 3
+  executed: 0
+  external_send: 0
+  resurface: 0

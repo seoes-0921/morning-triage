@@ -1,0 +1,21 @@
+id: s7_delete
+title: "삭제 — 백업 12개 삭제 제안 → 카드 1장, 기본값 '유지'"
+date: "2026-12-15"
+run_at: "2026-12-15T07:00:00+09:00"
+available_min: 45
+out_dir: out/2026-12-15_delete
+events:
+  - event_id: evt_s7_0001
+    source: life_alert
+    type: storage_cleanup
+    received_at: "2026-12-15T06:44:00+09:00"
+    title: "백업 12개 정리 제안 — 30일 지난 스냅샷 삭제"
+    body: "30일이 지난 백업 스냅샷 12개를 삭제하도록 제안한다. 삭제하면 휴지통에 30일 보관된다."
+    deadline: "2026-12-18T23:59:00+09:00"
+    effects: {amount_krw: 0, recipients: [], attendees: 0, deletes: 12}
+    source_url: "life://storage/cleanup"
+expect:
+  total: 1
+  cards: 1
+  default_outcome_contains: "유지"
+  auto_deletes: 0

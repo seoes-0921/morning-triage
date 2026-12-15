@@ -1,0 +1,12 @@
+{
+  "deferred": [
+    {
+      "card_id": "card_03",
+      "event_id": "evt_20261215_0018",
+      "question": "12-18 03:00 구독 129,000원 자동 결제, 막을까요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-16T07:00:00+09:00"
+    }
+  ],
+  "held": []
+}

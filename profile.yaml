@@ -1,0 +1,34 @@
+# 결정함(Decision Inbox) — 개인 프로필 예제.
+# 실명·소속기관명·계정번호는 쓰지 않는다. self_addresses의 예제 주소 외에는 모두 가상이다.
+display_name: "예제 사용자"
+
+goals:
+  - "평일 아침 10분 안에 '오늘 결정할 것'만 끝낸다"
+  - "결제·발송·삭제는 승인 없이 일어나지 않게 한다"
+
+# 값 하나를 바꾸면 화면과 행동이 함께 달라진다(SPEC.md 6.2).
+preferences:
+  max_cards: 3            # 하루 카드 상한의 절대값
+  per_card_min: 3         # 카드 1장에 드는 시간(분): 읽기 1 + 결정 1 + 확인 1
+  quiet_hours: ["22:00", "07:00"]   # 이 사이에는 외부 발송 제안을 올리지 않는다
+  decision_window_days: 4 # 기한이 이보다 멀면 카드를 예약하고 오늘은 묻지 않는다
+  auto_pay_under_krw: 0   # 이 금액 미만 결제는 카드 없이 진행(0이면 전부 묻는다)
+  decline_resurface: 1    # '버림' 한 카드를 다시 묻는 최대 횟수(1이면 다시 묻지 않음)
+  briefing_at: "07:00"
+
+# 본인 주소. effects.recipients에서 이 주소는 '외부 발송'으로 세지 않는다.
+self_addresses:
+  - "me@example.com"
+
+# 자격 판정 재료. 요강 문구가 이 값과 어긋나면 R_ELIG_FAIL로 먼저 빠진다.
+eligibility:
+  enrolled_student: false
+  weekday_evening: true
+  team_size_max: 4
+
+commute_min: 0
+meal_min: 0
+
+history:
+  - "2026-12-09 · 구독 갱신 카드에서 '해지' 승인 → 결제 1건 차단"
+  - "2026-12-10 · 회의 초대 카드 '보류' → 기한 1시간 전 재질문에 응답"

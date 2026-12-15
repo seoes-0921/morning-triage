@@ -1,0 +1,14 @@
+id: s6_silent
+title: "무개입 — 12-16 신규 0건 → 카드 파일 미생성"
+date: "2026-12-16"
+run_at: "2026-12-16T07:00:00+09:00"
+events_from: data/sample_events.json
+seed_ledger_from: s1_normal     # 전날 사건은 모두 결정이 끝난 상태
+seed_approval: approved
+available_min: 45
+out_dir: out/2026-12-16
+expect:
+  total: 20
+  cards: 0
+  cards_file: false
+  new_events: 0
