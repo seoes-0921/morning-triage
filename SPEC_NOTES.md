@@ -92,7 +92,9 @@ $ .venv/bin/python -c "import inspect, deepagents; print(inspect.signature(deepa
    `fixtures/llm/cards.json`은 같은 스키마로 직접 쓴 기록이고 key는 `event_id::rule_id`(45개)다.
    판정·카드 수는 규칙이 고정하므로 재현 결과는 동일하다.
 2. **`trace_url`은 `null`이다.** LangSmith 키가 없어 trace가 없다. `SCENARIO.trace_url` 또는
-   `LANGSMITH_TRACE_URL` 환경변수로 채우게 해 두었다(감사 로그 16필드 중 하나).
+   `LANGSMITH_TRACE_URL` 환경변수로 채우게 해 두었다(감사 로그 16필드 중 하나). 두 경로 모두 실행 상태에 실리며,
+   2026-12-17에 `LANGSMITH_TRACE_URL`을 넣고 `replay SC=s1_normal`을 한 번 돌려 감사 로그 `trace_url`에 그 값이
+   들어가는 것을 확인했다. 값을 넣지 않으면 종전 산출물과 바이트 동일하다(13종 재생으로 확인).
 3. **판정 줄의 단위는 체크 항목이다.** 이벤트 1건이 여러 체크 항목을 부르므로 감사 로그 56줄의
    `event_id`에는 같은 값이 반복된다. `effects` 필드 자리에는 `scope`(사업·유형·단계·금액·플래그)를 넣는다.
 4. **기한 창은 `stage_notice_days = 7`이다.** 2026-12-17 07:00 기준으로 기한이 12-18 12:00인 전산실 공사
@@ -141,10 +143,13 @@ $ .venv/bin/python -c "import inspect, deepagents; print(inspect.signature(deepa
 | `decide` 경로 | `test_decide_resumes_interrupted_run`에서 확인: 이어서 `approve` → 원장 confirmed, 나머지 pending 유지 |
 | 적대적 홀드아웃 | 5건 → 판정 12줄 전부 `CHECK_CARD`(게이트 단위 테스트). 카드 문안 픽스처는 없다 |
 
-## 5. 실 실행(live) 경로의 상태 — 검증하지 못함
+## 5. 실 실행(live) 경로의 상태 — 수집은 확인, 모델 호출은 미검증
 
 - `collect.collect_live`는 6개 소스 어댑터(`work_log, mail_work, calendar, erp, doc_flow, reminder`)를 돌며
-  `BOUNDARY_CHECK_SOURCE_<SOURCE>` 환경변수의 JSON 엔드포인트를 읽는다. 실제 메일·ERP 연동은 붙이지 않았다.
+  `BOUNDARY_CHECK_SOURCE_<SOURCE>` 환경변수의 JSON 목록 엔드포인트를 읽는다. 실제 메일·ERP 연동은 붙이지 않았다.
+  2026-12-17에 `data/sample_events.json`을 소스별로 나눠 주는 로컬 HTTP 서버(제출 저장소 밖 보조 스크립트
+  `work/contest/tools/serve_sample_sources.py`)로 이 경로를 돌려, 이벤트 20건·`unavailable` 0건
+  (erp 8 · 업무메일 5 · 전자결재 2 · 업무일지 2 · 알림 2 · 캘린더 1)으로 수집되는 것을 확인했다.
   실패한 소스의 `unavailable`은 상태에만 남고 감사 로그·silent 로그에 쓰지 않는다(`R_SOURCE_UNAVAILABLE` 미방출).
 - `judge.build_agent`는 위 0.7.53 시그니처로 조립되지만 `agent.invoke`는 키가 없어 호출해 보지 못했다.
   실패하면 그 항목은 카드가 아니라 `AUTO_PASS(R_LOW_CONFIDENCE)` 보류로 내려간다.

@@ -30,6 +30,7 @@ from .cards import select
 from .dedupe import check_key, dedupe, load_ledger, save_ledger
 from .gate import evaluate_event
 from .judge import judge as judge_cards
+from .judge import trace_url as env_trace_url
 from .models import Card, Event, Profile
 
 
@@ -550,7 +551,7 @@ def run_scenario(
         state_dir=state_dir,
         available_min=available_min,
         budget_override=override,
-        trace_url=definition.get("trace_url"),
+        trace_url=definition.get("trace_url") or env_trace_url(),
     )
     result = app.invoke(payload, config)
     interrupted = "__interrupt__" in result
