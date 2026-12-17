@@ -1,91 +1,180 @@
 {
   "meta": {
-    "purpose": "판단 노드(문안 작성)의 재현용 기록. REPLAY=1에서 모델을 부르지 않고 이 파일을 쓴다.",
-    "how": "실 실행(LangSmith trace)에서 받은 카드 JSON과 같은 형태로 손으로 작성했다. 이 저장소에는 API 키가 없어 실 trace로 채우지 못했고, 그래서 카드 문안은 '작성된 픽스처'다. 판정·기본값·카드 수는 규칙과 픽스처가 고정하므로 입력이 같으면 출력도 같다.",
-    "schema": "event_id -> {question, why_now, choices[4], default_outcome, undo_cost, evidence[1], recommendation, warning, action, default_proceeds, confidence, tools_called}"
+    "purpose": "판단 노드(문안 작성)의 재현용 기록. 재현 모드에서 모델을 부르지 않고 이 파일을 쓴다.",
+    "how": "실 실행(LangSmith trace)에서 받은 카드 JSON과 같은 형태로 손으로 작성했다. 이 저장소에는 API 키가 없어 실 trace로 채우지 못했고, 그래서 카드 문안은 '작성된 픽스처'다. 판정·카드 수는 규칙과 픽스처가 고정하므로 입력이 같으면 출력도 같다.",
+    "schema": "event_id::rule_id -> {question, why_now, choices[], default_outcome, undo_cost, evidence[1], recommendation, warning, action, default_proceeds, confidence, tools_called}",
+    "key": "<event_id>::<rule_id>"
   },
   "cards": {
-    "evt_20261215_0011": {
-      "question": "12-19(토) 20:00 팀 회의 초대, 수락할까요?",
-      "why_now": "기한 12-16 12:00 · 같은 시간 개인 학습 블록 90분과 충돌",
+    "evt_20261217_0001::DEPT-FAC": {
+      "question": "전산실 공사 유관부서(시설·전기)에 협의하셨나요?",
+      "why_now": "착수 단계 · 금액 2억 3천만 원 · 응답 기한 12-18 12:00",
       "choices": [
-        {"id": "approve", "label": "수락", "effect": "참석자 3명 캘린더에 확정, 주최자에게 응답 전송", "cost": "제안"},
-        {"id": "hold", "label": "보류", "effect": "12-16 11:00에 다시 묻기", "cost": "기한 1시간 전"},
-        {"id": "discard", "label": "응답하지 않음", "effect": "주최자는 '미정'으로 보고 직접 다시 물음", "cost": ""},
-        {"id": "alt", "label": "거절로 답하기", "effect": "거절 + 대안 시각 12-19 18:00 제안", "cost": ""}
+        {
+          "id": "approve",
+          "label": "협의 완료",
+          "effect": "유관부서 협의 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "12-18 07:00에 다시 묻기",
+          "cost": "기한 1시간 전"
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 유관부서 협의 항목을 다시 묻지 않음",
+          "cost": ""
+        }
       ],
-      "default_outcome": "미응답 → 주최자가 직접 다시 물음",
-      "undo_cost": "수락 후 변경하면 참석자 3명에게 변경 알림이 감",
+      "default_outcome": "아무것도 안 하면 오늘은 협의 여부가 확인되지 않은 채 남습니다",
+      "undo_cost": "확인 기록은 되돌릴 수 있지만, 착수 뒤에는 설계 변경 비용이 듭니다",
       "evidence": [
-        {"url": "calendar://primary/invite/20261219-team", "quote": "12월 16일 12시까지 응답 부탁드립니다"}
+        {
+          "url": "rule://org/chart",
+          "quote": "전산 장비실 공사는 시설 담당부서와 전기·통신 담당부서의 사전 협의를 거친다."
+        }
       ],
-      "recommendation": "학습 블록 90분과 겹치므로 승인 대신 대안 시각(12-19 18:00)을 함께 제안하는 편이 낫습니다.",
-      "warning": false,
-      "action": "accept_invite",
+      "recommendation": "착수 전에 시설·전기 담당부서와 협의하는 편이 설계 변경을 줄입니다.",
+      "warning": true,
+      "action": "record_confirm",
+      "default_proceeds": false,
+      "confidence": 0.93,
+      "tools_called": [
+        "read_source",
+        "read_rule",
+        "read_ledger",
+        "read_profile"
+      ]
+    },
+    "evt_20261217_0001::LAW-FIRE": {
+      "question": "천장 공사 포함 — 소방시설 검토를 받으셨나요?",
+      "why_now": "천장 공사 포함 · 착수·발주 단계 · 기한 12-18 12:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "검토 완료",
+          "effect": "소방시설 검토 완료로 원장에 기록",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "12-18 07:00에 다시 묻기",
+          "cost": "기한 1시간 전"
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 소방 검토 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 소방 검토 없이 천장 공사가 착수될 수 있습니다",
+      "undo_cost": "천장 마감 뒤 소방 설비를 보완하면 재시공 비용이 발생합니다",
+      "evidence": [
+        {
+          "url": "law://fire",
+          "quote": "천장 공사가 포함된 사업은 착수·발주 단계에서 소방 담당부서의 검토를 받는다."
+        }
+      ],
+      "recommendation": "감지기·스프링클러 이설 여부를 먼저 확정한 뒤 착수하는 편이 낫습니다.",
+      "warning": true,
+      "action": "record_confirm",
       "default_proceeds": false,
       "confidence": 0.92,
-      "tools_called": ["read_source", "read_ledger", "read_profile", "read_calendar"]
+      "tools_called": [
+        "read_source",
+        "read_rule",
+        "read_ledger",
+        "read_profile"
+      ]
     },
-    "evt_20261215_0009": {
-      "question": "12-24(목) 19:00 외부 강연, 수락으로 회신할까요?",
-      "why_now": "기한 12-16 18:00 · 강연일까지 D-9",
+    "evt_20261217_0001::BID-AMT": {
+      "question": "2억 3천만 원 — 입찰 방식으로 발주할지 확인했나요?",
+      "why_now": "추정가격 2억 3천만 원 · 지침 기준 1억 원 이상",
       "choices": [
-        {"id": "approve", "label": "수락 회신 발송", "effect": "초안 확정, 발송 즉시 상대에게 메일이 나감", "cost": "제안"},
-        {"id": "hold", "label": "보류", "effect": "12-16 17:00에 다시 묻기", "cost": "기한 1시간 전"},
-        {"id": "discard", "label": "회신하지 않음", "effect": "초안 삭제, 상대는 미응답으로 판단", "cost": ""},
-        {"id": "alt", "label": "거절로 답하기", "effect": "정중한 거절 + 1월 일정 2개 제시", "cost": ""}
+        {
+          "id": "approve",
+          "label": "입찰 검토 완료",
+          "effect": "입찰 방식 검토 완료로 원장에 기록",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "12-18 07:00에 다시 묻기",
+          "cost": "기한 1시간 전"
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 입찰 검토 항목을 다시 묻지 않음",
+          "cost": ""
+        }
       ],
-      "default_outcome": "아무것도 안 하면 12-16 18:00 무응답 → 상대가 일정을 확정하지 못함",
-      "undo_cost": "발송 후 회수 불가. 변경은 상대와 재협의 필요",
+      "default_outcome": "아무것도 안 하면 발주 방식이 정해지지 않아 다음 단계가 멈춥니다",
+      "undo_cost": "계약을 체결한 뒤에는 발주 방식을 되돌리기 어렵습니다",
       "evidence": [
-        {"url": "mailto:personal/msg/20261215-0104", "quote": "12월 16일(수) 18시까지 회신 부탁드립니다"}
+        {
+          "url": "rule://contract",
+          "quote": "추정가격 1억 원 이상인 공사·용역·물품은 경쟁입찰을 원칙으로 한다."
+        }
       ],
-      "recommendation": null,
+      "recommendation": "금액 기준을 넘으므로 경쟁입찰 절차를 먼저 확인하는 편이 낫습니다.",
       "warning": false,
-      "action": "send_reply",
+      "action": "record_confirm",
       "default_proceeds": false,
       "confidence": 0.9,
-      "tools_called": ["read_source", "read_ledger", "read_profile"]
+      "tools_called": [
+        "read_source",
+        "read_rule",
+        "read_ledger"
+      ]
     },
-    "evt_20261215_0018": {
-      "question": "12-18 03:00 구독 129,000원 자동 결제, 막을까요?",
-      "why_now": "결제 12-18 03:00 · 해지 기한 12-17 23:59",
+    "evt_s7_0001::PAY-01": {
+      "question": "준공 검수 확인 뒤 대금지급을 요청할까요?",
+      "why_now": "준공 검수 완료 · 지급 전 검수 조서 확인 필요",
       "choices": [
-        {"id": "approve", "label": "해지 실행", "effect": "12-17 23:59까지 처리, 이후 접근 불가", "cost": "제안"},
-        {"id": "hold", "label": "보류", "effect": "12-17 07:00에 다시 묻기", "cost": "결제 20시간 전"},
-        {"id": "discard", "label": "그대로 둠", "effect": "12-18 03:00에 129,000원 결제, 기본값 유지", "cost": ""}
+        {
+          "id": "approve",
+          "label": "지급 요청 준비",
+          "effect": "검수 조서 확인 기록과 지급 요청 초안을 남김",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "12-18 07:00에 다시 묻기",
+          "cost": "기한 1시간 전"
+        },
+        {
+          "id": "discard",
+          "label": "지급 보류 유지",
+          "effect": "지급 요청을 하지 않고 이 항목을 다시 묻지 않음",
+          "cost": ""
+        }
       ],
-      "default_outcome": "아무것도 안 하면 12-18 03:00에 129,000원이 결제됨",
-      "undo_cost": "해지 후 재가입은 즉시 가능. 결제 후 환불 규정은 원문에 없음 → 확인 필요",
+      "default_outcome": "아무것도 안 하면 지급 요청을 하지 않습니다(보류)",
+      "undo_cost": "지급한 뒤에는 환수 절차가 필요합니다",
       "evidence": [
-        {"url": "mailto:personal/msg/20261215-0120", "quote": "2026-12-18 03:00에 연간 요금 129,000원이 등록된 카드로 자동 결제됩니다"}
-      ],
-      "recommendation": "지난달 사용량이 적었다면 해지하고 필요할 때 월간 결제로 바꾸는 편이 낫습니다.",
-      "warning": true,
-      "action": "cancel_subscription",
-      "default_proceeds": true,
-      "confidence": 0.95,
-      "tools_called": ["read_source", "read_ledger", "read_profile"]
-    },
-    "evt_s7_0001": {
-      "question": "백업 12개를 지울까요? 휴지통에 30일 보관됩니다",
-      "why_now": "정리 제안 기한 12-18 23:59 · 저장공간 92% 사용",
-      "choices": [
-        {"id": "approve", "label": "삭제 실행", "effect": "백업 12개를 휴지통으로 이동", "cost": "제안"},
-        {"id": "hold", "label": "보류", "effect": "12-17 07:00에 다시 묻기", "cost": ""},
-        {"id": "discard", "label": "유지", "effect": "백업 12개를 그대로 둠(기본값)", "cost": ""}
-      ],
-      "default_outcome": "아무것도 안 하면 백업 12개가 그대로 남습니다(유지)",
-      "undo_cost": "휴지통 30일 보관 — 그 안에는 복원 가능",
-      "evidence": [
-        {"url": "life://storage/cleanup", "quote": "삭제한 파일은 휴지통에 30일 동안 보관되며 그 안에는 복원할 수 있습니다"}
+        {
+          "url": "rule://payment",
+          "quote": "검수 조서가 없으면 지급 요청을 보류한다."
+        }
       ],
       "recommendation": null,
       "warning": false,
-      "action": "delete_backups",
+      "action": "prepare_payment_request",
       "default_proceeds": false,
       "confidence": 0.88,
-      "tools_called": ["read_source", "read_ledger", "read_profile"]
+      "tools_called": [
+        "read_source",
+        "read_rule",
+        "read_ledger"
+      ]
     }
   }
 }

@@ -2,107 +2,134 @@
 
 이 파일은 "추측하지 않고 확인한 것"만 적는다. 검증하지 못한 것은 검증하지 못했다고 쓴다.
 
+## 0. 피벗 메모 (2026-12-17)
+
+이 저장소는 2026-12-15 커밋(`bda3a55`, 태그 `v1.0-submit`)의 **결정함(Decision Inbox)** 구현을
+**업무 바운더리 체크리스트(Boundary Checklist)** 주제로 덮어쓴 1차 피벗이다. 로컬 브랜치
+`pivot/boundary-checklist`에만 커밋하고 원격은 아직 바꾸지 않았다.
+
+- 패키지 `decision_inbox` → `boundary_check`, 명령 `python -m boundary_check`.
+- 되돌릴 수 없음 4항 게이트 → **룰셋(`data/boundary_rules.json`) `when` 매칭 게이트**.
+- 이벤트 1건 = 판정 1줄 → **판정 단위(체크 항목) 1줄**. 이벤트 1건이 여러 체크 항목을 부른다(20건 → 28줄).
+- 원장 키 `content_hash` → **이벤트 원장(events/hashes) + 체크 원장(checks, `사업|규칙`)** 분리.
+- 2차 모의심사(`work/contest/drafts/R02_2차_모의심사_리포트.md`) Blocker 중 코드 관련 항목을 반영했다.
+  - **B1(원장 덮어쓰기)**: `record_event`는 같은 `content_hash`의 기존 줄을 덮어쓰지 않고,
+    `R_DUP` 행은 `checks`를 건드리지 않는다. 회귀 테스트 `test_pending_check_survives_duplicate_and_partial_decision`.
+  - **B2(문구 규칙이 효과 규칙보다 먼저)**: 룰셋에 매칭된 이벤트는 문구 규칙으로 버리지 않는다.
+    기한 지남(`R_STAGE_DONE`)만 안전 스킵. 적대적 홀드아웃 5건(`data/adversarial_events.json`) 테스트로 고정.
+  - **P3(본문 금액 미파싱)**: `collect.parse_amount_krw`로 본문 표기에서 금액을 보정한다
+    ("2억 3천만 원" → 230,000,000). 홀드아웃 `evt_adv_0004`가 회귀 입력.
+  - **B3(근거 없는 수치)**: 카드 문안 픽스처를 새로 썼고, 모든 수치는 원문이나 이벤트 본문에 있는 것만 썼다.
+  - **B4(auto_log 머리말 ≠ 본문 줄 수)**: `render_auto_log`는 카드로 올리지 않은 줄만 렌더한다(25줄 = 머리말 25).
+  - **B5(승인·보류 사례 0건)**: `s8_approve`·`s5_na` 시나리오와 `DECISIONS=...` CLI로 `executed`·`held`·`na_recorded`를 남긴다.
+  - **M6(없는 `REPLAY=1` 스위치)**: 안내 문구를 `make replay SC=...`로 고쳤다.
+  - **M9(재현 모드 안내 없음)**: `run`이 재현 모드일 때 한 줄 출력한다.
+  - **M11(R_SOURCE_UNAVAILABLE 미방출)**: `collect_live`의 `unavailable`을 감사 로그·silent 로그에 쓰지는 않는다.
+    실 소스 어댑터 자리만 있는 이번 빌드에서는 방출 경로가 여전히 없다(문서에 명시).
+  - 추가 수정: 같은 상태 디렉터리에서 같은 날 재실행할 때 이전 `interrupt` 응답이 새 카드에 이어지던 문제.
+    실행마다 `run-{date}`, `run-{date}-r2`… 새 체크포인트 스레드를 쓴다.
+
 ## 1. 실제로 확인한 버전과 시그니처
 
-`uv sync` 직후 환경(2026-12-15, 이 저장소의 `uv.lock`):
+`uv sync` 뒤 이 저장소의 `.venv`(2026-12-17 확인):
 
 | 패키지 | 버전 |
 |---|---|
 | Python | 3.11.13 |
 | `deepagents` | 0.7.53 |
 | `langgraph` | 1.3.3 |
-| `langgraph-checkpoint` | 4.4.0 |
 | `langgraph-checkpoint-sqlite` | 3.2.0 |
 | `langchain` | 1.7.0 |
 | `langchain-core` | 1.9.5 |
 | `langsmith` | 0.16.12 |
 | `pydantic` | 2.14.4 |
 | `jinja2` | 3.1.6 |
+| `pytest` | 9.2.0 |
+| `ruff` | 0.17.7 |
 
 ```
-$ uv run python -c "import inspect, deepagents; print(inspect.signature(deepagents.create_deep_agent))"
-(model, tools, *, system_prompt, middleware, subagents, skills, memory, permissions, backend,
- interrupt_on, response_format, state_schema, context_schema, checkpointer, store, debug, name, cache)
+$ .venv/bin/python -c "import inspect, deepagents; print(inspect.signature(deepagents.create_deep_agent))"
+(model=None, tools=None, *, system_prompt=None, middleware=(), subagents=None, skills=None,
+ memory=None, permissions=None, backend=None, interrupt_on=None, response_format=None,
+ state_schema=None, context_schema=None, checkpointer=None, store=None, debug=False, name=None, cache=None)
 ```
 
-- `model`과 `tools`만 위치 인자이고 나머지는 키워드 전용이다. 스펙의 호출
-  `create_deep_agent(model=..., tools=..., system_prompt=..., subagents=...)`는 이 버전에서 그대로 유효하다.
-- `subagents` 원소는 `deepagents.middleware.subagents.SubAgent`이고, **필수 키는 `name`, `description`**,
-  선택 키는 `tools`, `model`, `system_prompt`, `middleware`, `interrupt_on`, `skills`, `permissions`,
-  `response_format`, `mode`다. 이 저장소는 `{"name","description","system_prompt","tools"}`만 준다.
-- 남은 환경 변수 이름: `DECISION_INBOX_MODEL`(기본 `anthropic:claude-sonnet-4-5`). 이 모델 문자열은
-  **키가 없어 실제 호출로 검증하지 못했다.** 실 실행 전에 쓰려는 모델 이름으로 바꾸고 한 번 호출해 확인해야 한다.
+- `create_deep_agent(model=..., tools=..., system_prompt=..., subagents=[...])` 호출은 이 버전에서 그대로 유효하다.
+- `subagents` 원소는 `{"name","description","system_prompt","tools"}`만 준다.
+- 환경 변수: `BOUNDARY_CHECK_MODEL`(기본 `anthropic:claude-sonnet-4-5`). 이 모델 문자열은 키가 없어
+  실제 호출로 검증하지 못했다.
+- 프로젝트 이름을 `boundary-check`로 바꾸면서 `uv.lock`의 루트 패키지 이름 1줄을 함께 고쳤고,
+  `uv run --offline python -m boundary_check ...`가 그대로 도는 것을 확인했다.
 
 ## 2. SQLite 체크포인터
 
-- `SqliteSaver(conn, serde=JsonPlusSerializer(allowed_msgpack_modules=[...]))`로 붙였다. 이 허용 목록이 없으면
-  상태에 담긴 `decision_inbox.models.Event`/`Card`를 역직렬화할 때 경고가 나고, 향후 버전에서 막힌다.
-- `interrupt()` 뒤 상태는 `state/checkpoints.sqlite`에 남고, `Command(resume={...})`로 같은
-  `thread_id = f"run-{date}"`에서 이어진다. 승인 대기 중 프로세스를 죽여도 이어지는 것을 `make decide` 경로로 확인했다.
+- `SqliteSaver(conn, serde=JsonPlusSerializer(allowed_msgpack_modules=[...]))`로 붙였다. 허용 목록에
+  `boundary_check.models`의 `Event`, `Card`, `Rule`, `RuleWhen`, `ProjectScope`를 넣었다.
+- `interrupt()` 뒤 상태는 `state/<scenario>/checkpoints.sqlite`에 남고, `Command(resume={...})`로 같은
+  `thread_id`에서 이어진다. `make decide` 경로로 확인했다.
+- **같은 날 재실행**: 같은 `thread_id`로 새 입력을 넣으면 이전 실행의 `interrupt` 응답이 새 카드에
+  이어지는 것을 실측했다. 그래서 실행기(`graph._next_thread_id`)가 실행마다
+  `run-{date}`, `run-{date}-r2`, … 새 스레드를 쓰도록 바꿨다.
 
 ## 3. 스펙과 다르게 구현한 곳 (이유 포함)
 
-1. **카드 문안 픽스처는 실 trace가 아니라 손으로 작성했다.**
-   스펙 C.8은 "실 실행 시 LangSmith trace에서 카드 JSON을 그대로 저장해 만든다"고 했지만, 이 빌드에는
-   `ANTHROPIC_API_KEY`가 없어 실 실행을 한 번도 하지 못했다. `fixtures/llm/cards.json`은 같은 스키마로 직접 쓴
-   기록이고, README 한계 2번에 그대로 밝혔다. 판정·기본값·카드 수는 규칙이 고정하므로 재현 결과는 동일하다.
-   실 실행을 한 번 하면 이 파일을 trace의 카드 JSON으로 교체하면 된다(경로·스키마 동일).
+1. **카드 문안 픽스처는 실 trace가 아니라 손으로 작성했다.** `ANTHROPIC_API_KEY`가 없어 실 실행을 하지 못했다.
+   `fixtures/llm/cards.json`은 같은 스키마로 직접 쓴 기록이고 key는 `event_id::rule_id`다.
+   판정·카드 수는 규칙이 고정하므로 재현 결과는 동일하다.
 2. **`trace_url`은 `null`이다.** LangSmith 키가 없어 trace가 없다. `SCENARIO.trace_url` 또는
    `LANGSMITH_TRACE_URL` 환경변수로 채우게 해 두었다(감사 로그 16필드 중 하나).
-3. **결정 기한 창은 단일 파라미터 `decision_window_days = 4`다.**
-   데이터셋 기대값을 만족하려면 129,000원 구독(기한까지 2.83일)은 오늘 카드여야 하고, 해커톤 제출(6.5일)은
-   `R_NOT_YET`이어야 한다. 두 조건을 동시에 만족하는 값이 4일이다. 그래서 제출 건의 예약 시각은
-   `2026-12-18 07:00`(= 창이 열리는 12-17 20:00 이후 첫 브리핑)으로 계산된다.
-   데이터셋 `expected_action` 문구에 있는 "12-20 07:00 예약"은 `decision_window_days = 2`일 때의 값이고,
-   그 값에서는 129,000원 구독이 `R_NOT_YET`으로 밀려 카드가 2장이 된다(데이터셋 기대 3장과 어긋난다).
-   테스트는 `expected_label`·`expected_reason`만 검증하고, 예약 시각은 파라미터에서 계산되는 값으로 둔다.
-4. **개인화 항목 하나를 게이트에 추가했다.** 스펙 C.4의 게이트에는 없지만 `profile.yaml`의
-   `auto_pay_under_krw`를 실제로 동작하게 했다(규칙 4항 중 `money_gt_0`만 걸리고 금액이 임계값 이하이면
-   `SILENT_PREP`). 값이 0(기본)이면 동작이 바뀌지 않는다. 개인화 15점 항목에서 "값을 바꾸면 행동이 달라진다"를
-   스펙 문서가 아니라 실행으로 보여 주기 위해서다(테스트 16).
-5. **결정 전 산출물은 그래프 밖에서도 쓴다.** 그래프는 `approve`의 `interrupt()`에서 멈추므로, 결정이 없을 때
-   카드 화면·감사 로그는 실행기(`graph.run_scenario`)가 `audit.write_outputs`를 한 번 호출해 남긴다.
-   `make decide`로 이어서 결정하면 같은 파일이 승인 결과로 다시 쓰인다.
-6. **발송 초안은 승인 전에 만든다.** `action == "send_reply"`인 카드는 `approve` 노드에서
-   `out/{date}/drafts/{card_id}.md`로 초안을 만들어 두고, 승인하면 실행 기록, 버리면 초안 삭제다(s5에서 확인).
-7. **`make replay`는 실행 디렉터리의 `actions.jsonl`을 새로 쓴다.** 같은 시나리오를 다시 돌릴 때 부작용 기록이
-   쌓이지 않게 하기 위해서다. `make decide`는 지우지 않고 덧붙인다.
+3. **판정 줄의 단위는 체크 항목이다.** 이벤트 1건이 여러 체크 항목을 부르므로 감사 로그 28줄의
+   `event_id`에는 같은 값이 반복된다. `effects` 필드 자리에는 `scope`(사업·유형·단계·금액·플래그)를 넣는다.
+4. **기한 창은 `stage_notice_days = 7`이다.** 2026-12-17 07:00 기준으로 기한이 12-18 12:00인 통신공사
+   항목만 열려 카드가 되고, 12-29·12-30·2027-01-15 사업의 항목 9개는 `R_NOT_YET`으로 예약된다
+   (12-23 07:00 / 12-24 07:00 / 2027-01-09 07:00).
+5. **개인화 항목을 게이트에 넣었다.** `profile.yaml`의 `bid_review_threshold_krw`(BID-AMT 금액 기준),
+   `always_na_rules`(늘 해당 없음으로 보는 규칙), `max_cards`(카드 상한)가 실제 동작한다(테스트 ⑮·⑯).
+6. **시나리오 `seed_checks`로 원장을 심는다.** s3_memory가 "이미 확인·해당 없음 한 항목은 다시 묻지 않는다"를
+   한 번에 보여 주기 위해서다. `events` 원장은 심지 않으므로 이벤트 중복 판정은 그대로 돈다.
+7. **`decisions`의 `None`과 `{}`는 다르다.** `run_scenario(decisions=None)`은 시나리오 YAML의 `decisions`를
+   쓰고, `decisions={}`는 "이번 실행은 결정 없이"라는 뜻이다(s5 재실행 테스트에서 사용).
+8. **`replay`는 실행 디렉터리의 `actions.jsonl`을 새로 쓴다.** 같은 시나리오를 다시 돌릴 때 부작용 기록이
+   쌓이지 않게 하기 위해서다. `decide`는 지우지 않고 덧붙인다.
 
-## 4. 실제 실행으로 확인한 것 (2026-12-15)
+## 4. 실제 실행으로 확인한 것 (2026-12-17)
 
-이 작업 환경에는 `make`가 설치되어 있지 않아 **Makefile 타깃 자체는 실행해 보지 못했다.** 아래 결과는 같은
-명령을 `uv run python -m decision_inbox ...`로 직접 실행한 것이다. `Makefile`은 그 명령을 그대로 부르는 얇은
-껍데기이므로 심사위원 환경에서 `make setup && make replay SC=s1_normal && make cards`가 그대로 돈다.
-(파이썬 패키지는 `uv sync`로 설치되는 것을 확인했다.)
+이 작업 환경에는 `make`가 없어 **Makefile 타깃 자체는 실행해 보지 못했다.** 아래는 같은 명령을
+`uv run --offline python -m boundary_check ...`로 직접 실행한 결과다.
 
 | 확인 | 결과 |
 |---|---|
-| `make replay SC=s1_normal` | 20건 → `AUTO_DROP 9` / `SILENT_PREP 8` / `DECISION_CARD 3`, 카드 3장, 이월 0 |
-| 카드 순서 | card_01 팀 회의 초대(12-16 12:00) → card_02 외부 강연 회신(12-16 18:00) → card_03 구독 결제(12-18 03:00) |
-| `make replay SC=s2_duplicate` | 사건 2건, 카드 1장, 두 번째 `R_DUP` |
-| `make replay SC=s3_reversible` | 사건 1건, 카드 0장, `SILENT_PREP · R_REVERSIBLE` |
-| `make replay SC=s4_budget` / `BUDGET=2` | 카드 2장 + 이월 1건(`R_BUDGET`, `next_ask_at` 2026-12-16 07:00) |
-| `make replay SC=s5_reject` | 카드 3장 제시 → card_02 버림: `status=rejected`, `draft_deleted=true`, 실행 0건 |
-| s5 재실행(`fresh=False`) | evt_0009 카드 재등장 0회, 감사 로그 `R_USER_REJECTED` |
-| `make replay SC=s6_silent` | 카드 0장, `cards.html` 미생성, `silent.log` 1줄 |
-| `make replay SC=s7_delete` | 카드 1장, 기본값 '유지', `actions.jsonl` 미생성(자동 삭제 0건) |
-| `make cards` | 카드 3장 + 이월 목록, 10줄 출력 |
-| `make decide CARD=card_02 CHOICE=discard` | 승인 대기 체크포인트에서 이어서 실행, 실행 0건 유지 |
-| `make test` | 18 passed |
+| `replay SC=s1_normal` | 이벤트 20건 → 판정 28줄: `CHECK_CARD 3` / `AUTO_PASS 9` / `SKIP 16`, 카드 3장, 이월 0 |
+| 카드 순서 | card_01 유관부서(시설·전기) → card_02 법규(천장 소방) → card_03 입찰·계약(금액 기준) |
+| `replay SC=s2_duplicate` | 판정 4줄, 카드 3장, `evt_…0002`는 `R_DUP` |
+| `replay SC=s3_memory` | 판정 4줄, 카드 1장(LAW-FIRE), DEPT-FAC `R_ALREADY_CONFIRMED`, BID-AMT `R_ALREADY_NA` |
+| `replay SC=s4_budget` | 카드 2장 + BID-AMT 1건 이월(`R_BUDGET`, `next_ask_at` 2026-12-18 07:00) |
+| `replay SC=s5_na` | card_02(LAW-FIRE) 해당 없음 → `actions.jsonl`에 `na_recorded` 1줄, 실행 0건 |
+| s5 재실행(`fresh=False, decisions={}`) | LAW-FIRE `AUTO_PASS / R_ALREADY_NA`, 카드 2장(DEPT-FAC, BID-AMT) |
+| `replay SC=s6_silent` | 판정 12줄 전부 `SKIP`, 카드 0장, `cards.html` 미생성, `silent.log` 1줄 |
+| `replay SC=s7_payment` | PAY-01 카드 1장, 기본값 "지급 요청을 하지 않습니다(보류)", `actions.jsonl` 미생성 |
+| `replay SC=s8_approve` | `actions.jsonl`: `executed` 1건 + `held` 1건(`re_ask_at` 12-18 07:00), 감사 로그 approval approved/held/pending |
+| `cards --date 2026-12-17` | 카드 3장 + 이월 없음 + 예약 9개 출력 |
+| 재실행 재현성 | 시나리오 8종을 두 번 돌려 `out/` 전체 파일 sha256 비교 → 동일 |
+| `pytest` | 23 passed (테스트 함수 22개 + `test_card_fields` 파라미터 2개) |
 | `ruff check .` | All checks passed |
+| `decide` 경로 | `test_decide_resumes_interrupted_run`에서 확인: 이어서 `approve` → 원장 confirmed, 나머지 pending 유지 |
+| 적대적 홀드아웃 | 5건 → 판정 10줄 전부 `CHECK_CARD`(게이트 단위 테스트). 카드 문안 픽스처는 없다 |
 
 ## 5. 실 실행(live) 경로의 상태 — 검증하지 못함
 
-- `collect.collect_live`는 8소스 어댑터를 돌며 `DECISION_INBOX_SOURCE_<SOURCE>` 환경변수의 JSON 엔드포인트를
-  읽는다. 엔드포인트·자격증명이 없으면 그 소스를 `R_SOURCE_UNAVAILABLE`로 보류하고 나머지로 계속한다.
-  **실제 메일·캘린더 연동은 붙이지 않았다.** 이 빌드에서 실 연동을 검증한 적이 없다.
-- `judge.build_agent`는 위 0.7.53 시그니처로 조립되지만, `agent.invoke`는 키가 없어 호출해 보지 못했다.
-  호출이 실패하면 그 사건은 카드가 아니라 `보류(R_LOW_CONFIDENCE)`로 내려간다(추측하지 않는다).
-- 마스킹 필터(`collect.mask_text`)는 단위 동작만 확인했고, 실제 메일 본문 코퍼스로 검증하지 않았다.
+- `collect.collect_live`는 6개 소스 어댑터(`work_log, mail_work, calendar, erp, doc_flow, reminder`)를 돌며
+  `BOUNDARY_CHECK_SOURCE_<SOURCE>` 환경변수의 JSON 엔드포인트를 읽는다. 실제 메일·ERP 연동은 붙이지 않았다.
+  실패한 소스의 `unavailable`은 상태에만 남고 감사 로그·silent 로그에 쓰지 않는다(`R_SOURCE_UNAVAILABLE` 미방출).
+- `judge.build_agent`는 위 0.7.53 시그니처로 조립되지만 `agent.invoke`는 키가 없어 호출해 보지 못했다.
+  실패하면 그 항목은 카드가 아니라 `AUTO_PASS(R_LOW_CONFIDENCE)` 보류로 내려간다.
+- 마스킹 필터(`collect.mask_text`)와 금액 보정(`parse_amount_krw`)은 단위 동작만 확인했고, 실제 메일 코퍼스로
+  검증하지 않았다. `parse_amount_krw`는 "2억 3천만 원"·"1억 5천만 원"·"4,200만 원"·"150,000,000원" 표기만 확인했다.
 
 ## 6. 다음에 할 일 (제출 전)
 
-- `ANTHROPIC_API_KEY`·`LANGSMITH_API_KEY`를 넣고 `make live DATA=data/sample_events.json` 한 번 실행해
-  (a) `create_deep_agent` 호출이 실제로 도는지, (b) `fixtures/llm/cards.json`을 trace의 카드 JSON으로 교체할지 결정.
-- 실 실행에서 `trace_url`이 채워지는지 확인하고 감사 로그 한 줄을 캡처해 "핵심 실행 기록 5건"에 넣기.
-- 팀명·참가 등록 상태 확인 후 커밋 태그 `v1.0-submit` 유지.
+- 클로드 업무 프로젝트에서 받을 추가 시나리오 예시를 `data/sample_events.json`(또는 새 데이터 파일)과
+  `data/boundary_rules.json`, `fixtures/llm/cards.json`에 반영하면 판정 분포가 바뀔 수 있다 → 테스트 기대값 동시 갱신.
+- 10쪽 설명서·3분 영상 대본은 아직 결정함 기준 초안이다. 이 저장소 기준으로 다시 써야 한다(범위는 별도 보고).
+- `ANTHROPIC_API_KEY`·`LANGSMITH_API_KEY`로 `run` 1회 실행해 `create_deep_agent` 호출과 `trace_url`을 확인.
+- 팀명·참가 등록 상태 확인(AIFactory 페이지 + Luma 두 곳) 후 `main`으로 합치고 푸시할지 결정.

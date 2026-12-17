@@ -1,8 +1,8 @@
 {
-  "calendar://primary/invite/20261219-team": "p_invite_team.txt",
-  "mailto:personal/msg/20261215-0104": "p_lecture_request.txt",
-  "mailto:personal/msg/20261215-0120": "p_subscription.txt",
-  "mailto:personal/msg/20261215-0121": "p_subscription.txt",
-  "life://storage/cleanup": "p_storage_cleanup.txt",
-  "mailto:workbox/msg/20261215-0031": "p_draft_save.txt"
+  "rule://org/chart": "p_org_chart.txt",
+  "rule://contract": "p_contract_rule.txt",
+  "law://fire": "p_law_fire.txt",
+  "law://privacy": "p_law_privacy.txt",
+  "rule://security": "p_security_rule.txt",
+  "rule://payment": "p_payment_checklist.txt"
 }

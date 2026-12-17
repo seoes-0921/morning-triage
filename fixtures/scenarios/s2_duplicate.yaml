@@ -1,12 +1,12 @@
 id: s2_duplicate
-title: "중복 — 같은 갱신 안내 2회 수신 → 카드 1장"
-date: "2026-12-15"
-run_at: "2026-12-15T07:00:00+09:00"
+title: "중복 — 같은 착수 알림 재수신 → 카드 추가 0장, 두 번째 R_DUP"
+date: "2026-12-17"
+run_at: "2026-12-17T07:00:00+09:00"
 events_from: data/sample_events.json
-events_select: ["evt_20261215_0018", "evt_20261215_0019"]
+events_select: ["evt_20261217_0001", "evt_20261217_0002"]
 available_min: 45
-out_dir: out/2026-12-15_duplicate
+out_dir: out/2026-12-17_duplicate
 expect:
-  total: 2
-  cards: 1
+  rows: 4
+  cards: 3
   second_reason: R_DUP

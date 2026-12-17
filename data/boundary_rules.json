@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "purpose": "업무 바운더리 체크 룰셋(예시). 실제 기관 규정이 아니라 데모용 가상 문서 발췌(fixtures/pages)를 근거로 만든 규칙이다. 판정은 이 룰셋과 규칙 코드가 정하고, 판단 노드(Deep Agents)는 카드 문안만 쓴다.",
+    "schema": "rule_id, domain, title, priority(낮을수록 먼저), when{kinds, stages, event_types, flags_any, flags_all, min_amount_krw, amount_gte_pref}, source_url",
+    "domains": [
+      "유관부서",
+      "법규",
+      "입찰·계약",
+      "대금지급",
+      "보안·개인정보"
+    ]
+  },
+  "rules": [
+    {
+      "rule_id": "DEPT-FAC",
+      "domain": "유관부서",
+      "title": "시설·전기 담당부서 사전 협의",
+      "priority": 10,
+      "when": {
+        "kinds": [
+          "construction"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://org/chart"
+    },
+    {
+      "rule_id": "LAW-FIRE",
+      "domain": "법규",
+      "title": "천장 공사 소방시설 검토",
+      "priority": 20,
+      "when": {
+        "flags_any": [
+          "ceiling"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "law://fire"
+    },
+    {
+      "rule_id": "BID-AMT",
+      "domain": "입찰·계약",
+      "title": "금액 기준 입찰 방식 검토",
+      "priority": 30,
+      "when": {
+        "kinds": [
+          "construction",
+          "goods",
+          "service",
+          "outsourcing",
+          "software"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ],
+        "amount_gte_pref": "bid_review_threshold_krw"
+      },
+      "source_url": "rule://contract"
+    },
+    {
+      "rule_id": "DEMO-EXT",
+      "domain": "보안·개인정보",
+      "title": "외부 솔루션 데모 접속·반출 범위 확인",
+      "priority": 40,
+      "when": {
+        "flags_any": [
+          "external_demo"
+        ],
+        "stages": [
+          "planning"
+        ]
+      },
+      "source_url": "rule://security"
+    },
+    {
+      "rule_id": "SEC-REVIEW",
+      "domain": "보안·개인정보",
+      "title": "보안성 검토 의뢰",
+      "priority": 50,
+      "when": {
+        "flags_any": [
+          "security_review"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://security"
+    },
+    {
+      "rule_id": "DEPT-PLATFORM",
+      "domain": "유관부서",
+      "title": "타 부서 플랫폼 연계 협의",
+      "priority": 60,
+      "when": {
+        "flags_any": [
+          "other_dept_platform"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://org/chart"
+    },
+    {
+      "rule_id": "PUR-01",
+      "domain": "입찰·계약",
+      "title": "구매 품의·예산 확인",
+      "priority": 70,
+      "when": {
+        "kinds": [
+          "goods"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://contract"
+    },
+    {
+      "rule_id": "NET-EXT",
+      "domain": "보안·개인정보",
+      "title": "외부망 사전 설치 허용 확인",
+      "priority": 80,
+      "when": {
+        "flags_any": [
+          "internal_network"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://security"
+    },
+    {
+      "rule_id": "USB-01",
+      "domain": "보안·개인정보",
+      "title": "이동식 매체 반입 목록·승인 절차",
+      "priority": 90,
+      "when": {
+        "flags_any": [
+          "internal_network"
+        ],
+        "stages": [
+          "procurement",
+          "contract",
+          "execution"
+        ]
+      },
+      "source_url": "rule://security"
+    },
+    {
+      "rule_id": "TASK-SPEC",
+      "domain": "입찰·계약",
+      "title": "과업지시서 산출물·검수 기준",
+      "priority": 100,
+      "when": {
+        "kinds": [
+          "outsourcing"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract"
+    },
+    {
+      "rule_id": "PRIV-01",
+      "domain": "법규",
+      "title": "개인정보 처리 위탁 계약 명시",
+      "priority": 110,
+      "when": {
+        "flags_any": [
+          "personal_data"
+        ],
+        "kinds": [
+          "outsourcing",
+          "service",
+          "software"
+        ],
+        "stages": [
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "law://privacy"
+    },
+    {
+      "rule_id": "PAY-01",
+      "domain": "대금지급",
+      "title": "검수 확인 후 대금지급 요청",
+      "priority": 120,
+      "when": {
+        "kinds": [
+          "construction",
+          "goods",
+          "service",
+          "outsourcing",
+          "software"
+        ],
+        "stages": [
+          "acceptance",
+          "payment"
+        ]
+      },
+      "source_url": "rule://payment"
+    }
+  ]
+}

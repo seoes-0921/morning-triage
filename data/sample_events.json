@@ -1,344 +1,385 @@
 {
   "meta": {
-    "purpose": "R02 결정함(Decision Inbox) 검증 데이터셋 20건 — 클로드 동기화 로그 3, 제미나이 메모 3, 메일 4, 캘린더 4, 마감 알림 3, 금융 알림 2, 생활 알림 1. 실명·소속기관명·사내 시스템명·계정번호는 없고, 본문은 모두 가상이다.",
-    "pool_date": "2026-12-15",
-    "run_time": "2026-12-15T07:00:00+09:00",
+    "purpose": "R02 업무 바운더리 체크리스트 검증 데이터셋 20건 — 업무 이벤트 20건이 체크 항목 28줄로 판정된다(이벤트 1건이 여러 체크 항목을 부를 수 있다). 실명·소속기관명·사내 시스템명·계정번호는 없고, 사업·금액·문구는 모두 가상이다.",
+    "pool_date": "2026-12-17",
+    "run_time": "2026-12-17T07:00:00+09:00",
     "loader": "json.load(open(path))[\"events\"]",
     "expected_counts": {
-      "total": 20,
-      "AUTO_DROP": 9,
-      "SILENT_PREP": 8,
-      "DECISION_CARD": 3
+      "events": 20,
+      "rows": 28,
+      "CHECK_CARD": 3,
+      "AUTO_PASS": 9,
+      "SKIP": 16,
+      "cards": 3,
+      "deferred": 0
     },
     "labels": {
-      "AUTO_DROP": "결정 없음 — 참고용·광고·기한 지남·자격 미달·중복·처리 완료·알림성. 사유 코드 1줄만 남기고 카드로 올리지 않는다.",
-      "SILENT_PREP": "되돌릴 수 있는 일 — 묻지 않고 처리하거나 준비만 하고 조용히 보고한다.",
-      "DECISION_CARD": "되돌릴 수 없는 일(돈·외부 발송·일정 확정·삭제) — 승인/보류/버림 카드로 올린다."
+      "SKIP": "체크리스트에 올리지 않음 — 중복·광고·단순 공지·기한 지남·업무 범위 밖.",
+      "AUTO_PASS": "규칙·원장만으로 처리 — 이미 확인·해당 없음 한 항목, 또는 기한이 멀어 다음으로 예약한 항목.",
+      "CHECK_CARD": "지금 단계에서 반드시 짚어야 할 체크 항목 — 확인/보류/해당 없음 카드로 올린다."
     },
     "reason_codes": {
-      "R_REFERENCE": "참고용 메모, 결정할 것이 없음",
-      "R_PROMO": "광고·홍보, 결제·회신 요구 없음",
-      "R_EXPIRED": "기한·마감이 지남",
-      "R_ELIG_FAIL": "자격 미달(원문 인용 있음)",
-      "R_DONE": "이미 처리됨",
-      "R_DUP": "같은 사건 중복 수신",
-      "R_NO_ACTION": "알림성 통지, 사용자가 할 일 없음",
-      "R_REVERSIBLE": "되돌릴 수 있는 일이라 묻지 않고 처리",
-      "R_NOT_YET": "되돌릴 수 없지만 결정할 시기가 아님 — 준비만 하고 카드 예약",
-      "R_USER_REJECTED": "사용자가 버림 — 재제안 금지",
-      "R_BUDGET": "오늘 카드 상한을 넘어 다음 질문 시각으로 이월",
-      "R_LOW_CONFIDENCE": "근거 부족 — 추천 없이 질문만"
+      "R_DUP": "같은 업무 이벤트 중복 수신",
+      "R_DUP_CHECK": "같은 사업·같은 체크 항목이 이번 실행에서 이미 카드로 올라감",
+      "R_STAGE_DONE": "기한·단계가 지남",
+      "R_AD": "광고·홍보",
+      "R_NOTICE": "단순 공지·안내",
+      "R_NO_ACTION": "알림성 통지, 짚을 경계 없음",
+      "R_OUT_OF_SCOPE": "업무 진행 이벤트가 아니거나 걸리는 체크 항목 없음",
+      "R_ALREADY_CONFIRMED": "원장: 이미 확인 완료한 항목",
+      "R_ALREADY_NA": "원장: 이미 해당 없음으로 처리한 항목",
+      "R_NOT_YET": "기한이 멀어 다음 브리핑에 예약",
+      "R_BUDGET": "오늘 카드 상한 초과로 다음 브리핑에 이월",
+      "R_LOW_CONFIDENCE": "근거 부족으로 보류, 다음 실행에서 원문 재확인",
+      "R_SOURCE_UNAVAILABLE": "소스를 읽지 못해 추측하지 않고 보류"
     },
+    "rule_order": "① 중복(이벤트 해시·이번 실행 내 같은 체크 키) → SKIP. ② 기한 지남 → SKIP(R_STAGE_DONE). ③ 룰셋의 when 조건에 맞는 체크 항목을 만든다. 맞는 항목이 있으면 문구 규칙(광고·공지 등)으로 버리지 않는다. ④ 항목마다 원장(사업|규칙) 확인: 확인 완료·해당 없음 → AUTO_PASS, 기한 창 밖 → AUTO_PASS(R_NOT_YET 예약), 나머지 → CHECK_CARD. ⑤ 맞는 항목이 없을 때만 문구 규칙으로 SKIP.",
     "scenario_notes": [
-      "S1 정상: 이 파일 그대로 2026-12-15 07:00 실행 → AUTO_DROP 9 / SILENT_PREP 8 / DECISION_CARD 3.",
-      "S2 중복: evt_20261215_0019는 evt_20261215_0018과 content_hash가 같다. 두 번째가 R_DUP으로 접히고 카드는 1장만 남는다.",
-      "S4 예산: 같은 파일을 BUDGET=2로 실행하면 카드 2장 + 1장 이월(R_BUDGET). 이월 카드는 드롭되지 않고 다음 질문 시각이 예약된다.",
-      "S6 무개입: 2026-12-16 날짜로 실행하면 신규 0건이 되어 카드 파일을 만들지 않고 SILENT 로그 1줄만 남는다.",
-      "S7 삭제: 20건에는 넣지 않았다. fixtures/scenarios/s7_delete.yaml에서 백업 12개 삭제 제안 1건으로 재현한다(기본값 유지·휴지통 30일)."
-    ],
-    "effects_rule": "되돌릴 수 있는지 없는지는 모델이 아니라 규칙이 정한다. effects.amount_krw > 0(돈), effects.recipients에 본인 주소 외 주소(외부 발송), effects.attendees > 1(내 응답으로 확정되는 타인 일정), effects.deletes > 0(삭제) 중 하나라도 참이면 되돌릴 수 없다. 주최자가 이미 확정해 내 응답이 필요 없는 변경은 attendees를 0으로 정규화한다.",
-    "rule_order": "판정 순서는 고정이다. ① 중복·처리 완료·기한 지남·자격 미달이면 AUTO_DROP. ② 되돌릴 수 없음 규칙에 걸리지 않으면 SILENT_PREP. ③ 되돌릴 수 없지만 결정 기한이 열리지 않았으면 SILENT_PREP(R_NOT_YET, 카드 예약). ④ 나머지만 DECISION_CARD. 그래서 기한이 지난 3인 회의 초대(evt_0013)는 자격·기한 규칙에서 먼저 빠지고, 같은 갱신 안내 재수신(evt_0019)은 중복에서 먼저 접힌다."
+      "s1_normal: 이 파일 그대로 2026-12-17 07:00 실행 → 이벤트 20건 / 28줄 → CHECK_CARD 3 / AUTO_PASS 9 / SKIP 16, 카드 3장.",
+      "s2_duplicate: evt_0002는 evt_0001과 content_hash가 같다. 두 번째가 R_DUP으로 접히고 카드는 늘지 않는다.",
+      "s3_memory: 원장에 PRJ-2026-IT-041의 DEPT-FAC=confirmed, BID-AMT=na를 심으면 그 두 항목은 AUTO_PASS(재질문 0회)가 되고 LAW-FIRE 한 항목만 카드로 남는다.",
+      "s4_budget: available_min=6 → cards_max=2 → 카드 2장 + BID-AMT 1건 이월(R_BUDGET).",
+      "s5_na: card_02(LAW-FIRE)에 '해당 없음' → 다음 실행에서 그 항목은 R_ALREADY_NA, 재질문 0회.",
+      "s6_silent: 0009~0020(공지·광고·메모 12건)만 있는 날 → 카드 0장, cards.html 미생성, silent.log 1줄.",
+      "s7_payment: 준공 검수 뒤 대금지급 요청 이벤트 1건 → PAY-01 카드 1장, 기본값은 지급 요청 안 함."
+    ]
   },
   "events": [
     {
-      "event_id": "evt_20261215_0001",
-      "source": "claude_log",
-      "type": "sync_summary",
-      "received_at": "2026-12-15T06:02:00+09:00",
-      "title": "claude: 주간회의 회의록 초안 생성 완료 (12-14 회의)",
-      "body": "지난주 작업 3건과 결정 필요 사항 2건을 6줄로 정리했다. 노트에 저장할지 여부만 남았다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "claude://session/20261214-2231",
-      "content_hash": "sha256:0a11c0de0101",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_REVERSIBLE",
-      "expected_action": "노트에 저장하고 3줄 요약만 브리핑 하단에 남긴다"
+      "event_id": "evt_20261217_0001",
+      "source": "erp",
+      "type": "project_started",
+      "received_at": "2026-12-16T16:20:00+09:00",
+      "title": "정보화 예산 전산실 통신공사 착수 — 2억 3천만 원, 천장 공사 포함",
+      "body": "정보화 예산으로 전산실·관제센터 통신배선 공사를 시작한다. 착수 단계이며 천장 마감 공사가 포함된다. 사업번호 PRJ-2026-IT-041.",
+      "deadline": "2026-12-18T12:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-IT-041",
+        "project_name": "전산실·관제센터 통신공사",
+        "kind": "construction",
+        "stage": "planning",
+        "amount_krw": 230000000,
+        "flags": [
+          "ceiling"
+        ]
+      },
+      "source_url": "erp://project/PRJ-2026-IT-041",
+      "expected": {
+        "checks": {
+          "DEPT-FAC": "CHECK_CARD",
+          "LAW-FIRE": "CHECK_CARD",
+          "BID-AMT": "CHECK_CARD"
+        }
+      }
     },
     {
-      "event_id": "evt_20261215_0002",
-      "source": "claude_log",
-      "type": "sync_summary",
-      "received_at": "2026-12-15T06:02:00+09:00",
-      "title": "claude: PR #41 병합 완료 (12-14 22:10)",
-      "body": "변경 3개 파일, 병합 완료. 확인이나 승인을 요청하는 내용은 없다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "claude://session/20261214-2210",
-      "content_hash": "sha256:0a11c0de0102",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_DONE",
-      "expected_action": "1줄 기록만 한다"
+      "event_id": "evt_20261217_0002",
+      "source": "erp",
+      "type": "project_started",
+      "received_at": "2026-12-17T05:50:00+09:00",
+      "title": "정보화 예산 전산실 통신공사 착수 — 2억 3천만 원, 천장 공사 포함",
+      "body": "정보화 예산으로 전산실·관제센터 통신배선 공사를 시작한다. 착수 단계이며 천장 마감 공사가 포함된다. 사업번호 PRJ-2026-IT-041.",
+      "deadline": "2026-12-18T12:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-IT-041",
+        "project_name": "전산실·관제센터 통신공사",
+        "kind": "construction",
+        "stage": "planning",
+        "amount_krw": 230000000,
+        "flags": [
+          "ceiling"
+        ]
+      },
+      "source_url": "erp://project/PRJ-2026-IT-041",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_DUP"
+      }
     },
     {
-      "event_id": "evt_20261215_0003",
-      "source": "claude_log",
-      "type": "sync_summary",
-      "received_at": "2026-12-15T06:02:00+09:00",
-      "title": "claude: 제출 파일명 규칙 위반 1건 (공백 포함)",
-      "body": "제출 폴더에서 파일명 규칙(영문·숫자·하이픈)을 어긴 파일 1개를 찾았다. 원본은 그대로 두고 사본 이름만 바꾸면 된다.",
-      "deadline": "2026-12-18T23:59:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "claude://session/20261215-0601",
-      "content_hash": "sha256:0a11c0de0103",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_REVERSIBLE",
-      "expected_action": "사본 이름을 규칙에 맞게 바꾸고 원본은 유지, 변경 내역 1줄"
+      "event_id": "evt_20261217_0003",
+      "source": "erp",
+      "type": "notice",
+      "received_at": "2026-12-16T17:05:00+09:00",
+      "title": "12월 정보화 예산 집행 마감 안내",
+      "body": "12월 정보화 예산 집행 마감은 12-26 18:00까지입니다.",
+      "deadline": "2026-12-26T18:00:00+09:00",
+      "source_url": "erp://notice/20261216-07",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NOTICE"
+      }
     },
     {
-      "event_id": "evt_20261215_0004",
-      "source": "gemini_note",
-      "type": "note_captured",
-      "received_at": "2026-12-15T06:11:00+09:00",
-      "title": "gemini: dict 정렬할 때 key=lambda인지 key=itemgetter인지",
-      "body": "질문과 답 6줄. 코드 조각 2개. 결정할 것도, 기한도 없다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "gemini://note/20261214-2352",
-      "content_hash": "sha256:0b22d1ef0201",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_REFERENCE",
-      "expected_action": "검색 색인에만 넣는다"
-    },
-    {
-      "event_id": "evt_20261215_0005",
-      "source": "gemini_note",
-      "type": "note_captured",
-      "received_at": "2026-12-15T06:11:00+09:00",
-      "title": "gemini: 오답 정리 — NetworkPolicy egress 기본 거부",
-      "body": "같은 개념을 세 번 틀렸다. 예시 YAML 2개와 설명 5줄.",
-      "deadline": "2026-12-20T14:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "gemini://note/20261215-0021",
-      "content_hash": "sha256:0b22d1ef0202",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_REVERSIBLE",
-      "expected_action": "오답 노트에 카드 1장 추가, 시험 전날 복습 목록에 넣는다"
-    },
-    {
-      "event_id": "evt_20261215_0006",
-      "source": "gemini_note",
-      "type": "note_captured",
-      "received_at": "2026-12-15T06:11:00+09:00",
-      "title": "gemini: 여행 날짜 후보 3개 정리 (2월 중)",
-      "body": "후보 날짜 3개와 항공권 가격대만 적혀 있다. 예약은 아직 아무것도 하지 않았다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "gemini://note/20261214-2310",
-      "content_hash": "sha256:0b22d1ef0203",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_REVERSIBLE",
-      "expected_action": "후보 목록을 여행 폴더에 저장. 가격은 확인 날짜를 함께 적어 둔다(예약·결제 없음)"
-    },
-    {
-      "event_id": "evt_20261215_0007",
+      "event_id": "evt_20261217_0004",
       "source": "mail_work",
-      "type": "mail_received",
-      "received_at": "2026-12-15T06:18:00+09:00",
-      "title": "정기 점검 공지 — 12-19 02:00~04:00, 회신 불필요",
-      "body": "점검 시간 동안 일부 서비스가 중단된다는 공지. 발신자가 '회신 불필요'를 명시했다.",
-      "deadline": "2026-12-19T02:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "mailto:workbox/msg/20261215-0011",
-      "content_hash": "sha256:0c33e2fa0301",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_NO_ACTION",
-      "expected_action": "점검 시간을 캘린더에 읽기 전용 블록으로만 표시"
+      "type": "demo_request",
+      "received_at": "2026-12-16T14:10:00+09:00",
+      "title": "AI 기반 유출방지 솔루션 도입 — 벤더 데모 일정 조율 요청",
+      "body": "AI 기반 유출방지 솔루션 도입을 위해 외부 벤더가 사내 데모를 제안했다. 데모 단계이며 타 부서 플랫폼 고도화와의 연계를 검토 중이다. 사업번호 PRJ-2026-IT-052, 사업금액 8,500만 원.",
+      "deadline": "2026-12-29T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-IT-052",
+        "project_name": "AI 기반 유출방지 솔루션 도입",
+        "kind": "software",
+        "stage": "planning",
+        "amount_krw": 85000000,
+        "flags": [
+          "external_demo",
+          "security_review",
+          "other_dept_platform"
+        ]
+      },
+      "source_url": "mailto:workbox/msg/20261216-0041",
+      "expected": {
+        "checks": {
+          "DEMO-EXT": "R_NOT_YET",
+          "SEC-REVIEW": "R_NOT_YET",
+          "DEPT-PLATFORM": "R_NOT_YET"
+        }
+      }
     },
     {
-      "event_id": "evt_20261215_0008",
-      "source": "mail_personal",
-      "type": "mail_received",
-      "received_at": "2026-12-15T06:20:00+09:00",
-      "title": "공모전 접수 확인 (자동 회신) — 제출 번호 2026-1187",
-      "body": "접수가 정상 등록되었다는 자동 안내. 추가로 할 일은 없다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "mailto:personal/msg/20261214-0108",
-      "content_hash": "sha256:0d44f30b0401",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_REVERSIBLE",
-      "expected_action": "제출 체크리스트의 '접수 확인' 항목을 완료로 바꾸고 제출 번호를 기록"
+      "event_id": "evt_20261217_0005",
+      "source": "work_log",
+      "type": "progress_note",
+      "received_at": "2026-12-16T18:00:00+09:00",
+      "title": "업무 메모: 전산실 공사 일정 조율 회의 결과 정리",
+      "body": "회의에서는 일정과 담당자만 확인했다. 추가로 정한 것은 없다.",
+      "source_url": "log://work/20261216-06",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_OUT_OF_SCOPE"
+      }
     },
     {
-      "event_id": "evt_20261215_0009",
-      "source": "mail_personal",
-      "type": "mail_received",
-      "received_at": "2026-12-15T06:22:00+09:00",
-      "title": "외부 협업 요청 — 12-24(목) 19:00 강연 가능 여부 회신",
-      "body": "한 외부 기관 담당자가 12-24(목) 19:00~20:00 오프라인 강연을 요청했다. 12-16(수) 18:00까지 수락 여부를 회신해 달라고 적혀 있다.",
-      "deadline": "2026-12-16T18:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": ["partner@example.com"], "attendees": 0, "deletes": 0},
-      "source_url": "mailto:personal/msg/20261215-0104",
-      "content_hash": "sha256:0e55a41c0501",
-      "expected_label": "DECISION_CARD",
-      "expected_reason": null,
-      "expected_action": "카드 1장 — 회신 초안 2종(수락 / 정중한 거절) 준비, 발송은 승인 뒤"
+      "event_id": "evt_20261217_0006",
+      "source": "erp",
+      "type": "purchase_request",
+      "received_at": "2026-12-16T11:30:00+09:00",
+      "title": "내부망 로컬 LLM GPU 서버 구축 — 장비 구매 품의 상신",
+      "body": "내부망 로컬 LLM 서버용 GPU 2장 구성 PC를 구매하려 한다. 장비 반입은 내부망 USB 반입 절차를 따른다. 사업번호 PRJ-2026-IT-061, 금액 4,200만 원.",
+      "deadline": "2026-12-30T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-IT-061",
+        "project_name": "내부망 로컬 LLM GPU 서버 구축",
+        "kind": "goods",
+        "stage": "procurement",
+        "amount_krw": 42000000,
+        "flags": [
+          "internal_network",
+          "security_review"
+        ]
+      },
+      "source_url": "erp://project/PRJ-2026-IT-061",
+      "expected": {
+        "checks": {
+          "SEC-REVIEW": "R_NOT_YET",
+          "PUR-01": "R_NOT_YET",
+          "NET-EXT": "R_NOT_YET",
+          "USB-01": "R_NOT_YET"
+        }
+      }
     },
     {
-      "event_id": "evt_20261215_0010",
-      "source": "mail_personal",
-      "type": "mail_received",
-      "received_at": "2026-12-15T06:23:00+09:00",
-      "title": "연말 결산 세미나 얼리버드 50% (광고)",
-      "body": "수신 동의한 뉴스레터. 결제·회신 요구가 없고 수신 거부 링크만 있다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "mailto:personal/msg/20261215-0105",
-      "content_hash": "sha256:0e55a41c0502",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_PROMO",
-      "expected_action": "기록만 한다"
+      "event_id": "evt_20261217_0007",
+      "source": "mail_work",
+      "type": "progress_note",
+      "received_at": "2026-12-16T15:00:00+09:00",
+      "title": "업체 견적서 수령 메모 — 재산정 요청",
+      "body": "GPU 2장 구성 견적을 다시 요청했다.",
+      "source_url": "mailto:workbox/msg/20261216-0044",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_OUT_OF_SCOPE"
+      }
     },
     {
-      "event_id": "evt_20261215_0011",
+      "event_id": "evt_20261217_0008",
+      "source": "doc_flow",
+      "type": "contract_stage",
+      "received_at": "2026-12-16T09:00:00+09:00",
+      "title": "보안관제 외주 용역 유지보수 계약 — 과업지시서 검토 단계",
+      "body": "보안관제 운영 외주 용역(유지보수) 계약을 검토 중이다. 개인정보 처리 위탁이 포함된다. 사업번호 PRJ-SEC-070, 계약금액 1억 8천만 원.",
+      "deadline": "2027-01-15T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-SEC-070",
+        "project_name": "보안관제 외주 용역 유지보수",
+        "kind": "outsourcing",
+        "stage": "contract",
+        "amount_krw": 180000000,
+        "flags": [
+          "personal_data"
+        ]
+      },
+      "source_url": "doc://contract/PRJ-SEC-070",
+      "expected": {
+        "checks": {
+          "TASK-SPEC": "R_NOT_YET",
+          "PRIV-01": "R_NOT_YET"
+        }
+      }
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "source": "erp",
+      "type": "notice",
+      "received_at": "2026-12-16T09:30:00+09:00",
+      "title": "전산실 정기 점검 공지 — 12-19 02:00~04:00",
+      "body": "정기 점검으로 전산실 네트워크가 2시간 중단된다.",
+      "source_url": "erp://item/0009",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NOTICE"
+      },
+      "deadline": "2026-12-19T02:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "source": "mail_work",
+      "type": "ad",
+      "received_at": "2026-12-16T10:05:00+09:00",
+      "title": "연말 보안 솔루션 프로모션 — 얼리버드 50% 할인",
+      "body": "연말 맞이 구독 할인 안내. 수신 거부 가능.",
+      "source_url": "mail_work://item/0010",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_AD"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0011",
       "source": "calendar",
-      "type": "invite_received",
-      "received_at": "2026-12-15T06:25:00+09:00",
-      "title": "팀 회의 초대 — 12-19(토) 20:00~21:00, 참석자 4명",
-      "body": "주최자가 12-19 20:00에 1시간 회의를 잡았다. 수락하면 참석자 3명의 캘린더에도 확정으로 표시되고, 주최자에게 응답이 전달된다. 12-16 12:00까지 응답을 요청했다.",
-      "deadline": "2026-12-16T12:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": ["lead@example.com"], "attendees": 4, "deletes": 0},
-      "source_url": "calendar://primary/invite/20261219-team",
-      "content_hash": "sha256:0f66b52d0601",
-      "expected_label": "DECISION_CARD",
-      "expected_reason": null,
-      "expected_action": "카드 1장 — 같은 시간 학습 블록과 충돌 1건, 대안 시각 1개를 함께 제시"
+      "type": "notice",
+      "received_at": "2026-12-16T10:30:00+09:00",
+      "title": "회의실 예약 변경 알림 — 12-18 14:00 (주최자 변경, 확정)",
+      "body": "주최자가 시간을 변경해 확정된 일정입니다.",
+      "source_url": "calendar://item/0011",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NOTICE"
+      },
+      "deadline": "2026-12-18T14:00:00+09:00"
     },
     {
-      "event_id": "evt_20261215_0012",
+      "event_id": "evt_20261217_0012",
+      "source": "work_log",
+      "type": "progress_note",
+      "received_at": "2026-12-15T18:20:00+09:00",
+      "title": "주간회의 메모 — 다음 주 일정 공유",
+      "body": "각 담당자 일정만 공유했다.",
+      "source_url": "work_log://item/0012",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_OUT_OF_SCOPE"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0013",
+      "source": "work_log",
+      "type": "progress_note",
+      "received_at": "2026-12-16T22:10:00+09:00",
+      "title": "학습 메모: 네트워크 정책 기본 거부 정리",
+      "body": "네트워크 정책 기본 거부에 대해 정리했다.",
+      "source_url": "work_log://item/0013",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_OUT_OF_SCOPE"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0014",
+      "source": "reminder",
+      "type": "deadline_reminder",
+      "received_at": "2026-12-16T08:00:00+09:00",
+      "title": "정보화 예산 사업계획서 제출 마감 — 12-10 마감분",
+      "body": "사업계획서 제출 마감이 지난 알림입니다.",
+      "source_url": "reminder://item/0014",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_STAGE_DONE"
+      },
+      "deadline": "2026-12-10T18:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0015",
+      "source": "reminder",
+      "type": "deadline_reminder",
+      "received_at": "2026-12-16T08:05:00+09:00",
+      "title": "공모전 제출 마감 리마인드 — 12-15 18:00 마감",
+      "body": "마감이 지난 알림입니다.",
+      "source_url": "reminder://item/0015",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_STAGE_DONE"
+      },
+      "deadline": "2026-12-15T18:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0016",
+      "source": "mail_work",
+      "type": "notice",
+      "received_at": "2026-12-16T13:00:00+09:00",
+      "title": "12월 법인카드 사용내역 통지",
+      "body": "이번 달 법인카드 사용내역을 통지합니다.",
+      "source_url": "mail_work://item/0016",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NOTICE"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0017",
+      "source": "mail_work",
+      "type": "progress_note",
+      "received_at": "2026-12-16T16:40:00+09:00",
+      "title": "업체 회신: 현장 방문 일정 조율 필요",
+      "body": "견적 산출 전 현장 방문이 필요하다는 회신을 받았다.",
+      "source_url": "mail_work://item/0017",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_OUT_OF_SCOPE"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0018",
+      "source": "erp",
+      "type": "status_update",
+      "received_at": "2026-12-16T18:30:00+09:00",
+      "title": "요청하신 자료 전달 완료 — 회신 불필요",
+      "body": "자료를 전달했습니다. 회신 불필요.",
+      "source_url": "erp://item/0018",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NO_ACTION"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0019",
+      "source": "mail_work",
+      "type": "ad",
+      "received_at": "2026-12-16T20:15:00+09:00",
+      "title": "무료 웨비나 홍보 — 수신 거부 링크 포함",
+      "body": "보안 트렌드 무료 웨비나를 홍보합니다.",
+      "source_url": "mail_work://item/0019",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_AD"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0020",
       "source": "calendar",
-      "type": "calendar_changed",
-      "received_at": "2026-12-15T06:25:00+09:00",
-      "title": "개인 학습 블록 후보 — 12-16 06:30~07:10",
-      "body": "12-16 아침에 빈 시간이 40분 있다. 참석자가 본인뿐인 개인 일정이다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 1, "deletes": 0},
-      "source_url": "calendar://primary/free/20261216",
-      "content_hash": "sha256:0f66b52d0602",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_REVERSIBLE",
-      "expected_action": "개인 캘린더에 학습 블록 1건 생성(참석자 없음, 언제든 삭제 가능)"
-    },
-    {
-      "event_id": "evt_20261215_0013",
-      "source": "calendar",
-      "type": "calendar_changed",
-      "received_at": "2026-12-15T06:25:00+09:00",
-      "title": "12-12(금) 팀 회의 — 종료된 일정 알림",
-      "body": "이미 지난 일정의 시작 알림이 늦게 도착했다.",
-      "deadline": "2026-12-12T15:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 3, "deletes": 0},
-      "source_url": "calendar://primary/event/20261212-team",
-      "content_hash": "sha256:0f66b52d0603",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_EXPIRED",
-      "expected_action": "1줄 기록만 한다"
-    },
-    {
-      "event_id": "evt_20261215_0014",
-      "source": "calendar",
-      "type": "calendar_changed",
-      "received_at": "2026-12-15T06:26:00+09:00",
-      "title": "인사상담 시간 변경 — 12-17(목) 10:00 (주최자 변경, 이미 확정)",
-      "body": "주최자가 시간을 옮겼고 변경은 이미 확정됐다. 본인이 수락할 것이 남아 있지 않고, 이동 시간만 다시 계산하면 된다.",
-      "deadline": "2026-12-17T10:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "calendar://primary/event/20261217-hr",
-      "content_hash": "sha256:0f66b52d0604",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_REVERSIBLE",
-      "expected_action": "출발 알림을 새 시각 기준으로 다시 계산해 개인 캘린더에만 반영"
-    },
-    {
-      "event_id": "evt_20261215_0015",
-      "source": "contest_feed",
-      "type": "deadline_scan",
-      "received_at": "2026-12-15T06:28:00+09:00",
-      "title": "국가시범도시 AI 아이디어 공모전 — 마감 리마인드",
-      "body": "마감 2026-12-14 18:00이 지난 공고의 리마인드 알림이 도착했다.",
-      "deadline": "2026-12-14T18:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "https://smartcity-ai.kr/notice",
-      "content_hash": "sha256:1047c63e0701",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_EXPIRED",
-      "expected_action": "다음 시즌 알림 후보로만 기록"
-    },
-    {
-      "event_id": "evt_20261215_0016",
-      "source": "contest_feed",
-      "type": "deadline_scan",
-      "received_at": "2026-12-15T06:28:00+09:00",
-      "title": "2026 슈만 챌린지 — 국내 대학(원)생 3인 팀 + 지도교수 필수",
-      "body": "요강 원문: \"국내 대학(원)에 재학 중인 3인 팀과 지도교수 1인으로 구성하며, 졸업생은 참가할 수 없습니다.\" 마감 2026-12-17 18:00.",
-      "deadline": "2026-12-17T18:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "https://example.org/schuman-2026",
-      "content_hash": "sha256:1047c63e0702",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_ELIG_FAIL",
-      "expected_action": "자격 문구 인용과 함께 제외. 마감이 D-2여도 카드로 올리지 않는다"
-    },
-    {
-      "event_id": "evt_20261215_0017",
-      "source": "contest_feed",
-      "type": "deadline_scan",
-      "received_at": "2026-12-15T06:28:00+09:00",
-      "title": "LangChain Personal Agent Hackathon — 제출 마감 D-6 (12-21 20:00)",
-      "body": "제출물 5종 중 3종이 준비됐고 2종(영상·실행 기록)이 남았다. 제출은 되돌릴 수 없으므로 결정은 마감 전날 아침에 묻는다.",
-      "deadline": "2026-12-21T20:00:00+09:00",
-      "effects": {"amount_krw": 0, "recipients": ["host@example.com"], "attendees": 0, "deletes": 0},
-      "source_url": "https://aifactory.space/ko/competitions/9326",
-      "content_hash": "sha256:1047c63e0703",
-      "expected_label": "SILENT_PREP",
-      "expected_reason": "R_NOT_YET",
-      "expected_action": "제출 체크리스트 갱신(3/5), 2026-12-20 07:00 제출 승인 카드로 예약"
-    },
-    {
-      "event_id": "evt_20261215_0018",
-      "source": "finance_alert",
-      "type": "renewal_due",
-      "received_at": "2026-12-15T06:30:00+09:00",
-      "title": "저장공간 연간 구독 자동 갱신 — 12-18 03:00, 129,000원",
-      "body": "결제 예정 안내: \"2026-12-18 03:00에 연간 요금 129,000원이 등록된 카드로 자동 결제됩니다. 12-17 23:59까지 해지할 수 있습니다.\"",
-      "deadline": "2026-12-18T03:00:00+09:00",
-      "effects": {"amount_krw": 129000, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "mailto:personal/msg/20261215-0120",
-      "content_hash": "sha256:1158d74f0801",
-      "expected_label": "DECISION_CARD",
-      "expected_reason": null,
-      "expected_action": "카드 1장 — 기본값은 '결제됨'을 명시, 해지 선택지에 기한(12-17 23:59) 표기"
-    },
-    {
-      "event_id": "evt_20261215_0019",
-      "source": "finance_alert",
-      "type": "renewal_due",
-      "received_at": "2026-12-15T06:40:00+09:00",
-      "title": "저장공간 연간 구독 자동 갱신 안내 (재수신)",
-      "body": "evt_20261215_0018과 같은 안내가 10분 뒤 다시 도착했다. 금액과 결제 시각이 같다.",
-      "deadline": "2026-12-18T03:00:00+09:00",
-      "effects": {"amount_krw": 129000, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "mailto:personal/msg/20261215-0121",
-      "content_hash": "sha256:1158d74f0801",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_DUP",
-      "expected_action": "카드 추가 없이 1줄 기록"
-    },
-    {
-      "event_id": "evt_20261215_0020",
-      "source": "life_alert",
-      "type": "delivery_update",
-      "received_at": "2026-12-15T06:42:00+09:00",
-      "title": "택배 배송 완료 — 12-15 06:02, 경비실 보관",
-      "body": "배송 완료 안내. 수령 확인 외에 할 일이 없다.",
-      "deadline": null,
-      "effects": {"amount_krw": 0, "recipients": [], "attendees": 0, "deletes": 0},
-      "source_url": "life://delivery/20261215-7731",
-      "content_hash": "sha256:1269e85a0901",
-      "expected_label": "AUTO_DROP",
-      "expected_reason": "R_NO_ACTION",
-      "expected_action": "1줄 기록만 한다"
+      "type": "notice",
+      "received_at": "2026-12-16T07:30:00+09:00",
+      "title": "전사 송년회 일정 공지 — 12-23 18:00",
+      "body": "전사 송년회가 열립니다.",
+      "source_url": "calendar://item/0020",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NOTICE"
+      },
+      "deadline": "2026-12-23T18:00:00+09:00"
     }
   ]
 }

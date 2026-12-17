@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 바운더리 체크리스트 — 2026-12-17 · 카드 3장</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f7; color: #16181d;
+         font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         line-height: 1.55; }
+  main { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  .summary { font-size: 14px; color: #5b626e; }
+  .summary b { color: #16181d; }
+  .card { background: #fff; border: 1px solid #e3e6ea; border-radius: 14px;
+          padding: 20px 22px; margin: 16px 0; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  .card.alert { border-color: #f0b4ae; box-shadow: 0 1px 2px rgba(180,35,24,.08); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: #5b626e;
+         background: #eef1f4; border-radius: 999px; padding: 2px 10px; margin-bottom: 12px; }
+  .tag.warn { color: #b42318; background: #fdecea; }
+  .tag.domain { color: #1d4ed8; background: #e8efff; }
+  .q { font-size: 19px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.3px; }
+  .why { font-size: 13px; color: #5b626e; margin: 0 0 14px; }
+  ul.choices { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.choices li { border: 1px solid #e3e6ea; border-radius: 10px; padding: 10px 12px; margin: 6px 0;
+                  font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  ul.choices li .btn { flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 6px;
+                       padding: 2px 8px; background: #16181d; color: #fff; }
+  ul.choices li.alt { border-style: dashed; }
+  ul.choices li.alt .btn { background: #5b626e; }
+  ul.choices li .cost { color: #5b626e; }
+  dl { margin: 0; font-size: 13.5px; }
+  dl div { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid #f0f2f5; }
+  dt { flex: 0 0 92px; color: #5b626e; font-weight: 600; }
+  dd { margin: 0; }
+  dd.default.risk { color: #b42318; font-weight: 700; }
+  blockquote { margin: 4px 0 0; padding: 8px 12px; background: #f7f8fa; border-left: 3px solid #c9ced6;
+               border-radius: 0 8px 8px 0; font-size: 13px; color: #3d434d; }
+  blockquote cite { display: block; margin-top: 4px; font-size: 11.5px; color: #8b929d; font-style: normal;
+                    word-break: break-all; }
+  .deferred { font-size: 13px; color: #5b626e; background: #eef1f4; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  footer { margin-top: 24px; font-size: 12px; color: #8b929d; }
+  footer code { background: #eceff2; border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>업무 바운더리 체크리스트 — 2026-12-17 07:00</h1>
+    <p class="summary">오늘 확인 카드 <b>3장</b> · 자동 처리 <b>1줄</b>
+      · 심사위원용 재현 <code>make replay SC=s2_duplicate</code></p>
+  </header>
+
+  
+  <section class="card alert">
+    <span class="tag domain">유관부서</span>
+    <span class="tag warn">카드 1/3 ·
+      기한 12-18 12:00</span>
+    <p class="q">전산실 공사 유관부서(시설·전기)에 협의하셨나요?</p>
+    <p class="why">착수 단계 · 금액 2억 3천만 원 · 응답 기한 12-18 12:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>유관부서 협의 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>12-18 07:00에 다시 묻기 <span class="cost">기한 1시간 전</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 유관부서 협의 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 오늘은 협의 여부가 확인되지 않은 채 남습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>확인 기록은 되돌릴 수 있지만, 착수 뒤에는 설계 변경 비용이 듭니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“전산 장비실 공사는 시설 담당부서와 전기·통신 담당부서의 사전 협의를 거친다.”<cite>rule://org/chart</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>착수 전에 시설·전기 담당부서와 협의하는 편이 설계 변경을 줄입니다.</dd></div>
+    </dl>
+  </section>
+  
+  <section class="card alert">
+    <span class="tag domain">법규</span>
+    <span class="tag warn">카드 2/3 ·
+      기한 12-18 12:00</span>
+    <p class="q">천장 공사 포함 — 소방시설 검토를 받으셨나요?</p>
+    <p class="why">천장 공사 포함 · 착수·발주 단계 · 기한 12-18 12:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>소방시설 검토 완료로 원장에 기록 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>12-18 07:00에 다시 묻기 <span class="cost">기한 1시간 전</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 소방 검토 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 소방 검토 없이 천장 공사가 착수될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>천장 마감 뒤 소방 설비를 보완하면 재시공 비용이 발생합니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“천장 공사가 포함된 사업은 착수·발주 단계에서 소방 담당부서의 검토를 받는다.”<cite>law://fire</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>감지기·스프링클러 이설 여부를 먼저 확정한 뒤 착수하는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+  <section class="card">
+    <span class="tag domain">입찰·계약</span>
+    <span class="tag">카드 3/3 ·
+      기한 12-18 12:00</span>
+    <p class="q">2억 3천만 원 — 입찰 방식으로 발주할지 확인했나요?</p>
+    <p class="why">추정가격 2억 3천만 원 · 지침 기준 1억 원 이상</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>입찰 방식 검토 완료로 원장에 기록 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>12-18 07:00에 다시 묻기 <span class="cost">기한 1시간 전</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 입찰 검토 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 발주 방식이 정해지지 않아 다음 단계가 멈춥니다</dd></div>
+      <div><dt>되돌리기</dt><dd>계약을 체결한 뒤에는 발주 방식을 되돌리기 어렵습니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“추정가격 1억 원 이상인 공사·용역·물품은 경쟁입찰을 원칙으로 한다.”<cite>rule://contract</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>금액 기준을 넘으므로 경쟁입찰 절차를 먼저 확인하는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+
+  
+  
+
+  <footer>판정은 룰셋, 문장은 모델. 확인 없이는 발주·계약·대금지급 0건.
+    같은 입력은 <code>make replay SC=s2_duplicate</code>에서 같은 카드로 재현됩니다.</footer>
+</main>
+</body>
+</html>

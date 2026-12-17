@@ -1,15 +1,15 @@
 id: s1_normal
-title: "정상 — 20건에서 카드 3장"
-date: "2026-12-15"
-run_at: "2026-12-15T07:00:00+09:00"
+title: "정상 — 업무 이벤트 20건에서 확인 카드 3장"
+date: "2026-12-17"
+run_at: "2026-12-17T07:00:00+09:00"
 events_from: data/sample_events.json
-available_min: 45          # 오늘 남은 빈 시간(이동·식사 차감 후) → raw 15 → 카드 3장
-out_dir: out/2026-12-15
+available_min: 45          # 남은 빈 시간 45분 ÷ 카드 1장 3분 → 15 → 상한(max_cards 3)
+out_dir: out/2026-12-17
 expect:
-  total: 20
-  AUTO_DROP: 9
-  SILENT_PREP: 8
-  DECISION_CARD: 3
+  events: 20
+  rows: 28
+  CHECK_CARD: 3
+  AUTO_PASS: 9
+  SKIP: 16
   cards: 3
   deferred: 0
-  executed_without_approval: 0

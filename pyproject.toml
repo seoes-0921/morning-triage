@@ -1,7 +1,7 @@
 [project]
-name = "decision-inbox"
+name = "boundary-check"
 version = "0.1.0"
-description = "결정함(Decision Inbox) — 되돌릴 수 없는 결정만 승인/보류/버림 카드로 남기는 개인 에이전트"
+description = "업무 바운더리 체크리스트 — 사업 진행 이벤트마다 유관부서·법규·입찰·대금지급 체크 항목을 확인 카드로 올리는 개인 에이전트"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "seoes-0921", email = "365244377+seoes-0921@users.noreply.github.com" }]

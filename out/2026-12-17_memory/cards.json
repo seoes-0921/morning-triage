@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-17",
+  "run_time": "07:00",
+  "scenario": "s3_memory",
+  "cards": [
+    {
+      "card_id": "card_01",
+      "event_id": "evt_20261217_0001",
+      "rule_id": "LAW-FIRE",
+      "check_key": "PRJ-2026-IT-041|LAW-FIRE",
+      "domain": "법규",
+      "priority": 20,
+      "question": "천장 공사 포함 — 소방시설 검토를 받으셨나요?",
+      "why_now": "천장 공사 포함 · 착수·발주 단계 · 기한 12-18 12:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "검토 완료",
+          "effect": "소방시설 검토 완료로 원장에 기록",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "12-18 07:00에 다시 묻기",
+          "cost": "기한 1시간 전"
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 소방 검토 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 소방 검토 없이 천장 공사가 착수될 수 있습니다",
+      "undo_cost": "천장 마감 뒤 소방 설비를 보완하면 재시공 비용이 발생합니다",
+      "evidence": [
+        {
+          "url": "law://fire",
+          "quote": "천장 공사가 포함된 사업은 착수·발주 단계에서 소방 담당부서의 검토를 받는다."
+        }
+      ],
+      "recommendation": "감지기·스프링클러 이설 여부를 먼저 확정한 뒤 착수하는 편이 낫습니다.",
+      "rank": 1,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.92,
+      "default_proceeds": false,
+      "deadline": "2026-12-18T12:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    }
+  ],
+  "deferred": [],
+  "reserved": [],
+  "auto_count": 3
+}

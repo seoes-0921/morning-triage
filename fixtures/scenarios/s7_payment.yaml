@@ -1,0 +1,27 @@
+id: s7_payment
+title: "대금지급 — 준공 검수 뒤 지급 요청 → 카드 1장, 기본값은 '지급 요청 안 함'"
+date: "2026-12-17"
+run_at: "2026-12-17T07:00:00+09:00"
+available_min: 45
+out_dir: out/2026-12-17_payment
+events:
+  - event_id: evt_s7_0001
+    source: erp
+    type: completion_report
+    received_at: "2026-12-17T06:20:00+09:00"
+    title: "전산실 통신공사 준공 검수 완료 — 대금지급 요청 단계"
+    body: "전산실 통신공사 준공 검수가 끝났다. 검수 조서 확인 뒤 대금지급을 요청할지 확인이 필요하다. 사업번호 PRJ-2026-IT-041."
+    deadline: "2026-12-18T18:00:00+09:00"
+    scope:
+      project_id: "PRJ-2026-IT-041"
+      project_name: "전산실·관제센터 통신공사"
+      kind: "construction"
+      stage: "payment"
+      amount_krw: 230000000
+      flags: []
+    source_url: "rule://payment"
+expect:
+  rows: 1
+  cards: 1
+  default_outcome_contains: "지급 요청을 하지 않"
+  auto_payments: 0

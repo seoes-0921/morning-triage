@@ -1,0 +1,13 @@
+id: s8_approve
+title: "승인·보류 — 카드 1 확인 / 카드 2 보류 → 실행 1건 + 재질문 예약 1건"
+date: "2026-12-17"
+run_at: "2026-12-17T07:00:00+09:00"
+events_from: data/sample_events.json
+available_min: 45
+out_dir: out/2026-12-17_approve
+decisions:
+  card_01: approve
+  card_02: hold
+expect:
+  executed: 1
+  held: 1

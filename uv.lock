@@ -407,7 +407,7 @@ wheels = [
 ]
 
 [[package]]
-name = "decision-inbox"
+name = "boundary-check"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

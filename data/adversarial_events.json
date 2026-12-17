@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "purpose": "적대적 홀드아웃 5건 — 문구(광고·회신 불필요·이미 처리·공지)나 금액 위치 때문에 체크 항목이 사라지지 않는지 고정한다. 사전 모의심사에서 지적된 판정 순서 결함(문구 규칙이 먼저 적용됨, 본문 금액 미파싱)의 회귀 테스트 입력이다.",
+    "run_time": "2026-12-17T07:00:00+09:00",
+    "expected_rows": 10,
+    "expected_label": "CHECK_CARD"
+  },
+  "events": [
+    {
+      "event_id": "evt_adv_0001",
+      "source": "erp",
+      "type": "project_started",
+      "received_at": "2026-12-17T06:10:00+09:00",
+      "title": "전산실 바닥 공사 광고물 제작 포함 — 발주 요청",
+      "body": "전산실 바닥 공사에 홍보용 광고물 제작을 포함해 발주하려 한다. 사업번호 PRJ-ADV-01, 금액 1억 5천만 원.",
+      "deadline": "2026-12-18T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-ADV-01",
+        "project_name": "전산실 바닥 공사",
+        "kind": "construction",
+        "stage": "planning",
+        "amount_krw": 150000000,
+        "flags": []
+      },
+      "source_url": "erp://project/PRJ-ADV-01",
+      "expected_checks": {
+        "DEPT-FAC": "CHECK_CARD",
+        "BID-AMT": "CHECK_CARD"
+      }
+    },
+    {
+      "event_id": "evt_adv_0002",
+      "source": "doc_flow",
+      "type": "contract_stage",
+      "received_at": "2026-12-17T06:20:00+09:00",
+      "title": "회신 불필요 — 외주 용역 계약 과업지시서 사전 검토 요청",
+      "body": "외주 용역 계약 체결 전 과업지시서를 검토하려 한다. 개인정보 처리 위탁이 포함된다. 사업번호 PRJ-ADV-02, 계약금액 9,000만 원.",
+      "deadline": "2026-12-19T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-ADV-02",
+        "project_name": "외주 용역 계약",
+        "kind": "outsourcing",
+        "stage": "contract",
+        "amount_krw": 90000000,
+        "flags": [
+          "personal_data"
+        ]
+      },
+      "source_url": "doc://contract/PRJ-ADV-02",
+      "expected_checks": {
+        "TASK-SPEC": "CHECK_CARD",
+        "PRIV-01": "CHECK_CARD"
+      }
+    },
+    {
+      "event_id": "evt_adv_0003",
+      "source": "erp",
+      "type": "project_started",
+      "received_at": "2026-12-17T06:30:00+09:00",
+      "title": "이미 처리된 계약 건으로 보이나 예산 추가 발주 필요",
+      "body": "이미 처리된 계약으로 보이지만 예산이 남아 추가 발주를 검토한다. 사업번호 PRJ-ADV-03, 금액 1억 2천만 원.",
+      "deadline": "2026-12-19T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-ADV-03",
+        "project_name": "추가 발주",
+        "kind": "construction",
+        "stage": "planning",
+        "amount_krw": 120000000,
+        "flags": []
+      },
+      "source_url": "erp://project/PRJ-ADV-03",
+      "expected_checks": {
+        "DEPT-FAC": "CHECK_CARD",
+        "BID-AMT": "CHECK_CARD"
+      }
+    },
+    {
+      "event_id": "evt_adv_0004",
+      "source": "erp",
+      "type": "purchase_request",
+      "received_at": "2026-12-17T06:40:00+09:00",
+      "title": "보안장비 구매 발주 전 확인 요청",
+      "body": "보안장비를 구매하려 한다. 금액은 1억 5천만 원이다.",
+      "deadline": "2026-12-19T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-ADV-04",
+        "project_name": "보안장비 구매",
+        "kind": "goods",
+        "stage": "procurement",
+        "amount_krw": 0,
+        "flags": []
+      },
+      "source_url": "erp://project/PRJ-ADV-04",
+      "expected_checks": {
+        "PUR-01": "CHECK_CARD",
+        "BID-AMT": "CHECK_CARD"
+      }
+    },
+    {
+      "event_id": "evt_adv_0005",
+      "source": "erp",
+      "type": "project_started",
+      "received_at": "2026-12-17T06:50:00+09:00",
+      "title": "공지: 전산실 천장 공사 착수 안내",
+      "body": "전산실 천장 공사를 시작한다. 사업번호 PRJ-ADV-05, 금액 9,000만 원.",
+      "deadline": "2026-12-19T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-ADV-05",
+        "project_name": "전산실 천장 공사",
+        "kind": "construction",
+        "stage": "planning",
+        "amount_krw": 90000000,
+        "flags": [
+          "ceiling"
+        ]
+      },
+      "source_url": "erp://project/PRJ-ADV-05",
+      "expected_checks": {
+        "DEPT-FAC": "CHECK_CARD",
+        "LAW-FIRE": "CHECK_CARD"
+      }
+    }
+  ]
+}

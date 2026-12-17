@@ -1,1 +1,0 @@
-{"ts": "2026-12-15T07:00:00+09:00", "card_id": "card_02", "event_id": "evt_20261215_0009", "action": "send_reply", "idempotency_key": "act_20261215_evt_20261215_0009_send_reply", "status": "rejected", "draft_deleted": true, "default_proceeded": false, "reason_code": "R_USER_REJECTED"}
