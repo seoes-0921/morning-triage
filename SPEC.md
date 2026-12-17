@@ -15,7 +15,7 @@
 판정의 중심 축은 실무 사고가 나는 **3대 지점**이다.
 ① **계약유형**(물품·공사·용역 중 무엇으로 계약할지 잘못 정함), ② **변경계약**(변경계약 체결 전에 일을 먼저 진행),
 ③ **선행확인**(검수·보안점검·CC인증·완공검사·사용전검사 확인 전에 대금지급). 세 축의 규칙은 `axis` 필드로 표시되고,
-대금 지급·준공·변경 게이트에서 **정보보안 담당부서 확인**이 빠지지 않도록 `interrupt` 확인 카드로 멈춰 세운다.
+대금 지급·준공·변경 게이트에서 **보안 담당부서 확인**이 빠지지 않도록 `interrupt` 확인 카드로 멈춰 세운다.
 
 1. **개인정보 금지.** 실명·소속명·회사명·사내 시스템명·계좌번호·내부 IP를 코드·픽스처·README에 쓰지 않는다.
    기관 표현은 '회사'·'사내규정'으로만 쓰고, 사업·금액·본문·규정 발췌는 모두 가상이다.
@@ -168,7 +168,7 @@ class Card(BaseModel):
 | `AXIS-PAY` | 대금지급 | 선행확인 | 검수·보안점검 확인 전 대금지급 차단 — stage acceptance/payment | 12 |
 | `DEPT-OWNER` | 유관부서 | — | 총무(시설·계약)·ICT·안전보건 협의 — construction, planning/procurement | 20 |
 | `LAW-FIRE` | 법규 | — | 소방시설법 착공신고 대상 확인 — `fire_work`, planning/procurement | 21 |
-| `SEC-ZONE` | 보안·개인정보 | — | 보호구역·출입통제(정보보안) 협의 — `security_zone`, planning/procurement | 22 |
+| `SEC-ZONE` | 보안·개인정보 | — | 보호구역·출입통제(보안 담당부서) 협의 — `security_zone`, planning/procurement | 22 |
 | `LAW-BUILD` | 법규 | — | 바닥하중 구조검토(건축법) — `floor_load`, planning/procurement | 23 |
 | `OPS-DOWNTIME` | 사업·운영 | — | 서비스 중단·백업 계획 — `downtime_plan`, planning/procurement | 24 |
 | `BID-SEPARATE` | 입찰·계약 | 계약유형 | 전기·정보통신·소방 분리발주 — `separate_bid_required`, planning/procurement | 25 |
@@ -400,7 +400,7 @@ test:    uv run pytest -q && uv run ruff check .
 6. s4 정보화 개발 용역: 후보 9개, 카드 3(`AXIS-CHANGE`·`AXIS-PAY`·`SI-TASK`) + 이월 6
 7. s5 유지보수·보안관제 갱신: 후보 7개, 카드 3 + 이월 4
 8. s6 SaaS·생성형 AI: 후보 8개, 카드 3 + 이월 5
-9. s7 대금지급 게이트: 3장 모두 `axis=선행확인`, 근거에 '정보보안 담당부서 확인'
+9. s7 대금지급 게이트: 3장 모두 `axis=선행확인`, 근거에 '보안 담당부서 확인'
 10. s8 변경계약 게이트: 2장 모두 `axis=변경계약`
 11. 룰셋에 3대 축이 있고 게이트 규칙이 축을 가짐
 12. s9 제외: 카드 0장, `cards.html` 미생성, `silent.log` 1줄, 10건 SKIP
