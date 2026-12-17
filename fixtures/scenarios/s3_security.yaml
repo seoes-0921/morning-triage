@@ -1,0 +1,12 @@
+id: s3_security
+title: "정보보호시스템(보안장비·SW) 도입 — CC인증·상용SW 분리발주·유지보수 요율·선금보증"
+date: "2026-12-20"
+run_at: "2026-12-20T07:00:00+09:00"
+events_from: data/sample_events.json
+events_select: ["evt_20261217_0004", "evt_20261217_0005"]
+available_min: 45
+out_dir: out/2026-12-20_security
+expect:
+  rows: 10
+  cards: 3
+  deferred: 7

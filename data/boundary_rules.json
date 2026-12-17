@@ -1,21 +1,85 @@
 {
   "meta": {
-    "purpose": "업무 바운더리 체크 룰셋(예시). 실제 기관 규정이 아니라 데모용 가상 문서 발췌(fixtures/pages)를 근거로 만든 규칙이다. 판정은 이 룰셋과 규칙 코드가 정하고, 판단 노드(Deep Agents)는 카드 문안만 쓴다.",
-    "schema": "rule_id, domain, title, priority(낮을수록 먼저), when{kinds, stages, event_types, flags_any, flags_all, min_amount_krw, amount_gte_pref}, source_url",
+    "purpose": "업무 바운더리 체크 룰셋(예시). 실제 회사 규정이 아니라 데모용 가상 사내규정·법령 발췌(fixtures/pages)를 근거로 만든 규칙이다. 판정은 이 룰셋과 규칙 코드가 정하고, 판단 노드(Deep Agents)는 카드 문안만 쓴다.",
+    "schema": "rule_id, domain, axis(3대 사고 지점: 계약유형|변경계약|선행확인 또는 ''), title, priority(낮을수록 먼저), when{kinds,stages,event_types,flags_any,flags_all,min_amount_krw,amount_gte_pref}, source_url",
     "domains": [
       "유관부서",
       "법규",
       "입찰·계약",
       "대금지급",
-      "보안·개인정보"
-    ]
+      "보안·개인정보",
+      "사업·운영"
+    ],
+    "axes": {
+      "계약유형": "계약유형 판단 오류 — 물품·공사·용역 중 무엇으로 계약할지 잘못 정하는 경우",
+      "변경계약": "변경계약 누락 — 변경계약 체결 전에 일을 먼저 진행하는 경우",
+      "선행확인": "선행 확인 없는 대금 지급 — 검수(보안점검·인증·완공검사) 확인 전에 지급하는 경우"
+    }
   },
   "rules": [
     {
-      "rule_id": "DEPT-FAC",
+      "rule_id": "AXIS-TYPE",
+      "domain": "입찰·계약",
+      "axis": "계약유형",
+      "title": "계약 유형(물품·공사·용역) 판단",
+      "when": {
+        "flags_any": [
+          "equipment_included"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 10
+    },
+    {
+      "rule_id": "AXIS-CHANGE",
+      "domain": "입찰·계약",
+      "axis": "변경계약",
+      "title": "변경계약 선체결 확인",
+      "when": {
+        "flags_any": [
+          "scope_change"
+        ],
+        "stages": [
+          "contract",
+          "execution",
+          "acceptance",
+          "payment"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 11
+    },
+    {
+      "rule_id": "AXIS-PAY",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "title": "검수·보안점검 확인 전 대금지급 차단",
+      "when": {
+        "kinds": [
+          "construction",
+          "goods",
+          "service",
+          "outsourcing",
+          "software"
+        ],
+        "stages": [
+          "acceptance",
+          "payment"
+        ]
+      },
+      "source_url": "rule://security",
+      "priority": 12
+    },
+    {
+      "rule_id": "DEPT-OWNER",
       "domain": "유관부서",
-      "title": "시설·전기 담당부서 사전 협의",
-      "priority": 10,
+      "axis": "",
+      "title": "총무(시설·계약)·ICT·안전보건 협의",
       "when": {
         "kinds": [
           "construction"
@@ -25,29 +89,99 @@
           "procurement"
         ]
       },
-      "source_url": "rule://org/chart"
+      "source_url": "rule://org/chart",
+      "priority": 20
     },
     {
       "rule_id": "LAW-FIRE",
       "domain": "법규",
-      "title": "천장 공사 소방시설 검토",
-      "priority": 20,
+      "axis": "",
+      "title": "소방시설법 착공신고 대상 확인",
       "when": {
         "flags_any": [
-          "ceiling"
+          "fire_work"
         ],
         "stages": [
           "planning",
           "procurement"
         ]
       },
-      "source_url": "law://fire"
+      "source_url": "law://fire",
+      "priority": 21
+    },
+    {
+      "rule_id": "SEC-ZONE",
+      "domain": "보안·개인정보",
+      "axis": "",
+      "title": "보호구역·출입통제(정보보안) 협의",
+      "when": {
+        "flags_any": [
+          "security_zone"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://security",
+      "priority": 22
+    },
+    {
+      "rule_id": "LAW-BUILD",
+      "domain": "법규",
+      "axis": "",
+      "title": "바닥하중 구조검토(건축법)",
+      "when": {
+        "flags_any": [
+          "floor_load"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "law://build",
+      "priority": 23
+    },
+    {
+      "rule_id": "OPS-DOWNTIME",
+      "domain": "사업·운영",
+      "axis": "",
+      "title": "서비스 중단·백업 계획",
+      "when": {
+        "flags_any": [
+          "downtime_plan"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://ops",
+      "priority": 24
+    },
+    {
+      "rule_id": "BID-SEPARATE",
+      "domain": "입찰·계약",
+      "axis": "계약유형",
+      "title": "전기·정보통신·소방 분리발주",
+      "when": {
+        "flags_any": [
+          "separate_bid_required"
+        ],
+        "stages": [
+          "planning",
+          "procurement"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 25
     },
     {
       "rule_id": "BID-AMT",
       "domain": "입찰·계약",
-      "title": "금액 기준 입찰 방식 검토",
-      "priority": 30,
+      "axis": "",
+      "title": "금액 기준 입찰·수의계약 한도 확인",
       "when": {
         "kinds": [
           "construction",
@@ -62,110 +196,174 @@
         ],
         "amount_gte_pref": "bid_review_threshold_krw"
       },
-      "source_url": "rule://contract"
+      "source_url": "rule://contract",
+      "priority": 30
     },
     {
-      "rule_id": "DEMO-EXT",
-      "domain": "보안·개인정보",
-      "title": "외부 솔루션 데모 접속·반출 범위 확인",
-      "priority": 40,
+      "rule_id": "PAY-FIRE",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "title": "소방 완공필증 확인 후 준공",
       "when": {
         "flags_any": [
-          "external_demo"
+          "fire_work"
         ],
         "stages": [
-          "planning"
+          "acceptance",
+          "payment"
         ]
       },
-      "source_url": "rule://security"
+      "source_url": "law://fire",
+      "priority": 40
+    },
+    {
+      "rule_id": "PAY-ELEC",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "title": "전기 사용전검사 완료 확인",
+      "when": {
+        "flags_any": [
+          "ups"
+        ],
+        "stages": [
+          "acceptance",
+          "payment"
+        ]
+      },
+      "source_url": "law://electric",
+      "priority": 41
     },
     {
       "rule_id": "SEC-REVIEW",
       "domain": "보안·개인정보",
-      "title": "보안성 검토 의뢰",
-      "priority": 50,
+      "axis": "",
+      "title": "보안적합성 검증·CC인증·KCMVP 확인",
       "when": {
         "flags_any": [
-          "security_review"
+          "security_system"
         ],
         "stages": [
           "planning",
           "procurement"
         ]
       },
-      "source_url": "rule://security"
+      "source_url": "rule://cyber",
+      "priority": 31
     },
     {
-      "rule_id": "DEPT-PLATFORM",
-      "domain": "유관부서",
-      "title": "타 부서 플랫폼 연계 협의",
-      "priority": 60,
-      "when": {
-        "flags_any": [
-          "other_dept_platform"
-        ],
-        "stages": [
-          "planning",
-          "procurement"
-        ]
-      },
-      "source_url": "rule://org/chart"
-    },
-    {
-      "rule_id": "PUR-01",
+      "rule_id": "BID-SW-SPLIT",
       "domain": "입찰·계약",
-      "title": "구매 품의·예산 확인",
-      "priority": 70,
+      "axis": "계약유형",
+      "title": "상용SW 분리발주·MAS·혁신제품 확인",
       "when": {
-        "kinds": [
-          "goods"
+        "flags_any": [
+          "commercial_sw"
         ],
         "stages": [
           "planning",
           "procurement"
         ]
       },
-      "source_url": "rule://contract"
+      "source_url": "rule://contract",
+      "priority": 32
     },
     {
-      "rule_id": "NET-EXT",
-      "domain": "보안·개인정보",
-      "title": "외부망 사전 설치 허용 확인",
-      "priority": 80,
+      "rule_id": "MNT-FEE",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "2년차 유상 유지보수 요율 명시",
       "when": {
         "flags_any": [
-          "internal_network"
+          "maintenance_fee"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 33
+    },
+    {
+      "rule_id": "LIC-UNIT",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "라이선스 증설 단가 확인",
+      "when": {
+        "flags_any": [
+          "license_expansion"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 34
+    },
+    {
+      "rule_id": "OPS-YEAREND",
+      "domain": "사업·운영",
+      "axis": "",
+      "title": "연말 불용 방지 집행 일정",
+      "when": {
+        "flags_any": [
+          "year_end_budget"
         ],
         "stages": [
           "planning",
           "procurement"
         ]
       },
-      "source_url": "rule://security"
+      "source_url": "rule://contract",
+      "priority": 35
     },
     {
-      "rule_id": "USB-01",
-      "domain": "보안·개인정보",
-      "title": "이동식 매체 반입 목록·승인 절차",
-      "priority": 90,
+      "rule_id": "PAY-CERT",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "title": "검수 시 CC인증서 유효기간·버전 일치",
       "when": {
         "flags_any": [
-          "internal_network"
+          "cc_certification"
+        ],
+        "stages": [
+          "acceptance",
+          "payment"
+        ]
+      },
+      "source_url": "rule://cyber",
+      "priority": 42
+    },
+    {
+      "rule_id": "PAY-ADVANCE",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "title": "선금보증서 확인",
+      "when": {
+        "flags_any": [
+          "advance_payment"
         ],
         "stages": [
           "procurement",
           "contract",
-          "execution"
+          "payment"
         ]
       },
-      "source_url": "rule://security"
+      "source_url": "rule://contract",
+      "priority": 43
     },
     {
-      "rule_id": "TASK-SPEC",
+      "rule_id": "SI-TASK",
       "domain": "입찰·계약",
-      "title": "과업지시서 산출물·검수 기준",
-      "priority": 100,
+      "axis": "",
+      "title": "과업심의·대기업 참여제한·하도급 확인",
       "when": {
+        "flags_any": [
+          "task_review"
+        ],
         "kinds": [
           "outsourcing"
         ],
@@ -175,48 +373,381 @@
           "contract"
         ]
       },
-      "source_url": "rule://contract"
+      "source_url": "rule://si",
+      "priority": 50
     },
     {
-      "rule_id": "PRIV-01",
+      "rule_id": "SI-SUPERVISION",
       "domain": "법규",
-      "title": "개인정보 처리 위탁 계약 명시",
-      "priority": 110,
+      "axis": "",
+      "title": "전자정부법 감리 계획",
       "when": {
         "flags_any": [
-          "personal_data"
-        ],
-        "kinds": [
-          "outsourcing",
-          "service",
-          "software"
+          "supervision"
         ],
         "stages": [
+          "planning",
           "procurement",
           "contract"
         ]
       },
-      "source_url": "law://privacy"
+      "source_url": "rule://si",
+      "priority": 51
     },
     {
-      "rule_id": "PAY-01",
-      "domain": "대금지급",
-      "title": "검수 확인 후 대금지급 요청",
-      "priority": 120,
+      "rule_id": "SI-PRIVACY",
+      "domain": "법규",
+      "axis": "",
+      "title": "개인정보 영향평가·위탁 확인",
       "when": {
+        "flags_any": [
+          "privacy_impact"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "law://privacy",
+      "priority": 52
+    },
+    {
+      "rule_id": "SI-IP",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "지재권 귀속·보안확약서 조항",
+      "when": {
+        "flags_any": [
+          "ip_clause"
+        ],
+        "stages": [
+          "contract"
+        ]
+      },
+      "source_url": "rule://si",
+      "priority": 53
+    },
+    {
+      "rule_id": "SI-CHANGE",
+      "domain": "입찰·계약",
+      "axis": "변경계약",
+      "title": "과업심의·변경계약 선체결",
+      "when": {
+        "flags_any": [
+          "scope_change"
+        ],
         "kinds": [
-          "construction",
-          "goods",
-          "service",
           "outsourcing",
           "software"
+        ],
+        "stages": [
+          "contract",
+          "execution"
+        ]
+      },
+      "source_url": "rule://si",
+      "priority": 54
+    },
+    {
+      "rule_id": "SI-EXIT",
+      "domain": "사업·운영",
+      "axis": "",
+      "title": "철수 시 계정 회수·보안확약서",
+      "when": {
+        "flags_any": [
+          "exit_plan"
+        ],
+        "stages": [
+          "execution",
+          "acceptance",
+          "payment"
+        ]
+      },
+      "source_url": "rule://security",
+      "priority": 55
+    },
+    {
+      "rule_id": "PAY-SI",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "title": "반출 보안점검·감리 후 잔금 지급",
+      "when": {
+        "flags_any": [
+          "security_check"
         ],
         "stages": [
           "acceptance",
           "payment"
         ]
       },
-      "source_url": "rule://payment"
+      "source_url": "rule://security",
+      "priority": 56
+    },
+    {
+      "rule_id": "MNT-CONTINUITY",
+      "domain": "사업·운영",
+      "axis": "",
+      "title": "1월 1일 계약 공백 방지 사전 공고",
+      "when": {
+        "flags_any": [
+          "annual_renewal"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 60
+    },
+    {
+      "rule_id": "MNT-LABOR",
+      "domain": "법규",
+      "axis": "",
+      "title": "상주인력 직접 지시 금지(파견법)",
+      "when": {
+        "flags_any": [
+          "resident_staff"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://ops",
+      "priority": 61
+    },
+    {
+      "rule_id": "MNT-SLA",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "SLA 미달 감액 조항",
+      "when": {
+        "flags_any": [
+          "sla"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 62
+    },
+    {
+      "rule_id": "MNT-STAFF",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "인력 교체 사전승인 조항",
+      "when": {
+        "flags_any": [
+          "resident_staff"
+        ],
+        "stages": [
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 63
+    },
+    {
+      "rule_id": "MNT-PRICE",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "물가변동 반영 조항",
+      "when": {
+        "flags_any": [
+          "price_adjust"
+        ],
+        "stages": [
+          "contract",
+          "planning"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 64
+    },
+    {
+      "rule_id": "PRIV-01",
+      "domain": "법규",
+      "axis": "",
+      "title": "개인정보·신용정보 위탁 조항 명시",
+      "when": {
+        "flags_any": [
+          "personal_data",
+          "credit_info"
+        ],
+        "stages": [
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "law://privacy",
+      "priority": 65
+    },
+    {
+      "rule_id": "BID-LONGTERM",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "장기계속계약 가능 여부",
+      "when": {
+        "flags_any": [
+          "long_term_contract"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://contract",
+      "priority": 66
+    },
+    {
+      "rule_id": "SAAS-TERMS",
+      "domain": "법규",
+      "axis": "",
+      "title": "클릭 약관 동의 우회 금지·이용 절차",
+      "when": {
+        "flags_any": [
+          "saas"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "ai://guide",
+      "priority": 70
+    },
+    {
+      "rule_id": "SAAS-CARD",
+      "domain": "대금지급",
+      "axis": "",
+      "title": "법인카드 해외결제 자동갱신 차단",
+      "when": {
+        "flags_any": [
+          "auto_renewal_card"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://ops",
+      "priority": 71
+    },
+    {
+      "rule_id": "SAAS-USERS",
+      "domain": "입찰·계약",
+      "axis": "",
+      "title": "사용자 수 과금 단가·증설 조건",
+      "when": {
+        "flags_any": [
+          "per_user"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "rule://ops",
+      "priority": 72
+    },
+    {
+      "rule_id": "SAAS-TRAIN",
+      "domain": "법규",
+      "axis": "",
+      "title": "학습 opt-out 조항",
+      "when": {
+        "flags_any": [
+          "training_optout"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "ai://guide",
+      "priority": 73
+    },
+    {
+      "rule_id": "SAAS-RETURN",
+      "domain": "법규",
+      "axis": "",
+      "title": "해지 시 데이터 반환·파기 조항",
+      "when": {
+        "flags_any": [
+          "data_return"
+        ],
+        "stages": [
+          "contract",
+          "planning"
+        ]
+      },
+      "source_url": "ai://guide",
+      "priority": 74
+    },
+    {
+      "rule_id": "SAAS-PREPAY",
+      "domain": "대금지급",
+      "axis": "",
+      "title": "연간 선납 구독료 회계처리",
+      "when": {
+        "flags_any": [
+          "annual_prepay"
+        ],
+        "stages": [
+          "contract",
+          "payment"
+        ]
+      },
+      "source_url": "rule://ops",
+      "priority": 75
+    },
+    {
+      "rule_id": "PRIV-OVERSEAS",
+      "domain": "법규",
+      "axis": "",
+      "title": "국외이전 고지·동의(개보법 28조의8)",
+      "when": {
+        "flags_any": [
+          "overseas_transfer"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "law://privacy",
+      "priority": 76
+    },
+    {
+      "rule_id": "AI-GUIDE",
+      "domain": "보안·개인정보",
+      "axis": "",
+      "title": "금융분야 AI 가이드라인·N2SF·CSAP 검토",
+      "when": {
+        "flags_any": [
+          "gen_ai"
+        ],
+        "stages": [
+          "planning",
+          "procurement",
+          "contract"
+        ]
+      },
+      "source_url": "ai://guide",
+      "priority": 77
     }
   ]
 }

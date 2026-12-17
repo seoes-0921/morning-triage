@@ -1,5 +1,33 @@
 {
-  "deferred": [],
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|OPS-DOWNTIME",
+      "rule_id": "OPS-DOWNTIME",
+      "question": "서비스 중단·백업 계획을 세우셨나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|BID-SEPARATE",
+      "rule_id": "BID-SEPARATE",
+      "question": "전기·정보통신·소방 분리발주를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|BID-AMT",
+      "rule_id": "BID-AMT",
+      "question": "금액 기준 입찰·수의계약 한도를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    }
+  ],
   "held": [],
   "reserved": []
 }

@@ -1,0 +1,51 @@
+{
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-TRAIN",
+      "rule_id": "SAAS-TRAIN",
+      "question": "학습 opt-out 조항을 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-RETURN",
+      "rule_id": "SAAS-RETURN",
+      "question": "해지 시 데이터 반환·파기 조항이 있나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-PREPAY",
+      "rule_id": "SAAS-PREPAY",
+      "question": "연간 선납 구독료 회계처리를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|PRIV-OVERSEAS",
+      "rule_id": "PRIV-OVERSEAS",
+      "question": "국외이전 고지·동의(개보법 28조의8) 했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|AI-GUIDE",
+      "rule_id": "AI-GUIDE",
+      "question": "금융분야 AI 가이드라인·N2SF·CSAP 검토했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    }
+  ],
+  "held": [],
+  "reserved": []
+}

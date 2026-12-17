@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-24",
+  "run_time": "07:00",
+  "scenario": "s5_maintenance",
+  "cards": [
+    {
+      "card_id": "card_01",
+      "event_id": "evt_20261217_0009",
+      "rule_id": "MNT-CONTINUITY",
+      "check_key": "PRJ-2026-OP-081|MNT-CONTINUITY",
+      "domain": "사업·운영",
+      "axis": "",
+      "priority": 60,
+      "question": "1월 1일 계약 공백 방지 사전 공고를 했나요?",
+      "why_now": "계약 단계 · 2억 4천만 원 · 기한 12-30 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 1월 1일에 계약 공백이 생길 수 있습니다",
+      "undo_cost": "공백 기간에는 용역이 중단됩니다",
+      "evidence": [
+        {
+          "url": "rule://contract",
+          "quote": "1월 1일 시작되는 연간 용역은 예산 성립을 조건으로 사전 공고하여 계약 공백을 막는다."
+        }
+      ],
+      "recommendation": "예산 성립을 조건으로 사전 공고해 계약 공백을 막는 편이 낫습니다.",
+      "rank": 1,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-30T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_02",
+      "event_id": "evt_20261217_0009",
+      "rule_id": "MNT-LABOR",
+      "check_key": "PRJ-2026-OP-081|MNT-LABOR",
+      "domain": "법규",
+      "axis": "",
+      "priority": 61,
+      "question": "상주인력 직접 지시 금지(파견법) 확인했나요?",
+      "why_now": "계약 단계 · 2억 4천만 원 · 기한 12-30 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 상주인력에게 직접 지시하게 될 수 있습니다",
+      "undo_cost": "위반이 확인되면 과태료·계약 해지로 이어집니다",
+      "evidence": [
+        {
+          "url": "rule://ops",
+          "quote": "상주 인력에게 직접 업무 지시를 하지 않는다. (파견법)"
+        }
+      ],
+      "recommendation": "상주 인력에게는 직접 업무 지시를 하지 않는 편이 낫습니다.",
+      "rank": 2,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-30T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_03",
+      "event_id": "evt_20261217_0009",
+      "rule_id": "MNT-SLA",
+      "check_key": "PRJ-2026-OP-081|MNT-SLA",
+      "domain": "입찰·계약",
+      "axis": "",
+      "priority": 62,
+      "question": "SLA 미달 감액 조항이 계약서에 있나요?",
+      "why_now": "계약 단계 · 2억 4천만 원 · 기한 12-30 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 SLA 미달 시 감액 근거가 없습니다",
+      "undo_cost": "계약 뒤에는 감액 조항을 넣기 어렵습니다",
+      "evidence": [
+        {
+          "url": "rule://contract",
+          "quote": "SLA 미달 시 감액 기준을 계약서에 명시한다."
+        }
+      ],
+      "recommendation": "SLA 미달 시 감액 기준을 계약서에 명시하는 편이 낫습니다.",
+      "rank": 3,
+      "warning": false,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-30T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    }
+  ],
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-STAFF",
+      "rule_id": "MNT-STAFF",
+      "question": "인력 교체 사전승인 조항이 있나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-PRICE",
+      "rule_id": "MNT-PRICE",
+      "question": "물가변동 반영 조항을 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|PRIV-01",
+      "rule_id": "PRIV-01",
+      "question": "개인정보·신용정보 위탁 조항을 명시했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|BID-LONGTERM",
+      "rule_id": "BID-LONGTERM",
+      "question": "장기계속계약 가능 여부를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    }
+  ],
+  "reserved": [],
+  "auto_count": 0
+}

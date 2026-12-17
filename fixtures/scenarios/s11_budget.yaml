@@ -1,0 +1,13 @@
+id: s11_budget
+title: "예산 — 오늘 빈 시간 6분 → 카드 2장 + 6개 이월"
+date: "2026-12-17"
+run_at: "2026-12-17T07:00:00+09:00"
+events_from: data/sample_events.json
+events_select: ["evt_20261217_0001"]
+available_min: 6           # 6 // 3 = 2 → 카드 2장, 나머지 6개는 R_BUDGET 이월(드롭 아님)
+out_dir: out/2026-12-17_budget2
+expect:
+  rows: 8
+  cards: 2
+  deferred: 6
+  deferred_reason: R_BUDGET

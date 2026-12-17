@@ -1,5 +1,5 @@
 id: s1_normal
-title: "정상 — 업무 이벤트 20건에서 확인 카드 3장"
+title: "정상 — 업무 이벤트 20건에서 확인 카드 3장 (나머지 시나리오는 기한 창 밖 예약)"
 date: "2026-12-17"
 run_at: "2026-12-17T07:00:00+09:00"
 events_from: data/sample_events.json
@@ -7,9 +7,10 @@ available_min: 45          # 남은 빈 시간 45분 ÷ 카드 1장 3분 → 15 
 out_dir: out/2026-12-17
 expect:
   events: 20
-  rows: 28
-  CHECK_CARD: 3
-  AUTO_PASS: 9
-  SKIP: 16
+  rows: 56
+  CHECK_CARD: 8
+  AUTO_PASS: 37
+  SKIP: 11
   cards: 3
-  deferred: 0
+  deferred: 5
+  reserved: 37

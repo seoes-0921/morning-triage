@@ -1,80 +1,62 @@
 {
-  "deferred": [],
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|SEC-ZONE",
+      "rule_id": "SEC-ZONE",
+      "question": "보호구역·출입통제, 정보보안 협의를 거쳤나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|LAW-BUILD",
+      "rule_id": "LAW-BUILD",
+      "question": "바닥하중 구조검토(건축법)를 받으셨나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|OPS-DOWNTIME",
+      "rule_id": "OPS-DOWNTIME",
+      "question": "서비스 중단·백업 계획을 세우셨나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|BID-SEPARATE",
+      "rule_id": "BID-SEPARATE",
+      "question": "전기·정보통신·소방 분리발주를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|BID-AMT",
+      "rule_id": "BID-AMT",
+      "question": "금액 기준 입찰·수의계약 한도를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    }
+  ],
   "held": [
     {
       "ts": "2026-12-17T07:00:00+09:00",
       "card_id": "card_02",
       "event_id": "evt_20261217_0001",
-      "rule_id": "LAW-FIRE",
+      "rule_id": "DEPT-OWNER",
       "action": "record_confirm",
-      "idempotency_key": "chk_20261217_evt_20261217_0001_LAW-FIRE_record_confirm",
+      "idempotency_key": "chk_20261217_evt_20261217_0001_DEPT-OWNER_record_confirm",
       "status": "held",
       "re_ask_at": "2026-12-18T07:00:00+09:00"
     }
   ],
-  "reserved": [
-    {
-      "event_id": "evt_20261217_0004",
-      "check_key": "PRJ-2026-IT-052|DEMO-EXT",
-      "rule_id": "DEMO-EXT",
-      "question": "외부 솔루션 데모 접속·반출 범위 확인",
-      "next_ask_at": "2026-12-23T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0004",
-      "check_key": "PRJ-2026-IT-052|SEC-REVIEW",
-      "rule_id": "SEC-REVIEW",
-      "question": "보안성 검토 의뢰",
-      "next_ask_at": "2026-12-23T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0004",
-      "check_key": "PRJ-2026-IT-052|DEPT-PLATFORM",
-      "rule_id": "DEPT-PLATFORM",
-      "question": "타 부서 플랫폼 연계 협의",
-      "next_ask_at": "2026-12-23T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|SEC-REVIEW",
-      "rule_id": "SEC-REVIEW",
-      "question": "보안성 검토 의뢰",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|PUR-01",
-      "rule_id": "PUR-01",
-      "question": "구매 품의·예산 확인",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|NET-EXT",
-      "rule_id": "NET-EXT",
-      "question": "외부망 사전 설치 허용 확인",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|USB-01",
-      "rule_id": "USB-01",
-      "question": "이동식 매체 반입 목록·승인 절차",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0008",
-      "check_key": "PRJ-SEC-070|TASK-SPEC",
-      "rule_id": "TASK-SPEC",
-      "question": "과업지시서 산출물·검수 기준",
-      "next_ask_at": "2027-01-09T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0008",
-      "check_key": "PRJ-SEC-070|PRIV-01",
-      "rule_id": "PRIV-01",
-      "question": "개인정보 처리 위탁 계약 명시",
-      "next_ask_at": "2027-01-09T07:00:00+09:00"
-    }
-  ]
+  "reserved": []
 }

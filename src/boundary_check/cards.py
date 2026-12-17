@@ -65,6 +65,7 @@ def build_card(draft: dict[str, Any], event: Event, rule: Rule) -> tuple[Card | 
             rule_id=rule.rule_id,
             check_key=check_key(event.scope.project_id or event.event_id, rule.rule_id),
             domain=rule.domain,
+            axis=rule.axis,
             priority=rule.priority,
             question=question,
             why_now=str(draft.get("why_now", "")),

@@ -1,5 +1,5 @@
 # 업무 바운더리 체크리스트 — 개인 프로필 예제.
-# 실명·소속기관명·계정번호는 쓰지 않는다. 값 하나를 바꾸면 판정과 카드 수가 함께 달라진다(SPEC.md 6장).
+# 실명·소속명·계정번호는 쓰지 않는다. 값 하나를 바꾸면 판정과 카드 수가 함께 달라진다(SPEC.md 6장).
 display_name: "예제 사용자"
 
 goals:
@@ -11,7 +11,7 @@ preferences:
   per_card_min: 3                       # 카드 1장에 드는 시간(분): 읽기 1 + 확인 1 + 후속 1
   stage_notice_days: 7                  # 기한이 이보다 멀면 오늘은 묻지 않고 다음 브리핑에 예약
   bid_review_threshold_krw: 100000000   # 이 금액 이상이면 '입찰 방식 검토' 체크 항목을 올린다
-  always_na_rules: []                   # 늘 해당 없음으로 보는 규칙 ID (예: ["PUR-01"])
+  always_na_rules: []                   # 늘 해당 없음으로 보는 규칙 ID (예: ["OPS-DOWNTIME"])
   briefing_at: "07:00"
   quiet_hours: ["22:00", "07:00"]
 

@@ -22,6 +22,7 @@
          background: #eef1f4; border-radius: 999px; padding: 2px 10px; margin-bottom: 12px; }
   .tag.warn { color: #b42318; background: #fdecea; }
   .tag.domain { color: #1d4ed8; background: #e8efff; }
+  .tag.axis { color: #92400e; background: #fef3c7; }
   .q { font-size: 19px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.3px; }
   .why { font-size: 13px; color: #5b626e; margin: 0 0 14px; }
   ul.choices { list-style: none; margin: 0 0 14px; padding: 0; }
@@ -50,95 +51,94 @@
 <main>
   <header>
     <h1>업무 바운더리 체크리스트 — 2026-12-17 07:00</h1>
-    <p class="summary">오늘 확인 카드 <b>2장</b> · 자동 처리 <b>25줄</b>
-      · 심사위원용 재현 <code>make replay SC=s4_budget</code></p>
+    <p class="summary">오늘 확인 카드 <b>2장</b> · 자동 처리 <b>0줄</b>
+      · 심사위원용 재현 <code>make replay SC=s11_budget</code></p>
   </header>
 
   
   <section class="card alert">
-    <span class="tag domain">유관부서</span>
+    <span class="tag domain">입찰·계약</span>
+    <span class="tag axis">사고지점 · 계약유형</span>
     <span class="tag warn">카드 1/2 ·
       기한 12-18 12:00</span>
-    <p class="q">전산실 공사 유관부서(시설·전기)에 협의하셨나요?</p>
-    <p class="why">착수 단계 · 금액 2억 3천만 원 · 응답 기한 12-18 12:00</p>
+    <p class="q">물품·공사·용역 중 어떤 계약 유형으로 발주하나요?</p>
+    <p class="why">기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00</p>
     <ul class="choices">
       
       <li>
         <span class="btn">확인</span>
-        <span>유관부서 협의 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
       </li>
       
       <li>
         <span class="btn">보류</span>
-        <span>12-18 07:00에 다시 묻기 <span class="cost">기한 1시간 전</span></span>
+        <span>다음 브리핑에 다시 묻기</span>
       </li>
       
       <li>
         <span class="btn">해당 없음</span>
-        <span>이 사업은 유관부서 협의 항목을 다시 묻지 않음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
       </li>
       
     </ul>
     <dl>
-      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 오늘은 협의 여부가 확인되지 않은 채 남습니다</dd></div>
-      <div><dt>되돌리기</dt><dd>확인 기록은 되돌릴 수 있지만, 착수 뒤에는 설계 변경 비용이 듭니다</dd></div>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 계약 유형이 섞인 채로 발주 절차가 진행될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>발주 뒤 계약 유형을 바꾸면 절차를 다시 밟아야 합니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“전산 장비실 공사는 시설 담당부서와 전기·통신 담당부서의 사전 협의를 거친다.”<cite>rule://org/chart</cite></blockquote>
+        <blockquote>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다.”<cite>rule://contract</cite></blockquote>
         
       </dd></div>
-      <div><dt>추천</dt><dd>착수 전에 시설·전기 담당부서와 협의하는 편이 설계 변경을 줄입니다.</dd></div>
+      <div><dt>추천</dt><dd>장비와 설치를 나누어 계약 유형을 먼저 정하는 편이 낫습니다.</dd></div>
     </dl>
   </section>
   
   <section class="card alert">
-    <span class="tag domain">법규</span>
+    <span class="tag domain">유관부서</span>
+    
     <span class="tag warn">카드 2/2 ·
       기한 12-18 12:00</span>
-    <p class="q">천장 공사 포함 — 소방시설 검토를 받으셨나요?</p>
-    <p class="why">천장 공사 포함 · 착수·발주 단계 · 기한 12-18 12:00</p>
+    <p class="q">총무(시설·계약)·ICT·안전보건과 협의하셨나요?</p>
+    <p class="why">기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00</p>
     <ul class="choices">
       
       <li>
         <span class="btn">확인</span>
-        <span>소방시설 검토 완료로 원장에 기록 <span class="cost">제안</span></span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
       </li>
       
       <li>
         <span class="btn">보류</span>
-        <span>12-18 07:00에 다시 묻기 <span class="cost">기한 1시간 전</span></span>
+        <span>다음 브리핑에 다시 묻기</span>
       </li>
       
       <li>
         <span class="btn">해당 없음</span>
-        <span>이 사업은 소방 검토 항목을 다시 묻지 않음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
       </li>
       
     </ul>
     <dl>
-      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 소방 검토 없이 천장 공사가 착수될 수 있습니다</dd></div>
-      <div><dt>되돌리기</dt><dd>천장 마감 뒤 소방 설비를 보완하면 재시공 비용이 발생합니다</dd></div>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 유관부서 협의 없이 공사가 착수될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>착수 뒤에는 설계 변경 비용이 듭니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“천장 공사가 포함된 사업은 착수·발주 단계에서 소방 담당부서의 검토를 받는다.”<cite>law://fire</cite></blockquote>
+        <blockquote>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다.”<cite>rule://org/chart</cite></blockquote>
         
       </dd></div>
-      <div><dt>추천</dt><dd>감지기·스프링클러 이설 여부를 먼저 확정한 뒤 착수하는 편이 낫습니다.</dd></div>
+      <div><dt>추천</dt><dd>발주 전에 총무(시설·계약)와 ICT·안전보건 협의를 먼저 하는 편이 낫습니다.</dd></div>
     </dl>
   </section>
   
 
   
-  <p class="deferred">오늘 상한을 넘어 1장을 이월했습니다(드롭 아님):
-    2억 3천만 원 — 입찰 방식으로 발주할지 확인했나요? → 12-18 07:00</p>
+  <p class="deferred">오늘 상한을 넘어 6장을 이월했습니다(드롭 아님):
+    소방시설법 착공신고 대상인지 확인했나요? → 12-18 07:00 · 보호구역·출입통제, 정보보안 협의를 거쳤나요? → 12-18 07:00 · 바닥하중 구조검토(건축법)를 받으셨나요? → 12-18 07:00 · 서비스 중단·백업 계획을 세우셨나요? → 12-18 07:00 · 전기·정보통신·소방 분리발주를 확인했나요? → 12-18 07:00 · 금액 기준 입찰·수의계약 한도를 확인했나요? → 12-18 07:00</p>
   
-  
-  <p class="deferred">기한이 멀어 오늘은 묻지 않고 예약한 체크 항목 9개:
-    DEMO-EXT → 12-23 07:00 · SEC-REVIEW → 12-23 07:00 · DEPT-PLATFORM → 12-23 07:00 · SEC-REVIEW → 12-24 07:00 · PUR-01 → 12-24 07:00 · NET-EXT → 12-24 07:00 · USB-01 → 12-24 07:00 · TASK-SPEC → 01-09 07:00 · PRIV-01 → 01-09 07:00</p>
   
 
   <footer>판정은 룰셋, 문장은 모델. 확인 없이는 발주·계약·대금지급 0건.
-    같은 입력은 <code>make replay SC=s4_budget</code>에서 같은 카드로 재현됩니다.</footer>
+    같은 입력은 <code>make replay SC=s11_budget</code>에서 같은 카드로 재현됩니다.</footer>
 </main>
 </body>
 </html>

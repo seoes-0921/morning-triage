@@ -1,0 +1,12 @@
+id: s4_si
+title: "정보화 개발 용역(SI) — 과업심의·감리·영향평가·변경계약·반출 보안점검·철수"
+date: "2026-12-22"
+run_at: "2026-12-22T07:00:00+09:00"
+events_from: data/sample_events.json
+events_select: ["evt_20261217_0006", "evt_20261217_0007", "evt_20261217_0008"]
+available_min: 45
+out_dir: out/2026-12-22_si
+expect:
+  rows: 9
+  cards: 3
+  deferred: 6

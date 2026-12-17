@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-20",
+  "run_time": "07:00",
+  "scenario": "s3_security",
+  "cards": [
+    {
+      "card_id": "card_01",
+      "event_id": "evt_20261217_0004",
+      "rule_id": "AXIS-TYPE",
+      "check_key": "PRJ-2026-SEC-052|AXIS-TYPE",
+      "domain": "입찰·계약",
+      "axis": "계약유형",
+      "priority": 10,
+      "question": "물품·공사·용역 중 어떤 계약 유형으로 발주하나요?",
+      "why_now": "기획·착수 단계 · 1억 2천만 원 · 기한 12-26 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 계약 유형이 섞인 채로 발주 절차가 진행될 수 있습니다",
+      "undo_cost": "발주 뒤 계약 유형을 바꾸면 절차를 다시 밟아야 합니다",
+      "evidence": [
+        {
+          "url": "rule://contract",
+          "quote": "계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다."
+        }
+      ],
+      "recommendation": "장비와 설치를 나누어 계약 유형을 먼저 정하는 편이 낫습니다.",
+      "rank": 1,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-26T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_02",
+      "event_id": "evt_20261217_0005",
+      "rule_id": "AXIS-PAY",
+      "check_key": "PRJ-2026-SEC-052|AXIS-PAY",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "priority": 12,
+      "question": "검수·보안점검 확인 전 대금지급, 정보보안 확인을 거쳤나요?",
+      "why_now": "대금지급 단계 · 1억 2천만 원 · 기한 12-26 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 정보보안 확인 없이 대금지급이 진행될 수 있습니다",
+      "undo_cost": "지급한 뒤에는 환수 절차가 필요합니다",
+      "evidence": [
+        {
+          "url": "rule://security",
+          "quote": "대금지급·준공·변경계약 전에는 검수 결과와 함께 정보보안 담당부서의 확인을 거친다."
+        }
+      ],
+      "recommendation": "검수 결과와 정보보안 담당부서 확인을 거친 뒤 지급하는 편이 낫습니다.",
+      "rank": 2,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-26T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_03",
+      "event_id": "evt_20261217_0004",
+      "rule_id": "BID-AMT",
+      "check_key": "PRJ-2026-SEC-052|BID-AMT",
+      "domain": "입찰·계약",
+      "axis": "",
+      "priority": 30,
+      "question": "금액 기준 입찰·수의계약 한도를 확인했나요?",
+      "why_now": "기획·착수 단계 · 1억 2천만 원 · 기한 12-26 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 발주 방식이 정해지지 않아 다음 단계가 멈춥니다",
+      "undo_cost": "계약 체결 후에는 발주 방식을 되돌리기 어렵습니다",
+      "evidence": [
+        {
+          "url": "rule://contract",
+          "quote": "추정가격 1억 원 이상인 공사·용역·물품은 경쟁입찰을 원칙으로 한다."
+        }
+      ],
+      "recommendation": "금액 기준을 넘으면 경쟁입찰·수의계약 한도를 먼저 확인하는 편이 낫습니다.",
+      "rank": 3,
+      "warning": false,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-26T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    }
+  ],
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|SEC-REVIEW",
+      "rule_id": "SEC-REVIEW",
+      "question": "보안적합성 검증·CC인증·KCMVP 대상인가요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|BID-SW-SPLIT",
+      "rule_id": "BID-SW-SPLIT",
+      "question": "상용SW 분리발주·MAS·혁신제품 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|MNT-FEE",
+      "rule_id": "MNT-FEE",
+      "question": "2년차 유상 유지보수 요율을 명시했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|LIC-UNIT",
+      "rule_id": "LIC-UNIT",
+      "question": "라이선스 증설 단가를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|OPS-YEAREND",
+      "rule_id": "OPS-YEAREND",
+      "question": "연말 불용 방지를 위한 집행 일정을 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_09",
+      "event_id": "evt_20261217_0005",
+      "check_key": "PRJ-2026-SEC-052|PAY-CERT",
+      "rule_id": "PAY-CERT",
+      "question": "검수 시 CC인증서 유효기간·버전이 일치하나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_10",
+      "event_id": "evt_20261217_0005",
+      "check_key": "PRJ-2026-SEC-052|PAY-ADVANCE",
+      "rule_id": "PAY-ADVANCE",
+      "question": "선금 지급 전 선금보증서를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    }
+  ],
+  "reserved": [],
+  "auto_count": 0
+}

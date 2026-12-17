@@ -2,26 +2,39 @@
 
 이 파일은 "추측하지 않고 확인한 것"만 적는다. 검증하지 못한 것은 검증하지 못했다고 쓴다.
 
-## 0. 피벗 메모 (2026-12-17)
+## 0. 피벗 메모 (2026-12-17, 2차 반영)
 
 이 저장소는 2026-12-15 커밋(`bda3a55`, 태그 `v1.0-submit`)의 **결정함(Decision Inbox)** 구현을
-**업무 바운더리 체크리스트(Boundary Checklist)** 주제로 덮어쓴 1차 피벗이다. 로컬 브랜치
+**업무 바운더리 체크리스트(Boundary Checklist)** 주제로 덮어쓴 피벗이다. 로컬 브랜치
 `pivot/boundary-checklist`에만 커밋하고 원격은 아직 바꾸지 않았다.
 
 - 패키지 `decision_inbox` → `boundary_check`, 명령 `python -m boundary_check`.
-- 되돌릴 수 없음 4항 게이트 → **룰셋(`data/boundary_rules.json`) `when` 매칭 게이트**.
-- 이벤트 1건 = 판정 1줄 → **판정 단위(체크 항목) 1줄**. 이벤트 1건이 여러 체크 항목을 부른다(20건 → 28줄).
+- 되돌릴 수 없음 4항 게이트 → **룰셋(`data/boundary_rules.json`, 41개) `when` 매칭 게이트**.
+- 이벤트 1건 = 판정 1줄 → **판정 단위(체크 항목) 1줄**. 이벤트 1건이 여러 체크 항목을 부른다(20건 → 56줄).
 - 원장 키 `content_hash` → **이벤트 원장(events/hashes) + 체크 원장(checks, `사업|규칙`)** 분리.
+- **2차 반영: 사용자가 전달한 실전 5개 시나리오와 3대 사고 지점을 데이터·룰셋에 반영했다.**
+  - ① 전산실 공사·증설(UPS·항온항습·소화설비) — `PRJ-2026-IT-101` (0001~0003)
+  - ② 정보보호시스템(보안장비·SW) 도입 — `PRJ-2026-SEC-052` (0004~0005)
+  - ③ 정보화 개발 용역(SI) — `PRJ-2026-SW-070` (0006~0008)
+  - ④ 유지보수·보안관제 연간 용역 갱신 — `PRJ-2026-OP-081` (0009)
+  - ⑤ SaaS·생성형 AI 구독 도입 — `PRJ-2026-AI-090` (0010)
+  - 제외/중복: 0011~0020(공지·광고·메모·기한 지남) + 0002 재수신 `R_DUP`
+  - **3대 사고 지점**을 룰셋의 `axis`로 넣었다: **계약유형**(`AXIS-TYPE`·`BID-SEPARATE`·`BID-SW-SPLIT`),
+    **변경계약**(`AXIS-CHANGE`·`SI-CHANGE`), **선행확인**(`AXIS-PAY`·`PAY-FIRE`·`PAY-ELEC`·`PAY-CERT`·
+    `PAY-ADVANCE`·`PAY-SI`). 대금지급·준공·변경 게이트에서 `interrupt` 확인 카드로 멈춰 세우고,
+    `AXIS-PAY`의 근거는 "대금지급·준공·변경계약 전에는 검수 결과와 함께 정보보안 담당부서의 확인을 거친다"이다.
+  - 표기 규칙: 회사·기관을 특정할 수 있는 표현은 쓰지 않고 **'회사'·'사내규정'**으로만 쓴다. 기관명·실명·
+    사내 시스템명은 어디에도 없다(사내규정·업무분장·법령 발췌는 데모용 가상 문서 `fixtures/pages/`).
 - 2차 모의심사(`work/contest/drafts/R02_2차_모의심사_리포트.md`) Blocker 중 코드 관련 항목을 반영했다.
   - **B1(원장 덮어쓰기)**: `record_event`는 같은 `content_hash`의 기존 줄을 덮어쓰지 않고,
     `R_DUP` 행은 `checks`를 건드리지 않는다. 회귀 테스트 `test_pending_check_survives_duplicate_and_partial_decision`.
   - **B2(문구 규칙이 효과 규칙보다 먼저)**: 룰셋에 매칭된 이벤트는 문구 규칙으로 버리지 않는다.
     기한 지남(`R_STAGE_DONE`)만 안전 스킵. 적대적 홀드아웃 5건(`data/adversarial_events.json`) 테스트로 고정.
   - **P3(본문 금액 미파싱)**: `collect.parse_amount_krw`로 본문 표기에서 금액을 보정한다
-    ("2억 3천만 원" → 230,000,000). 홀드아웃 `evt_adv_0004`가 회귀 입력.
+    ("1억 5천만 원" → 150,000,000). 홀드아웃 `evt_adv_0004`가 회귀 입력.
   - **B3(근거 없는 수치)**: 카드 문안 픽스처를 새로 썼고, 모든 수치는 원문이나 이벤트 본문에 있는 것만 썼다.
-  - **B4(auto_log 머리말 ≠ 본문 줄 수)**: `render_auto_log`는 카드로 올리지 않은 줄만 렌더한다(25줄 = 머리말 25).
-  - **B5(승인·보류 사례 0건)**: `s8_approve`·`s5_na` 시나리오와 `DECISIONS=...` CLI로 `executed`·`held`·`na_recorded`를 남긴다.
+  - **B4(auto_log 머리말 ≠ 본문 줄 수)**: `render_auto_log`는 카드로 올리지 않은 줄만 렌더한다(48줄 = 머리말 48).
+  - **B5(승인·보류 사례 0건)**: `s12_approve`·`s13_na` 시나리오와 `DECISIONS=...` CLI로 `executed`·`held`·`na_recorded`를 남긴다.
   - **M6(없는 `REPLAY=1` 스위치)**: 안내 문구를 `make replay SC=...`로 고쳤다.
   - **M9(재현 모드 안내 없음)**: `run`이 재현 모드일 때 한 줄 출력한다.
   - **M11(R_SOURCE_UNAVAILABLE 미방출)**: `collect_live`의 `unavailable`을 감사 로그·silent 로그에 쓰지는 않는다.
@@ -74,23 +87,29 @@ $ .venv/bin/python -c "import inspect, deepagents; print(inspect.signature(deepa
 ## 3. 스펙과 다르게 구현한 곳 (이유 포함)
 
 1. **카드 문안 픽스처는 실 trace가 아니라 손으로 작성했다.** `ANTHROPIC_API_KEY`가 없어 실 실행을 하지 못했다.
-   `fixtures/llm/cards.json`은 같은 스키마로 직접 쓴 기록이고 key는 `event_id::rule_id`다.
+   `fixtures/llm/cards.json`은 같은 스키마로 직접 쓴 기록이고 key는 `event_id::rule_id`(45개)다.
    판정·카드 수는 규칙이 고정하므로 재현 결과는 동일하다.
 2. **`trace_url`은 `null`이다.** LangSmith 키가 없어 trace가 없다. `SCENARIO.trace_url` 또는
    `LANGSMITH_TRACE_URL` 환경변수로 채우게 해 두었다(감사 로그 16필드 중 하나).
-3. **판정 줄의 단위는 체크 항목이다.** 이벤트 1건이 여러 체크 항목을 부르므로 감사 로그 28줄의
+3. **판정 줄의 단위는 체크 항목이다.** 이벤트 1건이 여러 체크 항목을 부르므로 감사 로그 56줄의
    `event_id`에는 같은 값이 반복된다. `effects` 필드 자리에는 `scope`(사업·유형·단계·금액·플래그)를 넣는다.
-4. **기한 창은 `stage_notice_days = 7`이다.** 2026-12-17 07:00 기준으로 기한이 12-18 12:00인 통신공사
-   항목만 열려 카드가 되고, 12-29·12-30·2027-01-15 사업의 항목 9개는 `R_NOT_YET`으로 예약된다
-   (12-23 07:00 / 12-24 07:00 / 2027-01-09 07:00).
+4. **기한 창은 `stage_notice_days = 7`이다.** 2026-12-17 07:00 기준으로 기한이 12-18 12:00인 전산실 공사
+   항목만 열려 카드가 되고, 나머지 시나리오 항목 37줄은 `R_NOT_YET`으로 예약된다
+   (12-18 / 12-20 / 12-22 / 12-23 / 12-24 07:00). 각 시나리오 YAML은 기한 창이 열리는 날짜(run_at)로 돈다.
 5. **개인화 항목을 게이트에 넣었다.** `profile.yaml`의 `bid_review_threshold_krw`(BID-AMT 금액 기준),
-   `always_na_rules`(늘 해당 없음으로 보는 규칙), `max_cards`(카드 상한)가 실제 동작한다(테스트 ⑮·⑯).
-6. **시나리오 `seed_checks`로 원장을 심는다.** s3_memory가 "이미 확인·해당 없음 한 항목은 다시 묻지 않는다"를
+   `always_na_rules`(늘 해당 없음으로 보는 규칙), `max_cards`(카드 상한)가 실제 동작한다.
+   다만 `profile.yaml`의 기본 `bid_review_threshold_krw` 1억 원은 임의의 예시값이고, **실제 수의계약 한도
+   (국가계약법 시행령 제26조 등)는 계약 유형·금액·시점에 따라 달라진다.** 수치를 규정의 확정값처럼 쓰지 말 것.
+6. **시나리오 `seed_checks`로 원장을 심는다.** s10_memory가 "이미 확인·해당 없음 한 항목은 다시 묻지 않는다"를
    한 번에 보여 주기 위해서다. `events` 원장은 심지 않으므로 이벤트 중복 판정은 그대로 돈다.
 7. **`decisions`의 `None`과 `{}`는 다르다.** `run_scenario(decisions=None)`은 시나리오 YAML의 `decisions`를
-   쓰고, `decisions={}`는 "이번 실행은 결정 없이"라는 뜻이다(s5 재실행 테스트에서 사용).
+   쓰고, `decisions={}`는 "이번 실행은 결정 없이"라는 뜻이다(s13 재실행 테스트에서 사용).
 8. **`replay`는 실행 디렉터리의 `actions.jsonl`을 새로 쓴다.** 같은 시나리오를 다시 돌릴 때 부작용 기록이
    쌓이지 않게 하기 위해서다. `decide`는 지우지 않고 덧붙인다.
+9. **표기.** 기관·회사를 특정할 수 있는 표현은 쓰지 않고 '회사'·'사내규정'으로만 쓴다. `fixtures/pages/`의
+   사내규정·업무분장·법령 발췌는 모두 데모용 가상 문서이며, 법령 이름(소방시설 설치 및 관리에 관한 법률,
+   전기안전관리법, 건축법, 전자정부법, 소프트웨어 진흥법, 개인정보 보호법, 신용정보법, 국가계약법 시행령 등)은
+   조문 취지를 요약한 예시다. 조문 번호·금액 기준을 실제 규정의 확정값으로 인용하지 말 것.
 
 ## 4. 실제 실행으로 확인한 것 (2026-12-17)
 
@@ -99,22 +118,26 @@ $ .venv/bin/python -c "import inspect, deepagents; print(inspect.signature(deepa
 
 | 확인 | 결과 |
 |---|---|
-| `replay SC=s1_normal` | 이벤트 20건 → 판정 28줄: `CHECK_CARD 3` / `AUTO_PASS 9` / `SKIP 16`, 카드 3장, 이월 0 |
-| 카드 순서 | card_01 유관부서(시설·전기) → card_02 법규(천장 소방) → card_03 입찰·계약(금액 기준) |
-| `replay SC=s2_duplicate` | 판정 4줄, 카드 3장, `evt_…0002`는 `R_DUP` |
-| `replay SC=s3_memory` | 판정 4줄, 카드 1장(LAW-FIRE), DEPT-FAC `R_ALREADY_CONFIRMED`, BID-AMT `R_ALREADY_NA` |
-| `replay SC=s4_budget` | 카드 2장 + BID-AMT 1건 이월(`R_BUDGET`, `next_ask_at` 2026-12-18 07:00) |
-| `replay SC=s5_na` | card_02(LAW-FIRE) 해당 없음 → `actions.jsonl`에 `na_recorded` 1줄, 실행 0건 |
-| s5 재실행(`fresh=False, decisions={}`) | LAW-FIRE `AUTO_PASS / R_ALREADY_NA`, 카드 2장(DEPT-FAC, BID-AMT) |
-| `replay SC=s6_silent` | 판정 12줄 전부 `SKIP`, 카드 0장, `cards.html` 미생성, `silent.log` 1줄 |
-| `replay SC=s7_payment` | PAY-01 카드 1장, 기본값 "지급 요청을 하지 않습니다(보류)", `actions.jsonl` 미생성 |
-| `replay SC=s8_approve` | `actions.jsonl`: `executed` 1건 + `held` 1건(`re_ask_at` 12-18 07:00), 감사 로그 approval approved/held/pending |
-| `cards --date 2026-12-17` | 카드 3장 + 이월 없음 + 예약 9개 출력 |
-| 재실행 재현성 | 시나리오 8종을 두 번 돌려 `out/` 전체 파일 sha256 비교 → 동일 |
-| `pytest` | 23 passed (테스트 함수 22개 + `test_card_fields` 파라미터 2개) |
+| `replay SC=s1_normal` | 이벤트 20건 → 판정 56줄: `CHECK_CARD 8`(카드 3 + 이월 5)·`AUTO_PASS 37`·`SKIP 11` |
+| 카드 순서 | card_01 `AXIS-TYPE`(계약유형) → card_02 `DEPT-OWNER`(유관부서) → card_03 `LAW-FIRE`(법규) |
+| `replay SC=s2_datacenter` | 판정 9줄, 카드 3 + 이월 5, `evt_…0002` `R_DUP` |
+| `replay SC=s3_security` | 판정 10줄, 카드 3 + 이월 7 |
+| `replay SC=s4_si` | 판정 9줄, 카드 3(`AXIS-CHANGE`·`AXIS-PAY`·`SI-TASK`) + 이월 6 |
+| `replay SC=s5_maintenance` | 판정 7줄, 카드 3 + 이월 4 |
+| `replay SC=s6_saas` | 판정 8줄, 카드 3 + 이월 5 |
+| `replay SC=s7_payment_gate` | 판정 3줄, 카드 3장 모두 `axis=선행확인`(`AXIS-PAY`·`PAY-FIRE`·`PAY-ELEC`) |
+| `replay SC=s8_change_gate` | 판정 2줄, 카드 2장 모두 `axis=변경계약`(`AXIS-CHANGE`·`SI-CHANGE`) |
+| `replay SC=s9_silent` | 판정 10줄 전부 `SKIP`, 카드 0장, `cards.html` 미생성, `silent.log` 1줄 |
+| `replay SC=s10_memory` | 판정 8줄: `AUTO_PASS 2`(`AXIS-TYPE` 확인·`LAW-FIRE` 해당 없음) + 카드 3 + 이월 3 |
+| `replay SC=s11_budget` | 카드 2 + 이월 6(`R_BUDGET`, `next_ask_at` 2026-12-18 07:00) |
+| `replay SC=s12_approve` | `actions.jsonl`: `executed` 1 + `held` 1(`re_ask_at` 12-18 07:00), approval approved/held/pending |
+| `replay SC=s13_na` | card_02 해당 없음 → `na_recorded` 1줄, 실행 0건. 재실행에서 `R_ALREADY_NA` 재질문 0회 |
+| `cards --date 2026-12-17` | 카드 3장 + 이월 5 + 예약 37 출력 |
+| 재실행 재현성 | 시나리오 13종을 두 번 돌려 `out/` 전체 파일 sha256 비교 → 동일 |
+| `pytest` | 28 passed (테스트 함수 26개 + `test_card_fields` 파라미터 3개) |
 | `ruff check .` | All checks passed |
 | `decide` 경로 | `test_decide_resumes_interrupted_run`에서 확인: 이어서 `approve` → 원장 confirmed, 나머지 pending 유지 |
-| 적대적 홀드아웃 | 5건 → 판정 10줄 전부 `CHECK_CARD`(게이트 단위 테스트). 카드 문안 픽스처는 없다 |
+| 적대적 홀드아웃 | 5건 → 판정 12줄 전부 `CHECK_CARD`(게이트 단위 테스트). 카드 문안 픽스처는 없다 |
 
 ## 5. 실 실행(live) 경로의 상태 — 검증하지 못함
 
@@ -128,8 +151,8 @@ $ .venv/bin/python -c "import inspect, deepagents; print(inspect.signature(deepa
 
 ## 6. 다음에 할 일 (제출 전)
 
-- 클로드 업무 프로젝트에서 받을 추가 시나리오 예시를 `data/sample_events.json`(또는 새 데이터 파일)과
-  `data/boundary_rules.json`, `fixtures/llm/cards.json`에 반영하면 판정 분포가 바뀔 수 있다 → 테스트 기대값 동시 갱신.
+- 추가 시나리오 예시가 더 오면 `data/sample_events.json`(또는 새 데이터 파일)과 `data/boundary_rules.json`,
+  `fixtures/llm/cards.json`에 반영하고 판정 분포·테스트 기대값을 함께 갱신한다.
 - 10쪽 설명서·3분 영상 대본은 아직 결정함 기준 초안이다. 이 저장소 기준으로 다시 써야 한다(범위는 별도 보고).
 - `ANTHROPIC_API_KEY`·`LANGSMITH_API_KEY`로 `run` 1회 실행해 `create_deep_agent` 호출과 `trace_url`을 확인.
 - 팀명·참가 등록 상태 확인(AIFactory 페이지 + Luma 두 곳) 후 `main`으로 합치고 푸시할지 결정.

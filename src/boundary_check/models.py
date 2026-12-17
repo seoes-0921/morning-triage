@@ -105,6 +105,8 @@ class Rule(BaseModel):
     when: RuleWhen
     source_url: str
     priority: int = 50
+    # 3대 사고 지점 축: ""(일반) | "계약유형" | "변경계약" | "선행확인"
+    axis: str = ""
 
 
 class Evidence(BaseModel):
@@ -137,6 +139,7 @@ class Card(BaseModel):
     rule_id: str = ""
     check_key: str = ""
     domain: str = ""
+    axis: str = ""
     priority: int = 50
     question: str
     why_now: str

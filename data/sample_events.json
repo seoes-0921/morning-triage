@@ -1,17 +1,18 @@
 {
   "meta": {
-    "purpose": "R02 업무 바운더리 체크리스트 검증 데이터셋 20건 — 업무 이벤트 20건이 체크 항목 28줄로 판정된다(이벤트 1건이 여러 체크 항목을 부를 수 있다). 실명·소속기관명·사내 시스템명·계정번호는 없고, 사업·금액·문구는 모두 가상이다.",
+    "purpose": "R02 업무 바운더리 체크리스트 검증 데이터셋 20건 — 실전 5개 시나리오(전산실 공사·증설 / 정보보호시스템 도입 / 정보화 개발 용역 / 유지보수·보안관제 연간 갱신 / SaaS·생성형 AI 구독)와 제외·중복 이벤트. 업무 이벤트 20건이 판정 56줄로 나온다(이벤트 1건이 여러 체크 항목을 부른다). 실명·소속명·사내 시스템명·계정번호는 없고, 사업·금액·문구는 모두 가상이다.",
     "pool_date": "2026-12-17",
     "run_time": "2026-12-17T07:00:00+09:00",
     "loader": "json.load(open(path))[\"events\"]",
     "expected_counts": {
       "events": 20,
-      "rows": 28,
-      "CHECK_CARD": 3,
-      "AUTO_PASS": 9,
-      "SKIP": 16,
+      "rows": 56,
+      "CHECK_CARD": 8,
+      "AUTO_PASS": 37,
+      "SKIP": 11,
       "cards": 3,
-      "deferred": 0
+      "deferred": 5,
+      "reserved": 37
     },
     "labels": {
       "SKIP": "체크리스트에 올리지 않음 — 중복·광고·단순 공지·기한 지남·업무 범위 밖.",
@@ -33,15 +34,40 @@
       "R_LOW_CONFIDENCE": "근거 부족으로 보류, 다음 실행에서 원문 재확인",
       "R_SOURCE_UNAVAILABLE": "소스를 읽지 못해 추측하지 않고 보류"
     },
-    "rule_order": "① 중복(이벤트 해시·이번 실행 내 같은 체크 키) → SKIP. ② 기한 지남 → SKIP(R_STAGE_DONE). ③ 룰셋의 when 조건에 맞는 체크 항목을 만든다. 맞는 항목이 있으면 문구 규칙(광고·공지 등)으로 버리지 않는다. ④ 항목마다 원장(사업|규칙) 확인: 확인 완료·해당 없음 → AUTO_PASS, 기한 창 밖 → AUTO_PASS(R_NOT_YET 예약), 나머지 → CHECK_CARD. ⑤ 맞는 항목이 없을 때만 문구 규칙으로 SKIP.",
+    "axes": {
+      "계약유형": [
+        "AXIS-TYPE",
+        "BID-SEPARATE",
+        "BID-SW-SPLIT"
+      ],
+      "변경계약": [
+        "AXIS-CHANGE",
+        "SI-CHANGE"
+      ],
+      "선행확인": [
+        "AXIS-PAY",
+        "PAY-FIRE",
+        "PAY-ELEC",
+        "PAY-CERT",
+        "PAY-ADVANCE",
+        "PAY-SI"
+      ]
+    },
+    "rule_order": "① 중복(이벤트 해시·이번 실행 내 같은 체크 키) → SKIP. ② 기한 지남 → SKIP(R_STAGE_DONE). ③ 룰셋 when에 맞는 체크 항목을 만든다. 맞는 항목이 있으면 문구 규칙(광고·공지 등)으로 버리지 않는다. ④ 항목마다 원장(사업|규칙) 확인: 확인 완료·해당 없음 → AUTO_PASS, 기한 창 밖 → AUTO_PASS(R_NOT_YET 예약), 나머지 → CHECK_CARD. ⑤ 맞는 항목이 없을 때만 문구 규칙으로 SKIP.",
     "scenario_notes": [
-      "s1_normal: 이 파일 그대로 2026-12-17 07:00 실행 → 이벤트 20건 / 28줄 → CHECK_CARD 3 / AUTO_PASS 9 / SKIP 16, 카드 3장.",
-      "s2_duplicate: evt_0002는 evt_0001과 content_hash가 같다. 두 번째가 R_DUP으로 접히고 카드는 늘지 않는다.",
-      "s3_memory: 원장에 PRJ-2026-IT-041의 DEPT-FAC=confirmed, BID-AMT=na를 심으면 그 두 항목은 AUTO_PASS(재질문 0회)가 되고 LAW-FIRE 한 항목만 카드로 남는다.",
-      "s4_budget: available_min=6 → cards_max=2 → 카드 2장 + BID-AMT 1건 이월(R_BUDGET).",
-      "s5_na: card_02(LAW-FIRE)에 '해당 없음' → 다음 실행에서 그 항목은 R_ALREADY_NA, 재질문 0회.",
-      "s6_silent: 0009~0020(공지·광고·메모 12건)만 있는 날 → 카드 0장, cards.html 미생성, silent.log 1줄.",
-      "s7_payment: 준공 검수 뒤 대금지급 요청 이벤트 1건 → PAY-01 카드 1장, 기본값은 지급 요청 안 함."
+      "s1_normal(2026-12-17 07:00, 전체): 전산실 공사·증설 착수만 기한 창 안 → 후보 8개 중 카드 3장(AXIS-TYPE·DEPT-OWNER·LAW-FIRE) + 이월 5개, 나머지 시나리오 항목 37줄은 R_NOT_YET 예약.",
+      "s2_datacenter(전산실 공사·증설): 0001+0002 → 같은 착수 알림 재수신 R_DUP, 카드 3장 + 이월 5개.",
+      "s3_security(정보보호시스템 도입, 12-20): 0004(7개) + 0005(3개) → 카드 3장 + 이월 7개.",
+      "s4_si(정보화 개발 용역, 12-22): 0006(4) + 0007 변경요청(2) + 0008 지급·종료(3) → 카드 3장 + 이월 6개.",
+      "s5_maintenance(유지보수·보안관제 갱신, 12-24): 0009(7개) → 카드 3장 + 이월 4개.",
+      "s6_saas(SaaS·생성형 AI 구독, 12-23): 0010(8개) → 카드 3장 + 이월 5개.",
+      "s7_payment_gate(준공·대금지급, 12-18): 0003 → AXIS-PAY·PAY-FIRE·PAY-ELEC 카드 3장 — 선행 확인 없는 대금지급 차단.",
+      "s8_change_gate(변경계약, 12-22): 0007 → AXIS-CHANGE·SI-CHANGE 카드 2장 — 변경계약 누락 차단.",
+      "s9_silent(제외): 0011~0020 10건 → 카드 0장, cards.html 미생성, silent.log 1줄.",
+      "s10_memory(원장 기억): 0001 + 원장에 AXIS-TYPE=confirmed·LAW-FIRE=na 심음 → 그 두 항목은 AUTO_PASS, 나머지 6개에서 카드 3장 + 이월 3개.",
+      "s11_budget(예산): 0001, available_min=6 → 카드 2장 + 6개 이월.",
+      "s12_approve: 0001, card_01 확인 + card_02 보류 → executed 1건 + held 1건.",
+      "s13_na: 0001, card_02 해당 없음 → 재실행에서 LAW-FIRE AUTO_PASS(R_ALREADY_NA), 재질문 0회."
     ]
   },
   "events": [
@@ -50,24 +76,36 @@
       "source": "erp",
       "type": "project_started",
       "received_at": "2026-12-16T16:20:00+09:00",
-      "title": "정보화 예산 전산실 통신공사 착수 — 2억 3천만 원, 천장 공사 포함",
-      "body": "정보화 예산으로 전산실·관제센터 통신배선 공사를 시작한다. 착수 단계이며 천장 마감 공사가 포함된다. 사업번호 PRJ-2026-IT-041.",
+      "title": "전산실 공사·증설 착수 — UPS·항온항습·소화설비, 3억 8천만 원",
+      "body": "정보화 예산으로 전산실 공사·증설을 시작한다. UPS, 항온항습기, 소화설비와 바닥·천장 공사가 포함된다. 착수 단계다. 사업번호 PRJ-2026-IT-101.",
       "deadline": "2026-12-18T12:00:00+09:00",
       "scope": {
-        "project_id": "PRJ-2026-IT-041",
-        "project_name": "전산실·관제센터 통신공사",
+        "project_id": "PRJ-2026-IT-101",
+        "project_name": "전산실 공사·증설(UPS·항온항습·소화설비)",
         "kind": "construction",
         "stage": "planning",
-        "amount_krw": 230000000,
+        "amount_krw": 380000000,
         "flags": [
-          "ceiling"
+          "computer_room",
+          "equipment_included",
+          "separate_bid_required",
+          "floor_load",
+          "downtime_plan",
+          "security_zone",
+          "fire_work",
+          "ups"
         ]
       },
-      "source_url": "erp://project/PRJ-2026-IT-041",
+      "source_url": "erp://project/PRJ-2026-IT-101",
       "expected": {
         "checks": {
-          "DEPT-FAC": "CHECK_CARD",
+          "AXIS-TYPE": "CHECK_CARD",
+          "DEPT-OWNER": "CHECK_CARD",
           "LAW-FIRE": "CHECK_CARD",
+          "SEC-ZONE": "CHECK_CARD",
+          "LAW-BUILD": "CHECK_CARD",
+          "OPS-DOWNTIME": "CHECK_CARD",
+          "BID-SEPARATE": "CHECK_CARD",
           "BID-AMT": "CHECK_CARD"
         }
       }
@@ -77,20 +115,27 @@
       "source": "erp",
       "type": "project_started",
       "received_at": "2026-12-17T05:50:00+09:00",
-      "title": "정보화 예산 전산실 통신공사 착수 — 2억 3천만 원, 천장 공사 포함",
-      "body": "정보화 예산으로 전산실·관제센터 통신배선 공사를 시작한다. 착수 단계이며 천장 마감 공사가 포함된다. 사업번호 PRJ-2026-IT-041.",
+      "title": "전산실 공사·증설 착수 — UPS·항온항습·소화설비, 3억 8천만 원",
+      "body": "정보화 예산으로 전산실 공사·증설을 시작한다. UPS, 항온항습기, 소화설비와 바닥·천장 공사가 포함된다. 착수 단계다. 사업번호 PRJ-2026-IT-101.",
       "deadline": "2026-12-18T12:00:00+09:00",
       "scope": {
-        "project_id": "PRJ-2026-IT-041",
-        "project_name": "전산실·관제센터 통신공사",
+        "project_id": "PRJ-2026-IT-101",
+        "project_name": "전산실 공사·증설(UPS·항온항습·소화설비)",
         "kind": "construction",
         "stage": "planning",
-        "amount_krw": 230000000,
+        "amount_krw": 380000000,
         "flags": [
-          "ceiling"
+          "computer_room",
+          "equipment_included",
+          "separate_bid_required",
+          "floor_load",
+          "downtime_plan",
+          "security_zone",
+          "fire_work",
+          "ups"
         ]
       },
-      "source_url": "erp://project/PRJ-2026-IT-041",
+      "source_url": "erp://project/PRJ-2026-IT-101",
       "expected": {
         "label": "SKIP",
         "reason": "R_DUP"
@@ -99,135 +144,265 @@
     {
       "event_id": "evt_20261217_0003",
       "source": "erp",
-      "type": "notice",
-      "received_at": "2026-12-16T17:05:00+09:00",
-      "title": "12월 정보화 예산 집행 마감 안내",
-      "body": "12월 정보화 예산 집행 마감은 12-26 18:00까지입니다.",
-      "deadline": "2026-12-26T18:00:00+09:00",
-      "source_url": "erp://notice/20261216-07",
+      "type": "completion_report",
+      "received_at": "2026-12-17T06:10:00+09:00",
+      "title": "전산실 공사·증설 준공 검수 완료 — 대금지급 요청 단계",
+      "body": "전산실 공사·증설의 준공 검수가 끝났다. 소방·전기 설비 확인과 대금지급 요청 전 선행 확인이 필요하다. 사업번호 PRJ-2026-IT-101.",
+      "deadline": "2026-12-24T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-IT-101",
+        "project_name": "전산실 공사·증설(UPS·항온항습·소화설비)",
+        "kind": "construction",
+        "stage": "acceptance",
+        "amount_krw": 380000000,
+        "flags": [
+          "fire_work",
+          "ups"
+        ]
+      },
+      "source_url": "erp://project/PRJ-2026-IT-101",
       "expected": {
-        "label": "SKIP",
-        "reason": "R_NOTICE"
+        "checks": {
+          "AXIS-PAY": "R_NOT_YET",
+          "PAY-FIRE": "R_NOT_YET",
+          "PAY-ELEC": "R_NOT_YET"
+        }
       }
     },
     {
       "event_id": "evt_20261217_0004",
-      "source": "mail_work",
-      "type": "demo_request",
-      "received_at": "2026-12-16T14:10:00+09:00",
-      "title": "AI 기반 유출방지 솔루션 도입 — 벤더 데모 일정 조율 요청",
-      "body": "AI 기반 유출방지 솔루션 도입을 위해 외부 벤더가 사내 데모를 제안했다. 데모 단계이며 타 부서 플랫폼 고도화와의 연계를 검토 중이다. 사업번호 PRJ-2026-IT-052, 사업금액 8,500만 원.",
-      "deadline": "2026-12-29T18:00:00+09:00",
+      "source": "erp",
+      "type": "purchase_request",
+      "received_at": "2026-12-16T10:40:00+09:00",
+      "title": "정보보호시스템(보안장비·SW) 도입 — 구매 품의·사전 검토 요청",
+      "body": "보안장비와 보안 소프트웨어를 함께 도입하려 한다. 장비 구매와 설치·구성이 섞여 있고 2년차 유지보수와 라이선스 증설을 검토 중이다. 사업번호 PRJ-2026-SEC-052, 금액 1억 2천만 원.",
+      "deadline": "2026-12-26T18:00:00+09:00",
       "scope": {
-        "project_id": "PRJ-2026-IT-052",
-        "project_name": "AI 기반 유출방지 솔루션 도입",
+        "project_id": "PRJ-2026-SEC-052",
+        "project_name": "정보보호시스템(보안장비·SW) 도입",
         "kind": "software",
         "stage": "planning",
-        "amount_krw": 85000000,
+        "amount_krw": 120000000,
         "flags": [
-          "external_demo",
-          "security_review",
-          "other_dept_platform"
+          "security_system",
+          "commercial_sw",
+          "equipment_included",
+          "maintenance_fee",
+          "license_expansion",
+          "year_end_budget"
         ]
       },
-      "source_url": "mailto:workbox/msg/20261216-0041",
+      "source_url": "erp://project/PRJ-2026-SEC-052",
       "expected": {
         "checks": {
-          "DEMO-EXT": "R_NOT_YET",
+          "AXIS-TYPE": "R_NOT_YET",
           "SEC-REVIEW": "R_NOT_YET",
-          "DEPT-PLATFORM": "R_NOT_YET"
+          "BID-SW-SPLIT": "R_NOT_YET",
+          "MNT-FEE": "R_NOT_YET",
+          "LIC-UNIT": "R_NOT_YET",
+          "OPS-YEAREND": "R_NOT_YET",
+          "BID-AMT": "R_NOT_YET"
         }
       }
     },
     {
       "event_id": "evt_20261217_0005",
-      "source": "work_log",
-      "type": "progress_note",
-      "received_at": "2026-12-16T18:00:00+09:00",
-      "title": "업무 메모: 전산실 공사 일정 조율 회의 결과 정리",
-      "body": "회의에서는 일정과 담당자만 확인했다. 추가로 정한 것은 없다.",
-      "source_url": "log://work/20261216-06",
+      "source": "erp",
+      "type": "payment_request",
+      "received_at": "2026-12-16T15:20:00+09:00",
+      "title": "정보보호시스템 도입 — 검수·선금 정산 대금지급 요청",
+      "body": "정보보호시스템 납품 검수와 선금 정산을 앞두고 대금지급을 요청한다. 사업번호 PRJ-2026-SEC-052.",
+      "deadline": "2026-12-26T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-SEC-052",
+        "project_name": "정보보호시스템(보안장비·SW) 도입",
+        "kind": "software",
+        "stage": "payment",
+        "amount_krw": 120000000,
+        "flags": [
+          "security_system",
+          "cc_certification",
+          "advance_payment"
+        ]
+      },
+      "source_url": "erp://project/PRJ-2026-SEC-052",
       "expected": {
-        "label": "SKIP",
-        "reason": "R_OUT_OF_SCOPE"
+        "checks": {
+          "AXIS-PAY": "R_NOT_YET",
+          "PAY-CERT": "R_NOT_YET",
+          "PAY-ADVANCE": "R_NOT_YET"
+        }
       }
     },
     {
       "event_id": "evt_20261217_0006",
-      "source": "erp",
-      "type": "purchase_request",
-      "received_at": "2026-12-16T11:30:00+09:00",
-      "title": "내부망 로컬 LLM GPU 서버 구축 — 장비 구매 품의 상신",
-      "body": "내부망 로컬 LLM 서버용 GPU 2장 구성 PC를 구매하려 한다. 장비 반입은 내부망 USB 반입 절차를 따른다. 사업번호 PRJ-2026-IT-061, 금액 4,200만 원.",
-      "deadline": "2026-12-30T18:00:00+09:00",
+      "source": "doc_flow",
+      "type": "contract_stage",
+      "received_at": "2026-12-16T09:00:00+09:00",
+      "title": "정보화 개발 용역(SI) 계약 — 과업지시서·계약서 검토 단계",
+      "body": "정보화 개발 용역(SI) 계약을 검토 중이다. 개인정보 처리와 영향평가 대상 여부를 확인해야 한다. 사업번호 PRJ-2026-SW-070, 계약금액 5억 2천만 원.",
+      "deadline": "2026-12-28T18:00:00+09:00",
       "scope": {
-        "project_id": "PRJ-2026-IT-061",
-        "project_name": "내부망 로컬 LLM GPU 서버 구축",
-        "kind": "goods",
-        "stage": "procurement",
-        "amount_krw": 42000000,
+        "project_id": "PRJ-2026-SW-070",
+        "project_name": "정보화 개발 용역(SI)",
+        "kind": "outsourcing",
+        "stage": "contract",
+        "amount_krw": 520000000,
         "flags": [
-          "internal_network",
-          "security_review"
+          "task_review",
+          "supervision",
+          "privacy_impact",
+          "ip_clause"
         ]
       },
-      "source_url": "erp://project/PRJ-2026-IT-061",
+      "source_url": "doc://contract/PRJ-2026-SW-070",
       "expected": {
         "checks": {
-          "SEC-REVIEW": "R_NOT_YET",
-          "PUR-01": "R_NOT_YET",
-          "NET-EXT": "R_NOT_YET",
-          "USB-01": "R_NOT_YET"
+          "SI-TASK": "R_NOT_YET",
+          "SI-SUPERVISION": "R_NOT_YET",
+          "SI-PRIVACY": "R_NOT_YET",
+          "SI-IP": "R_NOT_YET"
         }
       }
     },
     {
       "event_id": "evt_20261217_0007",
       "source": "mail_work",
-      "type": "progress_note",
-      "received_at": "2026-12-16T15:00:00+09:00",
-      "title": "업체 견적서 수령 메모 — 재산정 요청",
-      "body": "GPU 2장 구성 견적을 다시 요청했다.",
-      "source_url": "mailto:workbox/msg/20261216-0044",
+      "type": "change_order",
+      "received_at": "2026-12-16T14:30:00+09:00",
+      "title": "정보화 개발 용역 — 과업 범위 변경(기능 추가) 요청, 변경계약 전 착수 협의",
+      "body": "정보화 개발 용역의 과업 범위를 늘리는 기능 추가 요청이 왔다. 변경계약 전에 착수 일정을 먼저 협의하고 있다. 사업번호 PRJ-2026-SW-070.",
+      "deadline": "2026-12-28T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-SW-070",
+        "project_name": "정보화 개발 용역(SI)",
+        "kind": "outsourcing",
+        "stage": "execution",
+        "amount_krw": 520000000,
+        "flags": [
+          "scope_change"
+        ]
+      },
+      "source_url": "doc://change/PRJ-2026-SW-070-01",
       "expected": {
-        "label": "SKIP",
-        "reason": "R_OUT_OF_SCOPE"
+        "checks": {
+          "AXIS-CHANGE": "R_NOT_YET",
+          "SI-CHANGE": "R_NOT_YET"
+        }
       }
     },
     {
       "event_id": "evt_20261217_0008",
-      "source": "doc_flow",
-      "type": "contract_stage",
-      "received_at": "2026-12-16T09:00:00+09:00",
-      "title": "보안관제 외주 용역 유지보수 계약 — 과업지시서 검토 단계",
-      "body": "보안관제 운영 외주 용역(유지보수) 계약을 검토 중이다. 개인정보 처리 위탁이 포함된다. 사업번호 PRJ-SEC-070, 계약금액 1억 8천만 원.",
-      "deadline": "2027-01-15T18:00:00+09:00",
+      "source": "erp",
+      "type": "payment_request",
+      "received_at": "2026-12-16T17:10:00+09:00",
+      "title": "정보화 개발 용역 — 기성·잔금 대금지급 및 개발 종료 단계",
+      "body": "정보화 개발 용역의 기성금과 잔금 지급을 요청한다. 개발 종료와 철수를 앞두고 반출 자료 보안점검과 계정 회수가 필요하다. 사업번호 PRJ-2026-SW-070.",
+      "deadline": "2026-12-28T18:00:00+09:00",
       "scope": {
-        "project_id": "PRJ-SEC-070",
-        "project_name": "보안관제 외주 용역 유지보수",
+        "project_id": "PRJ-2026-SW-070",
+        "project_name": "정보화 개발 용역(SI)",
         "kind": "outsourcing",
-        "stage": "contract",
-        "amount_krw": 180000000,
+        "stage": "payment",
+        "amount_krw": 520000000,
         "flags": [
-          "personal_data"
+          "security_check",
+          "exit_plan"
         ]
       },
-      "source_url": "doc://contract/PRJ-SEC-070",
+      "source_url": "erp://project/PRJ-2026-SW-070",
       "expected": {
         "checks": {
-          "TASK-SPEC": "R_NOT_YET",
-          "PRIV-01": "R_NOT_YET"
+          "AXIS-PAY": "R_NOT_YET",
+          "PAY-SI": "R_NOT_YET",
+          "SI-EXIT": "R_NOT_YET"
         }
       }
     },
     {
       "event_id": "evt_20261217_0009",
+      "source": "doc_flow",
+      "type": "contract_stage",
+      "received_at": "2026-12-16T11:00:00+09:00",
+      "title": "유지보수·보안관제 연간 용역 갱신 — 계약 검토 단계(1월 1일 개시)",
+      "body": "유지보수·보안관제 연간 용역을 1월 1일 개시로 갱신하려 한다. 상주 인력과 개인정보·신용정보 처리 위탁이 포함된다. 사업번호 PRJ-2026-OP-081, 계약금액 2억 4천만 원.",
+      "deadline": "2026-12-30T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-OP-081",
+        "project_name": "유지보수·보안관제 연간 용역 갱신",
+        "kind": "outsourcing",
+        "stage": "contract",
+        "amount_krw": 240000000,
+        "flags": [
+          "annual_renewal",
+          "resident_staff",
+          "sla",
+          "personal_data",
+          "credit_info",
+          "long_term_contract",
+          "price_adjust"
+        ]
+      },
+      "source_url": "doc://contract/PRJ-2026-OP-081",
+      "expected": {
+        "checks": {
+          "MNT-CONTINUITY": "R_NOT_YET",
+          "MNT-LABOR": "R_NOT_YET",
+          "MNT-SLA": "R_NOT_YET",
+          "MNT-STAFF": "R_NOT_YET",
+          "MNT-PRICE": "R_NOT_YET",
+          "PRIV-01": "R_NOT_YET",
+          "BID-LONGTERM": "R_NOT_YET"
+        }
+      }
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "source": "mail_work",
+      "type": "contract_stage",
+      "received_at": "2026-12-16T13:20:00+09:00",
+      "title": "SaaS·생성형 AI 구독 도입 — 약관·계약 검토 단계",
+      "body": "생성형 AI 구독형 서비스를 도입하려 한다. 해외 사업자와 연간 선납 계약이며 사용자 수 과금이다. 사업번호 PRJ-2026-AI-090, 금액 3,600만 원.",
+      "deadline": "2026-12-29T18:00:00+09:00",
+      "scope": {
+        "project_id": "PRJ-2026-AI-090",
+        "project_name": "SaaS·생성형 AI 구독 도입",
+        "kind": "software",
+        "stage": "contract",
+        "amount_krw": 36000000,
+        "flags": [
+          "saas",
+          "gen_ai",
+          "overseas_transfer",
+          "auto_renewal_card",
+          "per_user",
+          "training_optout",
+          "data_return",
+          "annual_prepay"
+        ]
+      },
+      "source_url": "mailto:workbox/msg/20261216-0090",
+      "expected": {
+        "checks": {
+          "SAAS-TERMS": "R_NOT_YET",
+          "SAAS-CARD": "R_NOT_YET",
+          "SAAS-USERS": "R_NOT_YET",
+          "SAAS-TRAIN": "R_NOT_YET",
+          "SAAS-RETURN": "R_NOT_YET",
+          "SAAS-PREPAY": "R_NOT_YET",
+          "PRIV-OVERSEAS": "R_NOT_YET",
+          "AI-GUIDE": "R_NOT_YET"
+        }
+      }
+    },
+    {
+      "event_id": "evt_20261217_0011",
       "source": "erp",
       "type": "notice",
       "received_at": "2026-12-16T09:30:00+09:00",
       "title": "전산실 정기 점검 공지 — 12-19 02:00~04:00",
       "body": "정기 점검으로 전산실 네트워크가 2시간 중단된다.",
-      "source_url": "erp://item/0009",
+      "source_url": "erp://item/0011",
       "expected": {
         "label": "SKIP",
         "reason": "R_NOTICE"
@@ -235,26 +410,52 @@
       "deadline": "2026-12-19T02:00:00+09:00"
     },
     {
-      "event_id": "evt_20261217_0010",
+      "event_id": "evt_20261217_0012",
       "source": "mail_work",
       "type": "ad",
       "received_at": "2026-12-16T10:05:00+09:00",
-      "title": "연말 보안 솔루션 프로모션 — 얼리버드 50% 할인",
+      "title": "연말 보안 솔루션 프로모션 — 얼리버드 할인",
       "body": "연말 맞이 구독 할인 안내. 수신 거부 가능.",
-      "source_url": "mail_work://item/0010",
+      "source_url": "mail_work://item/0012",
       "expected": {
         "label": "SKIP",
         "reason": "R_AD"
       }
     },
     {
-      "event_id": "evt_20261217_0011",
+      "event_id": "evt_20261217_0013",
+      "source": "erp",
+      "type": "status_update",
+      "received_at": "2026-12-16T18:30:00+09:00",
+      "title": "요청하신 자료 전달 완료 — 회신 불필요",
+      "body": "자료를 전달했습니다. 회신 불필요.",
+      "source_url": "erp://item/0013",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NO_ACTION"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0014",
+      "source": "mail_work",
+      "type": "notice",
+      "received_at": "2026-12-16T13:00:00+09:00",
+      "title": "12월 법인카드 사용내역 통지",
+      "body": "이번 달 법인카드 사용내역을 통지합니다.",
+      "source_url": "mail_work://item/0014",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_NOTICE"
+      }
+    },
+    {
+      "event_id": "evt_20261217_0015",
       "source": "calendar",
       "type": "notice",
       "received_at": "2026-12-16T10:30:00+09:00",
-      "title": "회의실 예약 변경 알림 — 12-18 14:00 (주최자 변경, 확정)",
+      "title": "회의실 예약 변경 알림 — 12-18 14:00",
       "body": "주최자가 시간을 변경해 확정된 일정입니다.",
-      "source_url": "calendar://item/0011",
+      "source_url": "calendar://item/0015",
       "expected": {
         "label": "SKIP",
         "reason": "R_NOTICE"
@@ -262,80 +463,26 @@
       "deadline": "2026-12-18T14:00:00+09:00"
     },
     {
-      "event_id": "evt_20261217_0012",
+      "event_id": "evt_20261217_0016",
       "source": "work_log",
       "type": "progress_note",
       "received_at": "2026-12-15T18:20:00+09:00",
       "title": "주간회의 메모 — 다음 주 일정 공유",
       "body": "각 담당자 일정만 공유했다.",
-      "source_url": "work_log://item/0012",
+      "source_url": "work_log://item/0016",
       "expected": {
         "label": "SKIP",
         "reason": "R_OUT_OF_SCOPE"
       }
     },
     {
-      "event_id": "evt_20261217_0013",
+      "event_id": "evt_20261217_0017",
       "source": "work_log",
       "type": "progress_note",
       "received_at": "2026-12-16T22:10:00+09:00",
       "title": "학습 메모: 네트워크 정책 기본 거부 정리",
       "body": "네트워크 정책 기본 거부에 대해 정리했다.",
-      "source_url": "work_log://item/0013",
-      "expected": {
-        "label": "SKIP",
-        "reason": "R_OUT_OF_SCOPE"
-      }
-    },
-    {
-      "event_id": "evt_20261217_0014",
-      "source": "reminder",
-      "type": "deadline_reminder",
-      "received_at": "2026-12-16T08:00:00+09:00",
-      "title": "정보화 예산 사업계획서 제출 마감 — 12-10 마감분",
-      "body": "사업계획서 제출 마감이 지난 알림입니다.",
-      "source_url": "reminder://item/0014",
-      "expected": {
-        "label": "SKIP",
-        "reason": "R_STAGE_DONE"
-      },
-      "deadline": "2026-12-10T18:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0015",
-      "source": "reminder",
-      "type": "deadline_reminder",
-      "received_at": "2026-12-16T08:05:00+09:00",
-      "title": "공모전 제출 마감 리마인드 — 12-15 18:00 마감",
-      "body": "마감이 지난 알림입니다.",
-      "source_url": "reminder://item/0015",
-      "expected": {
-        "label": "SKIP",
-        "reason": "R_STAGE_DONE"
-      },
-      "deadline": "2026-12-15T18:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0016",
-      "source": "mail_work",
-      "type": "notice",
-      "received_at": "2026-12-16T13:00:00+09:00",
-      "title": "12월 법인카드 사용내역 통지",
-      "body": "이번 달 법인카드 사용내역을 통지합니다.",
-      "source_url": "mail_work://item/0016",
-      "expected": {
-        "label": "SKIP",
-        "reason": "R_NOTICE"
-      }
-    },
-    {
-      "event_id": "evt_20261217_0017",
-      "source": "mail_work",
-      "type": "progress_note",
-      "received_at": "2026-12-16T16:40:00+09:00",
-      "title": "업체 회신: 현장 방문 일정 조율 필요",
-      "body": "견적 산출 전 현장 방문이 필요하다는 회신을 받았다.",
-      "source_url": "mail_work://item/0017",
+      "source_url": "work_log://item/0017",
       "expected": {
         "label": "SKIP",
         "reason": "R_OUT_OF_SCOPE"
@@ -343,43 +490,44 @@
     },
     {
       "event_id": "evt_20261217_0018",
-      "source": "erp",
-      "type": "status_update",
-      "received_at": "2026-12-16T18:30:00+09:00",
-      "title": "요청하신 자료 전달 완료 — 회신 불필요",
-      "body": "자료를 전달했습니다. 회신 불필요.",
-      "source_url": "erp://item/0018",
+      "source": "reminder",
+      "type": "deadline_reminder",
+      "received_at": "2026-12-16T08:00:00+09:00",
+      "title": "정보화 예산 사업계획서 제출 마감 — 12-10 마감분",
+      "body": "사업계획서 제출 마감이 지난 알림입니다.",
+      "source_url": "reminder://item/0018",
       "expected": {
         "label": "SKIP",
-        "reason": "R_NO_ACTION"
-      }
+        "reason": "R_STAGE_DONE"
+      },
+      "deadline": "2026-12-10T18:00:00+09:00"
     },
     {
       "event_id": "evt_20261217_0019",
+      "source": "reminder",
+      "type": "deadline_reminder",
+      "received_at": "2026-12-16T08:05:00+09:00",
+      "title": "공모전 제출 마감 리마인드 — 12-15 18:00 마감",
+      "body": "마감이 지난 알림입니다.",
+      "source_url": "reminder://item/0019",
+      "expected": {
+        "label": "SKIP",
+        "reason": "R_STAGE_DONE"
+      },
+      "deadline": "2026-12-15T18:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0020",
       "source": "mail_work",
       "type": "ad",
       "received_at": "2026-12-16T20:15:00+09:00",
       "title": "무료 웨비나 홍보 — 수신 거부 링크 포함",
       "body": "보안 트렌드 무료 웨비나를 홍보합니다.",
-      "source_url": "mail_work://item/0019",
+      "source_url": "mail_work://item/0020",
       "expected": {
         "label": "SKIP",
         "reason": "R_AD"
       }
-    },
-    {
-      "event_id": "evt_20261217_0020",
-      "source": "calendar",
-      "type": "notice",
-      "received_at": "2026-12-16T07:30:00+09:00",
-      "title": "전사 송년회 일정 공지 — 12-23 18:00",
-      "body": "전사 송년회가 열립니다.",
-      "source_url": "calendar://item/0020",
-      "expected": {
-        "label": "SKIP",
-        "reason": "R_NOTICE"
-      },
-      "deadline": "2026-12-23T18:00:00+09:00"
     }
   ]
 }

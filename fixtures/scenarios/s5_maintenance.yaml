@@ -1,0 +1,12 @@
+id: s5_maintenance
+title: "유지보수·보안관제 연간 용역 갱신 — 계약 공백·불법파견·SLA·물가변동·장기계속"
+date: "2026-12-24"
+run_at: "2026-12-24T07:00:00+09:00"
+events_from: data/sample_events.json
+events_select: ["evt_20261217_0009"]
+available_min: 45
+out_dir: out/2026-12-24_maintenance
+expect:
+  rows: 7
+  cards: 3
+  deferred: 4

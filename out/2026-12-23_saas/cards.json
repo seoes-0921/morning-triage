@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-23",
+  "run_time": "07:00",
+  "scenario": "s6_saas",
+  "cards": [
+    {
+      "card_id": "card_01",
+      "event_id": "evt_20261217_0010",
+      "rule_id": "SAAS-TERMS",
+      "check_key": "PRJ-2026-AI-090|SAAS-TERMS",
+      "domain": "법규",
+      "axis": "",
+      "priority": 70,
+      "question": "클릭 약관 동의로 절차를 대신하고 있지 않나요?",
+      "why_now": "계약 단계 · 3,600만 원 · 기한 12-29 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 클릭 약관 동의만으로 서비스가 시작될 수 있습니다",
+      "undo_cost": "가입 뒤에는 약관을 되돌리기 어렵습니다",
+      "evidence": [
+        {
+          "url": "ai://guide",
+          "quote": "클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다."
+        }
+      ],
+      "recommendation": "클릭 약관 동의 대신 내부 이용 절차를 먼저 밟는 편이 낫습니다.",
+      "rank": 1,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-29T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_02",
+      "event_id": "evt_20261217_0010",
+      "rule_id": "SAAS-CARD",
+      "check_key": "PRJ-2026-AI-090|SAAS-CARD",
+      "domain": "대금지급",
+      "axis": "",
+      "priority": 71,
+      "question": "법인카드 해외결제 자동갱신을 막았나요?",
+      "why_now": "계약 단계 · 3,600만 원 · 기한 12-29 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 해외결제 법인카드가 자동갱신될 수 있습니다",
+      "undo_cost": "결제 뒤에는 환불 절차가 필요합니다",
+      "evidence": [
+        {
+          "url": "rule://ops",
+          "quote": "법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다."
+        }
+      ],
+      "recommendation": "법인카드 해외결제 자동갱신을 먼저 막는 편이 낫습니다.",
+      "rank": 2,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-29T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_03",
+      "event_id": "evt_20261217_0010",
+      "rule_id": "SAAS-USERS",
+      "check_key": "PRJ-2026-AI-090|SAAS-USERS",
+      "domain": "입찰·계약",
+      "axis": "",
+      "priority": 72,
+      "question": "사용자 수 과금 단가·증설 조건을 확인했나요?",
+      "why_now": "계약 단계 · 3,600만 원 · 기한 12-29 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 사용자 수 과금 단가가 정해지지 않습니다",
+      "undo_cost": "도입 뒤에는 단가 협상이 어렵습니다",
+      "evidence": [
+        {
+          "url": "rule://ops",
+          "quote": "구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인한다."
+        }
+      ],
+      "recommendation": "사용자 수 과금 단가와 증설 조건을 계약서에 먼저 적는 편이 낫습니다.",
+      "rank": 3,
+      "warning": false,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-29T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    }
+  ],
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-TRAIN",
+      "rule_id": "SAAS-TRAIN",
+      "question": "학습 opt-out 조항을 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-RETURN",
+      "rule_id": "SAAS-RETURN",
+      "question": "해지 시 데이터 반환·파기 조항이 있나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-PREPAY",
+      "rule_id": "SAAS-PREPAY",
+      "question": "연간 선납 구독료 회계처리를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|PRIV-OVERSEAS",
+      "rule_id": "PRIV-OVERSEAS",
+      "question": "국외이전 고지·동의(개보법 28조의8) 했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|AI-GUIDE",
+      "rule_id": "AI-GUIDE",
+      "question": "금융분야 AI 가이드라인·N2SF·CSAP 검토했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    }
+  ],
+  "reserved": [],
+  "auto_count": 0
+}

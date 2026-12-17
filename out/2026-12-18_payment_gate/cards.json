@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-18",
+  "run_time": "07:00",
+  "scenario": "s7_payment_gate",
+  "cards": [
+    {
+      "card_id": "card_01",
+      "event_id": "evt_20261217_0003",
+      "rule_id": "AXIS-PAY",
+      "check_key": "PRJ-2026-IT-101|AXIS-PAY",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "priority": 12,
+      "question": "검수·보안점검 확인 전 대금지급, 정보보안 확인을 거쳤나요?",
+      "why_now": "준공·검수 단계 · 3억 8천만 원 · 기한 12-24 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 정보보안 확인 없이 대금지급이 진행될 수 있습니다",
+      "undo_cost": "지급한 뒤에는 환수 절차가 필요합니다",
+      "evidence": [
+        {
+          "url": "rule://security",
+          "quote": "대금지급·준공·변경계약 전에는 검수 결과와 함께 정보보안 담당부서의 확인을 거친다."
+        }
+      ],
+      "recommendation": "검수 결과와 정보보안 담당부서 확인을 거친 뒤 지급하는 편이 낫습니다.",
+      "rank": 1,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-24T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_02",
+      "event_id": "evt_20261217_0003",
+      "rule_id": "PAY-FIRE",
+      "check_key": "PRJ-2026-IT-101|PAY-FIRE",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "priority": 40,
+      "question": "소방 완공필증 확인 후 준공 처리했나요?",
+      "why_now": "준공·검수 단계 · 3억 8천만 원 · 기한 12-24 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 완공필증 확인 없이 준공·지급이 진행될 수 있습니다",
+      "undo_cost": "지급 뒤에는 완공필증 보완이 어렵습니다",
+      "evidence": [
+        {
+          "url": "law://fire",
+          "quote": "소방시설 공사의 완공을 확인하려면 소방시설 완공필증을 확인한다."
+        }
+      ],
+      "recommendation": "소방 완공필증을 확인한 뒤 준공 처리하는 편이 낫습니다.",
+      "rank": 2,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-24T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_03",
+      "event_id": "evt_20261217_0003",
+      "rule_id": "PAY-ELEC",
+      "check_key": "PRJ-2026-IT-101|PAY-ELEC",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "priority": 41,
+      "question": "전기 사용전검사 완료를 확인했나요?",
+      "why_now": "준공·검수 단계 · 3억 8천만 원 · 기한 12-24 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 사용전검사 없이 준공·지급이 진행될 수 있습니다",
+      "undo_cost": "준공 뒤 사용전검사 미통과는 재시공으로 이어집니다",
+      "evidence": [
+        {
+          "url": "law://electric",
+          "quote": "전기설비 설치 공사는 사용 전에 전기안전관리자의 사용전검사를 받는다."
+        }
+      ],
+      "recommendation": "사용전검사 완료 여부를 확인한 뒤 준공 처리하는 편이 낫습니다.",
+      "rank": 3,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-24T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    }
+  ],
+  "deferred": [],
+  "reserved": [],
+  "auto_count": 0
+}

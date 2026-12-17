@@ -1,0 +1,42 @@
+{
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-STAFF",
+      "rule_id": "MNT-STAFF",
+      "question": "인력 교체 사전승인 조항이 있나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-PRICE",
+      "rule_id": "MNT-PRICE",
+      "question": "물가변동 반영 조항을 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|PRIV-01",
+      "rule_id": "PRIV-01",
+      "question": "개인정보·신용정보 위탁 조항을 명시했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|BID-LONGTERM",
+      "rule_id": "BID-LONGTERM",
+      "question": "장기계속계약 가능 여부를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-25T07:00:00+09:00"
+    }
+  ],
+  "held": [],
+  "reserved": []
+}

@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-22",
+  "run_time": "07:00",
+  "scenario": "s4_si",
+  "cards": [
+    {
+      "card_id": "card_01",
+      "event_id": "evt_20261217_0007",
+      "rule_id": "AXIS-CHANGE",
+      "check_key": "PRJ-2026-SW-070|AXIS-CHANGE",
+      "domain": "입찰·계약",
+      "axis": "변경계약",
+      "priority": 11,
+      "question": "변경계약 없이 먼저 진행하고 있지 않나요?",
+      "why_now": "이행 단계 · 5억 2천만 원 · 기한 12-28 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 변경계약 없이 작업이 먼저 진행될 수 있습니다",
+      "undo_cost": "변경계약을 나중에 체결하면 정산·분쟁 비용이 생깁니다",
+      "evidence": [
+        {
+          "url": "rule://contract",
+          "quote": "변경계약은 작업을 진행하기 전에 체결한다."
+        }
+      ],
+      "recommendation": "과업심의와 변경계약을 작업 전에 먼저 체결하는 편이 낫습니다.",
+      "rank": 1,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-28T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_02",
+      "event_id": "evt_20261217_0008",
+      "rule_id": "AXIS-PAY",
+      "check_key": "PRJ-2026-SW-070|AXIS-PAY",
+      "domain": "대금지급",
+      "axis": "선행확인",
+      "priority": 12,
+      "question": "검수·보안점검 확인 전 대금지급, 정보보안 확인을 거쳤나요?",
+      "why_now": "대금지급 단계 · 5억 2천만 원 · 기한 12-28 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 정보보안 확인 없이 대금지급이 진행될 수 있습니다",
+      "undo_cost": "지급한 뒤에는 환수 절차가 필요합니다",
+      "evidence": [
+        {
+          "url": "rule://security",
+          "quote": "대금지급·준공·변경계약 전에는 검수 결과와 함께 정보보안 담당부서의 확인을 거친다."
+        }
+      ],
+      "recommendation": "검수 결과와 정보보안 담당부서 확인을 거친 뒤 지급하는 편이 낫습니다.",
+      "rank": 2,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-28T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    },
+    {
+      "card_id": "card_03",
+      "event_id": "evt_20261217_0006",
+      "rule_id": "SI-TASK",
+      "check_key": "PRJ-2026-SW-070|SI-TASK",
+      "domain": "입찰·계약",
+      "axis": "",
+      "priority": 50,
+      "question": "과업심의·대기업 참여제한·하도급 확인했나요?",
+      "why_now": "계약 단계 · 5억 2천만 원 · 기한 12-28 18:00",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "cost": "제안"
+        },
+        {
+          "id": "hold",
+          "label": "보류",
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
+        },
+        {
+          "id": "discard",
+          "label": "해당 없음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
+          "cost": ""
+        }
+      ],
+      "default_outcome": "아무것도 안 하면 과업심의·하도급 확인 없이 계약이 진행될 수 있습니다",
+      "undo_cost": "계약 뒤에는 과업심의를 다시 받기 어렵습니다",
+      "evidence": [
+        {
+          "url": "rule://si",
+          "quote": "정보화 개발 용역은 과업심의위원회 심의 대상인지 확인하고 대기업 참여제한과 하도급 승인 여부를 확인한다."
+        }
+      ],
+      "recommendation": "계약 전에 과업심의·대기업 참여제한·하도급 승인 여부를 확인하는 편이 낫습니다.",
+      "rank": 3,
+      "warning": true,
+      "action": "record_confirm",
+      "confidence": 0.9,
+      "default_proceeds": false,
+      "deadline": "2026-12-28T18:00:00+09:00",
+      "approval": "pending",
+      "action_status": "proposed"
+    }
+  ],
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-SUPERVISION",
+      "rule_id": "SI-SUPERVISION",
+      "question": "전자정부법 감리 계획을 반영했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-PRIVACY",
+      "rule_id": "SI-PRIVACY",
+      "question": "개인정보 영향평가·위탁 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-IP",
+      "rule_id": "SI-IP",
+      "question": "지재권 귀속·보안확약서 조항이 있나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0007",
+      "check_key": "PRJ-2026-SW-070|SI-CHANGE",
+      "rule_id": "SI-CHANGE",
+      "question": "과업 변경 시 과업심의·변경계약을 먼저 했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0008",
+      "check_key": "PRJ-2026-SW-070|SI-EXIT",
+      "rule_id": "SI-EXIT",
+      "question": "철수 시 계정 회수·보안확약서를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_09",
+      "event_id": "evt_20261217_0008",
+      "check_key": "PRJ-2026-SW-070|PAY-SI",
+      "rule_id": "PAY-SI",
+      "question": "반출 보안점검·감리 결과 확인 후 지급하나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    }
+  ],
+  "reserved": [],
+  "auto_count": 0
+}

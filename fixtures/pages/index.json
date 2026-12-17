@@ -2,7 +2,12 @@
   "rule://org/chart": "p_org_chart.txt",
   "rule://contract": "p_contract_rule.txt",
   "law://fire": "p_law_fire.txt",
-  "law://privacy": "p_law_privacy.txt",
+  "law://electric": "p_law_electric.txt",
+  "law://build": "p_law_build.txt",
   "rule://security": "p_security_rule.txt",
-  "rule://payment": "p_payment_checklist.txt"
+  "rule://cyber": "p_cyber_guide.txt",
+  "law://privacy": "p_law_privacy.txt",
+  "rule://si": "p_si_rule.txt",
+  "ai://guide": "p_ai_guide.txt",
+  "rule://ops": "p_ops_rule.txt"
 }

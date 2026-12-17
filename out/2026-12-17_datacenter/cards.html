@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 바운더리 체크리스트 — 2026-12-17 · 카드 3장</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f7; color: #16181d;
+         font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         line-height: 1.55; }
+  main { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  .summary { font-size: 14px; color: #5b626e; }
+  .summary b { color: #16181d; }
+  .card { background: #fff; border: 1px solid #e3e6ea; border-radius: 14px;
+          padding: 20px 22px; margin: 16px 0; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  .card.alert { border-color: #f0b4ae; box-shadow: 0 1px 2px rgba(180,35,24,.08); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: #5b626e;
+         background: #eef1f4; border-radius: 999px; padding: 2px 10px; margin-bottom: 12px; }
+  .tag.warn { color: #b42318; background: #fdecea; }
+  .tag.domain { color: #1d4ed8; background: #e8efff; }
+  .tag.axis { color: #92400e; background: #fef3c7; }
+  .q { font-size: 19px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.3px; }
+  .why { font-size: 13px; color: #5b626e; margin: 0 0 14px; }
+  ul.choices { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.choices li { border: 1px solid #e3e6ea; border-radius: 10px; padding: 10px 12px; margin: 6px 0;
+                  font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  ul.choices li .btn { flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 6px;
+                       padding: 2px 8px; background: #16181d; color: #fff; }
+  ul.choices li.alt { border-style: dashed; }
+  ul.choices li.alt .btn { background: #5b626e; }
+  ul.choices li .cost { color: #5b626e; }
+  dl { margin: 0; font-size: 13.5px; }
+  dl div { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid #f0f2f5; }
+  dt { flex: 0 0 92px; color: #5b626e; font-weight: 600; }
+  dd { margin: 0; }
+  dd.default.risk { color: #b42318; font-weight: 700; }
+  blockquote { margin: 4px 0 0; padding: 8px 12px; background: #f7f8fa; border-left: 3px solid #c9ced6;
+               border-radius: 0 8px 8px 0; font-size: 13px; color: #3d434d; }
+  blockquote cite { display: block; margin-top: 4px; font-size: 11.5px; color: #8b929d; font-style: normal;
+                    word-break: break-all; }
+  .deferred { font-size: 13px; color: #5b626e; background: #eef1f4; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  footer { margin-top: 24px; font-size: 12px; color: #8b929d; }
+  footer code { background: #eceff2; border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>업무 바운더리 체크리스트 — 2026-12-17 07:00</h1>
+    <p class="summary">오늘 확인 카드 <b>3장</b> · 자동 처리 <b>1줄</b>
+      · 심사위원용 재현 <code>make replay SC=s2_datacenter</code></p>
+  </header>
+
+  
+  <section class="card alert">
+    <span class="tag domain">입찰·계약</span>
+    <span class="tag axis">사고지점 · 계약유형</span>
+    <span class="tag warn">카드 1/3 ·
+      기한 12-18 12:00</span>
+    <p class="q">물품·공사·용역 중 어떤 계약 유형으로 발주하나요?</p>
+    <p class="why">기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>다음 브리핑에 다시 묻기</span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 계약 유형이 섞인 채로 발주 절차가 진행될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>발주 뒤 계약 유형을 바꾸면 절차를 다시 밟아야 합니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다.”<cite>rule://contract</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>장비와 설치를 나누어 계약 유형을 먼저 정하는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+  <section class="card alert">
+    <span class="tag domain">유관부서</span>
+    
+    <span class="tag warn">카드 2/3 ·
+      기한 12-18 12:00</span>
+    <p class="q">총무(시설·계약)·ICT·안전보건과 협의하셨나요?</p>
+    <p class="why">기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>다음 브리핑에 다시 묻기</span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 유관부서 협의 없이 공사가 착수될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>착수 뒤에는 설계 변경 비용이 듭니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다.”<cite>rule://org/chart</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>발주 전에 총무(시설·계약)와 ICT·안전보건 협의를 먼저 하는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+  <section class="card alert">
+    <span class="tag domain">법규</span>
+    
+    <span class="tag warn">카드 3/3 ·
+      기한 12-18 12:00</span>
+    <p class="q">소방시설법 착공신고 대상인지 확인했나요?</p>
+    <p class="why">기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>다음 브리핑에 다시 묻기</span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 착공신고 없이 소방시설 공사가 시작될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>착공 뒤에는 착공신고와 완공필증 절차가 지연됩니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“소화설비 등 소방시설 공사는 착공 전에 소방시설 착공신고 대상인지 확인한다.”<cite>law://fire</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>소화설비 착공 전에 착공신고 대상인지 먼저 확인하는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+
+  
+  <p class="deferred">오늘 상한을 넘어 5장을 이월했습니다(드롭 아님):
+    보호구역·출입통제, 정보보안 협의를 거쳤나요? → 12-18 07:00 · 바닥하중 구조검토(건축법)를 받으셨나요? → 12-18 07:00 · 서비스 중단·백업 계획을 세우셨나요? → 12-18 07:00 · 전기·정보통신·소방 분리발주를 확인했나요? → 12-18 07:00 · 금액 기준 입찰·수의계약 한도를 확인했나요? → 12-18 07:00</p>
+  
+  
+
+  <footer>판정은 룰셋, 문장은 모델. 확인 없이는 발주·계약·대금지급 0건.
+    같은 입력은 <code>make replay SC=s2_datacenter</code>에서 같은 카드로 재현됩니다.</footer>
+</main>
+</body>
+</html>

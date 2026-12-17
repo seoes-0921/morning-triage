@@ -6,45 +6,46 @@
     {
       "card_id": "card_01",
       "event_id": "evt_20261217_0001",
-      "rule_id": "DEPT-FAC",
-      "check_key": "PRJ-2026-IT-041|DEPT-FAC",
-      "domain": "유관부서",
+      "rule_id": "AXIS-TYPE",
+      "check_key": "PRJ-2026-IT-101|AXIS-TYPE",
+      "domain": "입찰·계약",
+      "axis": "계약유형",
       "priority": 10,
-      "question": "전산실 공사 유관부서(시설·전기)에 협의하셨나요?",
-      "why_now": "착수 단계 · 금액 2억 3천만 원 · 응답 기한 12-18 12:00",
+      "question": "물품·공사·용역 중 어떤 계약 유형으로 발주하나요?",
+      "why_now": "기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00",
       "choices": [
         {
           "id": "approve",
-          "label": "협의 완료",
-          "effect": "유관부서 협의 완료로 원장에 기록, 다음 단계 체크 갱신",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
           "cost": "제안"
         },
         {
           "id": "hold",
           "label": "보류",
-          "effect": "12-18 07:00에 다시 묻기",
-          "cost": "기한 1시간 전"
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
         },
         {
           "id": "discard",
           "label": "해당 없음",
-          "effect": "이 사업은 유관부서 협의 항목을 다시 묻지 않음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
           "cost": ""
         }
       ],
-      "default_outcome": "아무것도 안 하면 오늘은 협의 여부가 확인되지 않은 채 남습니다",
-      "undo_cost": "확인 기록은 되돌릴 수 있지만, 착수 뒤에는 설계 변경 비용이 듭니다",
+      "default_outcome": "아무것도 안 하면 계약 유형이 섞인 채로 발주 절차가 진행될 수 있습니다",
+      "undo_cost": "발주 뒤 계약 유형을 바꾸면 절차를 다시 밟아야 합니다",
       "evidence": [
         {
-          "url": "rule://org/chart",
-          "quote": "전산 장비실 공사는 시설 담당부서와 전기·통신 담당부서의 사전 협의를 거친다."
+          "url": "rule://contract",
+          "quote": "계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다."
         }
       ],
-      "recommendation": "착수 전에 시설·전기 담당부서와 협의하는 편이 설계 변경을 줄입니다.",
+      "recommendation": "장비와 설치를 나누어 계약 유형을 먼저 정하는 편이 낫습니다.",
       "rank": 1,
       "warning": true,
       "action": "record_confirm",
-      "confidence": 0.93,
+      "confidence": 0.9,
       "default_proceeds": false,
       "deadline": "2026-12-18T12:00:00+09:00",
       "approval": "pending",
@@ -53,45 +54,46 @@
     {
       "card_id": "card_02",
       "event_id": "evt_20261217_0001",
-      "rule_id": "LAW-FIRE",
-      "check_key": "PRJ-2026-IT-041|LAW-FIRE",
-      "domain": "법규",
+      "rule_id": "DEPT-OWNER",
+      "check_key": "PRJ-2026-IT-101|DEPT-OWNER",
+      "domain": "유관부서",
+      "axis": "",
       "priority": 20,
-      "question": "천장 공사 포함 — 소방시설 검토를 받으셨나요?",
-      "why_now": "천장 공사 포함 · 착수·발주 단계 · 기한 12-18 12:00",
+      "question": "총무(시설·계약)·ICT·안전보건과 협의하셨나요?",
+      "why_now": "기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00",
       "choices": [
         {
           "id": "approve",
-          "label": "검토 완료",
-          "effect": "소방시설 검토 완료로 원장에 기록",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
           "cost": "제안"
         },
         {
           "id": "hold",
           "label": "보류",
-          "effect": "12-18 07:00에 다시 묻기",
-          "cost": "기한 1시간 전"
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
         },
         {
           "id": "discard",
           "label": "해당 없음",
-          "effect": "이 사업은 소방 검토 항목을 다시 묻지 않음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
           "cost": ""
         }
       ],
-      "default_outcome": "아무것도 안 하면 소방 검토 없이 천장 공사가 착수될 수 있습니다",
-      "undo_cost": "천장 마감 뒤 소방 설비를 보완하면 재시공 비용이 발생합니다",
+      "default_outcome": "아무것도 안 하면 유관부서 협의 없이 공사가 착수될 수 있습니다",
+      "undo_cost": "착수 뒤에는 설계 변경 비용이 듭니다",
       "evidence": [
         {
-          "url": "law://fire",
-          "quote": "천장 공사가 포함된 사업은 착수·발주 단계에서 소방 담당부서의 검토를 받는다."
+          "url": "rule://org/chart",
+          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다."
         }
       ],
-      "recommendation": "감지기·스프링클러 이설 여부를 먼저 확정한 뒤 착수하는 편이 낫습니다.",
+      "recommendation": "발주 전에 총무(시설·계약)와 ICT·안전보건 협의를 먼저 하는 편이 낫습니다.",
       "rank": 2,
       "warning": true,
       "action": "record_confirm",
-      "confidence": 0.92,
+      "confidence": 0.9,
       "default_proceeds": false,
       "deadline": "2026-12-18T12:00:00+09:00",
       "approval": "pending",
@@ -100,43 +102,44 @@
     {
       "card_id": "card_03",
       "event_id": "evt_20261217_0001",
-      "rule_id": "BID-AMT",
-      "check_key": "PRJ-2026-IT-041|BID-AMT",
-      "domain": "입찰·계약",
-      "priority": 30,
-      "question": "2억 3천만 원 — 입찰 방식으로 발주할지 확인했나요?",
-      "why_now": "추정가격 2억 3천만 원 · 지침 기준 1억 원 이상",
+      "rule_id": "LAW-FIRE",
+      "check_key": "PRJ-2026-IT-101|LAW-FIRE",
+      "domain": "법규",
+      "axis": "",
+      "priority": 21,
+      "question": "소방시설법 착공신고 대상인지 확인했나요?",
+      "why_now": "기획·착수 단계 · 3억 8천만 원 · 기한 12-18 12:00",
       "choices": [
         {
           "id": "approve",
-          "label": "입찰 검토 완료",
-          "effect": "입찰 방식 검토 완료로 원장에 기록",
+          "label": "확인 완료",
+          "effect": "확인 완료로 원장에 기록, 다음 단계 체크 갱신",
           "cost": "제안"
         },
         {
           "id": "hold",
           "label": "보류",
-          "effect": "12-18 07:00에 다시 묻기",
-          "cost": "기한 1시간 전"
+          "effect": "다음 브리핑에 다시 묻기",
+          "cost": ""
         },
         {
           "id": "discard",
           "label": "해당 없음",
-          "effect": "이 사업은 입찰 검토 항목을 다시 묻지 않음",
+          "effect": "이 사업은 이 체크 항목을 다시 묻지 않음",
           "cost": ""
         }
       ],
-      "default_outcome": "아무것도 안 하면 발주 방식이 정해지지 않아 다음 단계가 멈춥니다",
-      "undo_cost": "계약을 체결한 뒤에는 발주 방식을 되돌리기 어렵습니다",
+      "default_outcome": "아무것도 안 하면 착공신고 없이 소방시설 공사가 시작될 수 있습니다",
+      "undo_cost": "착공 뒤에는 착공신고와 완공필증 절차가 지연됩니다",
       "evidence": [
         {
-          "url": "rule://contract",
-          "quote": "추정가격 1억 원 이상인 공사·용역·물품은 경쟁입찰을 원칙으로 한다."
+          "url": "law://fire",
+          "quote": "소화설비 등 소방시설 공사는 착공 전에 소방시설 착공신고 대상인지 확인한다."
         }
       ],
-      "recommendation": "금액 기준을 넘으므로 경쟁입찰 절차를 먼저 확인하는 편이 낫습니다.",
+      "recommendation": "소화설비 착공 전에 착공신고 대상인지 먼저 확인하는 편이 낫습니다.",
       "rank": 3,
-      "warning": false,
+      "warning": true,
       "action": "record_confirm",
       "confidence": 0.9,
       "default_proceeds": false,
@@ -145,71 +148,313 @@
       "action_status": "proposed"
     }
   ],
-  "deferred": [],
-  "reserved": [
+  "deferred": [
     {
-      "event_id": "evt_20261217_0004",
-      "check_key": "PRJ-2026-IT-052|DEMO-EXT",
-      "rule_id": "DEMO-EXT",
-      "question": "외부 솔루션 데모 접속·반출 범위 확인",
-      "next_ask_at": "2026-12-23T07:00:00+09:00"
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|SEC-ZONE",
+      "rule_id": "SEC-ZONE",
+      "question": "보호구역·출입통제, 정보보안 협의를 거쳤나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
     },
     {
-      "event_id": "evt_20261217_0004",
-      "check_key": "PRJ-2026-IT-052|SEC-REVIEW",
-      "rule_id": "SEC-REVIEW",
-      "question": "보안성 검토 의뢰",
-      "next_ask_at": "2026-12-23T07:00:00+09:00"
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|LAW-BUILD",
+      "rule_id": "LAW-BUILD",
+      "question": "바닥하중 구조검토(건축법)를 받으셨나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
     },
     {
-      "event_id": "evt_20261217_0004",
-      "check_key": "PRJ-2026-IT-052|DEPT-PLATFORM",
-      "rule_id": "DEPT-PLATFORM",
-      "question": "타 부서 플랫폼 연계 협의",
-      "next_ask_at": "2026-12-23T07:00:00+09:00"
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|OPS-DOWNTIME",
+      "rule_id": "OPS-DOWNTIME",
+      "question": "서비스 중단·백업 계획을 세우셨나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
     },
     {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|SEC-REVIEW",
-      "rule_id": "SEC-REVIEW",
-      "question": "보안성 검토 의뢰",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|BID-SEPARATE",
+      "rule_id": "BID-SEPARATE",
+      "question": "전기·정보통신·소방 분리발주를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
     },
     {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|PUR-01",
-      "rule_id": "PUR-01",
-      "question": "구매 품의·예산 확인",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|NET-EXT",
-      "rule_id": "NET-EXT",
-      "question": "외부망 사전 설치 허용 확인",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0006",
-      "check_key": "PRJ-2026-IT-061|USB-01",
-      "rule_id": "USB-01",
-      "question": "이동식 매체 반입 목록·승인 절차",
-      "next_ask_at": "2026-12-24T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0008",
-      "check_key": "PRJ-SEC-070|TASK-SPEC",
-      "rule_id": "TASK-SPEC",
-      "question": "과업지시서 산출물·검수 기준",
-      "next_ask_at": "2027-01-09T07:00:00+09:00"
-    },
-    {
-      "event_id": "evt_20261217_0008",
-      "check_key": "PRJ-SEC-070|PRIV-01",
-      "rule_id": "PRIV-01",
-      "question": "개인정보 처리 위탁 계약 명시",
-      "next_ask_at": "2027-01-09T07:00:00+09:00"
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0001",
+      "check_key": "PRJ-2026-IT-101|BID-AMT",
+      "rule_id": "BID-AMT",
+      "question": "금액 기준 입찰·수의계약 한도를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
     }
   ],
-  "auto_count": 25
+  "reserved": [
+    {
+      "event_id": "evt_20261217_0003",
+      "check_key": "PRJ-2026-IT-101|AXIS-PAY",
+      "rule_id": "AXIS-PAY",
+      "question": "검수·보안점검 확인 전 대금지급 차단",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0003",
+      "check_key": "PRJ-2026-IT-101|PAY-FIRE",
+      "rule_id": "PAY-FIRE",
+      "question": "소방 완공필증 확인 후 준공",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0003",
+      "check_key": "PRJ-2026-IT-101|PAY-ELEC",
+      "rule_id": "PAY-ELEC",
+      "question": "전기 사용전검사 완료 확인",
+      "next_ask_at": "2026-12-18T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|AXIS-TYPE",
+      "rule_id": "AXIS-TYPE",
+      "question": "계약 유형(물품·공사·용역) 판단",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|BID-AMT",
+      "rule_id": "BID-AMT",
+      "question": "금액 기준 입찰·수의계약 한도 확인",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|SEC-REVIEW",
+      "rule_id": "SEC-REVIEW",
+      "question": "보안적합성 검증·CC인증·KCMVP 확인",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|BID-SW-SPLIT",
+      "rule_id": "BID-SW-SPLIT",
+      "question": "상용SW 분리발주·MAS·혁신제품 확인",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|MNT-FEE",
+      "rule_id": "MNT-FEE",
+      "question": "2년차 유상 유지보수 요율 명시",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|LIC-UNIT",
+      "rule_id": "LIC-UNIT",
+      "question": "라이선스 증설 단가 확인",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|OPS-YEAREND",
+      "rule_id": "OPS-YEAREND",
+      "question": "연말 불용 방지 집행 일정",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0005",
+      "check_key": "PRJ-2026-SEC-052|AXIS-PAY",
+      "rule_id": "AXIS-PAY",
+      "question": "검수·보안점검 확인 전 대금지급 차단",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0005",
+      "check_key": "PRJ-2026-SEC-052|PAY-CERT",
+      "rule_id": "PAY-CERT",
+      "question": "검수 시 CC인증서 유효기간·버전 일치",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0005",
+      "check_key": "PRJ-2026-SEC-052|PAY-ADVANCE",
+      "rule_id": "PAY-ADVANCE",
+      "question": "선금보증서 확인",
+      "next_ask_at": "2026-12-20T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-TASK",
+      "rule_id": "SI-TASK",
+      "question": "과업심의·대기업 참여제한·하도급 확인",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-SUPERVISION",
+      "rule_id": "SI-SUPERVISION",
+      "question": "전자정부법 감리 계획",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-PRIVACY",
+      "rule_id": "SI-PRIVACY",
+      "question": "개인정보 영향평가·위탁 확인",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-IP",
+      "rule_id": "SI-IP",
+      "question": "지재권 귀속·보안확약서 조항",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0007",
+      "check_key": "PRJ-2026-SW-070|AXIS-CHANGE",
+      "rule_id": "AXIS-CHANGE",
+      "question": "변경계약 선체결 확인",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0007",
+      "check_key": "PRJ-2026-SW-070|SI-CHANGE",
+      "rule_id": "SI-CHANGE",
+      "question": "과업심의·변경계약 선체결",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0008",
+      "check_key": "PRJ-2026-SW-070|AXIS-PAY",
+      "rule_id": "AXIS-PAY",
+      "question": "검수·보안점검 확인 전 대금지급 차단",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0008",
+      "check_key": "PRJ-2026-SW-070|SI-EXIT",
+      "rule_id": "SI-EXIT",
+      "question": "철수 시 계정 회수·보안확약서",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0008",
+      "check_key": "PRJ-2026-SW-070|PAY-SI",
+      "rule_id": "PAY-SI",
+      "question": "반출 보안점검·감리 후 잔금 지급",
+      "next_ask_at": "2026-12-22T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-CONTINUITY",
+      "rule_id": "MNT-CONTINUITY",
+      "question": "1월 1일 계약 공백 방지 사전 공고",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-LABOR",
+      "rule_id": "MNT-LABOR",
+      "question": "상주인력 직접 지시 금지(파견법)",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-SLA",
+      "rule_id": "MNT-SLA",
+      "question": "SLA 미달 감액 조항",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-STAFF",
+      "rule_id": "MNT-STAFF",
+      "question": "인력 교체 사전승인 조항",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|MNT-PRICE",
+      "rule_id": "MNT-PRICE",
+      "question": "물가변동 반영 조항",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|PRIV-01",
+      "rule_id": "PRIV-01",
+      "question": "개인정보·신용정보 위탁 조항 명시",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0009",
+      "check_key": "PRJ-2026-OP-081|BID-LONGTERM",
+      "rule_id": "BID-LONGTERM",
+      "question": "장기계속계약 가능 여부",
+      "next_ask_at": "2026-12-24T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-TERMS",
+      "rule_id": "SAAS-TERMS",
+      "question": "클릭 약관 동의 우회 금지·이용 절차",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-CARD",
+      "rule_id": "SAAS-CARD",
+      "question": "법인카드 해외결제 자동갱신 차단",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-USERS",
+      "rule_id": "SAAS-USERS",
+      "question": "사용자 수 과금 단가·증설 조건",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-TRAIN",
+      "rule_id": "SAAS-TRAIN",
+      "question": "학습 opt-out 조항",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-RETURN",
+      "rule_id": "SAAS-RETURN",
+      "question": "해지 시 데이터 반환·파기 조항",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|SAAS-PREPAY",
+      "rule_id": "SAAS-PREPAY",
+      "question": "연간 선납 구독료 회계처리",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|PRIV-OVERSEAS",
+      "rule_id": "PRIV-OVERSEAS",
+      "question": "국외이전 고지·동의(개보법 28조의8)",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "event_id": "evt_20261217_0010",
+      "check_key": "PRJ-2026-AI-090|AI-GUIDE",
+      "rule_id": "AI-GUIDE",
+      "question": "금융분야 AI 가이드라인·N2SF·CSAP 검토",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    }
+  ],
+  "auto_count": 48
 }

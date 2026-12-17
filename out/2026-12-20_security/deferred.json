@@ -1,0 +1,69 @@
+{
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|SEC-REVIEW",
+      "rule_id": "SEC-REVIEW",
+      "question": "보안적합성 검증·CC인증·KCMVP 대상인가요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|BID-SW-SPLIT",
+      "rule_id": "BID-SW-SPLIT",
+      "question": "상용SW 분리발주·MAS·혁신제품 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|MNT-FEE",
+      "rule_id": "MNT-FEE",
+      "question": "2년차 유상 유지보수 요율을 명시했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|LIC-UNIT",
+      "rule_id": "LIC-UNIT",
+      "question": "라이선스 증설 단가를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0004",
+      "check_key": "PRJ-2026-SEC-052|OPS-YEAREND",
+      "rule_id": "OPS-YEAREND",
+      "question": "연말 불용 방지를 위한 집행 일정을 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_09",
+      "event_id": "evt_20261217_0005",
+      "check_key": "PRJ-2026-SEC-052|PAY-CERT",
+      "rule_id": "PAY-CERT",
+      "question": "검수 시 CC인증서 유효기간·버전이 일치하나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_10",
+      "event_id": "evt_20261217_0005",
+      "check_key": "PRJ-2026-SEC-052|PAY-ADVANCE",
+      "rule_id": "PAY-ADVANCE",
+      "question": "선금 지급 전 선금보증서를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-21T07:00:00+09:00"
+    }
+  ],
+  "held": [],
+  "reserved": []
+}

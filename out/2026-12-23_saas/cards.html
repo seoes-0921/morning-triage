@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 바운더리 체크리스트 — 2026-12-23 · 카드 3장</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f7; color: #16181d;
+         font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         line-height: 1.55; }
+  main { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  .summary { font-size: 14px; color: #5b626e; }
+  .summary b { color: #16181d; }
+  .card { background: #fff; border: 1px solid #e3e6ea; border-radius: 14px;
+          padding: 20px 22px; margin: 16px 0; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  .card.alert { border-color: #f0b4ae; box-shadow: 0 1px 2px rgba(180,35,24,.08); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: #5b626e;
+         background: #eef1f4; border-radius: 999px; padding: 2px 10px; margin-bottom: 12px; }
+  .tag.warn { color: #b42318; background: #fdecea; }
+  .tag.domain { color: #1d4ed8; background: #e8efff; }
+  .tag.axis { color: #92400e; background: #fef3c7; }
+  .q { font-size: 19px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.3px; }
+  .why { font-size: 13px; color: #5b626e; margin: 0 0 14px; }
+  ul.choices { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.choices li { border: 1px solid #e3e6ea; border-radius: 10px; padding: 10px 12px; margin: 6px 0;
+                  font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  ul.choices li .btn { flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 6px;
+                       padding: 2px 8px; background: #16181d; color: #fff; }
+  ul.choices li.alt { border-style: dashed; }
+  ul.choices li.alt .btn { background: #5b626e; }
+  ul.choices li .cost { color: #5b626e; }
+  dl { margin: 0; font-size: 13.5px; }
+  dl div { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid #f0f2f5; }
+  dt { flex: 0 0 92px; color: #5b626e; font-weight: 600; }
+  dd { margin: 0; }
+  dd.default.risk { color: #b42318; font-weight: 700; }
+  blockquote { margin: 4px 0 0; padding: 8px 12px; background: #f7f8fa; border-left: 3px solid #c9ced6;
+               border-radius: 0 8px 8px 0; font-size: 13px; color: #3d434d; }
+  blockquote cite { display: block; margin-top: 4px; font-size: 11.5px; color: #8b929d; font-style: normal;
+                    word-break: break-all; }
+  .deferred { font-size: 13px; color: #5b626e; background: #eef1f4; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  footer { margin-top: 24px; font-size: 12px; color: #8b929d; }
+  footer code { background: #eceff2; border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>업무 바운더리 체크리스트 — 2026-12-23 07:00</h1>
+    <p class="summary">오늘 확인 카드 <b>3장</b> · 자동 처리 <b>0줄</b>
+      · 심사위원용 재현 <code>make replay SC=s6_saas</code></p>
+  </header>
+
+  
+  <section class="card alert">
+    <span class="tag domain">법규</span>
+    
+    <span class="tag warn">카드 1/3 ·
+      기한 12-29 18:00</span>
+    <p class="q">클릭 약관 동의로 절차를 대신하고 있지 않나요?</p>
+    <p class="why">계약 단계 · 3,600만 원 · 기한 12-29 18:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>다음 브리핑에 다시 묻기</span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 클릭 약관 동의만으로 서비스가 시작될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>가입 뒤에는 약관을 되돌리기 어렵습니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다.”<cite>ai://guide</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>클릭 약관 동의 대신 내부 이용 절차를 먼저 밟는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+  <section class="card alert">
+    <span class="tag domain">대금지급</span>
+    
+    <span class="tag warn">카드 2/3 ·
+      기한 12-29 18:00</span>
+    <p class="q">법인카드 해외결제 자동갱신을 막았나요?</p>
+    <p class="why">계약 단계 · 3,600만 원 · 기한 12-29 18:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>다음 브리핑에 다시 묻기</span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 해외결제 법인카드가 자동갱신될 수 있습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>결제 뒤에는 환불 절차가 필요합니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다.”<cite>rule://ops</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>법인카드 해외결제 자동갱신을 먼저 막는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+  <section class="card">
+    <span class="tag domain">입찰·계약</span>
+    
+    <span class="tag">카드 3/3 ·
+      기한 12-29 18:00</span>
+    <p class="q">사용자 수 과금 단가·증설 조건을 확인했나요?</p>
+    <p class="why">계약 단계 · 3,600만 원 · 기한 12-29 18:00</p>
+    <ul class="choices">
+      
+      <li>
+        <span class="btn">확인</span>
+        <span>확인 완료로 원장에 기록, 다음 단계 체크 갱신 <span class="cost">제안</span></span>
+      </li>
+      
+      <li>
+        <span class="btn">보류</span>
+        <span>다음 브리핑에 다시 묻기</span>
+      </li>
+      
+      <li>
+        <span class="btn">해당 없음</span>
+        <span>이 사업은 이 체크 항목을 다시 묻지 않음</span>
+      </li>
+      
+    </ul>
+    <dl>
+      <div><dt>기본값</dt><dd class="default">아무것도 안 하면 사용자 수 과금 단가가 정해지지 않습니다</dd></div>
+      <div><dt>되돌리기</dt><dd>도입 뒤에는 단가 협상이 어렵습니다</dd></div>
+      <div><dt>근거</dt><dd>
+        
+        <blockquote>“구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인한다.”<cite>rule://ops</cite></blockquote>
+        
+      </dd></div>
+      <div><dt>추천</dt><dd>사용자 수 과금 단가와 증설 조건을 계약서에 먼저 적는 편이 낫습니다.</dd></div>
+    </dl>
+  </section>
+  
+
+  
+  <p class="deferred">오늘 상한을 넘어 5장을 이월했습니다(드롭 아님):
+    학습 opt-out 조항을 확인했나요? → 12-24 07:00 · 해지 시 데이터 반환·파기 조항이 있나요? → 12-24 07:00 · 연간 선납 구독료 회계처리를 확인했나요? → 12-24 07:00 · 국외이전 고지·동의(개보법 28조의8) 했나요? → 12-24 07:00 · 금융분야 AI 가이드라인·N2SF·CSAP 검토했나요? → 12-24 07:00</p>
+  
+  
+
+  <footer>판정은 룰셋, 문장은 모델. 확인 없이는 발주·계약·대금지급 0건.
+    같은 입력은 <code>make replay SC=s6_saas</code>에서 같은 카드로 재현됩니다.</footer>
+</main>
+</body>
+</html>

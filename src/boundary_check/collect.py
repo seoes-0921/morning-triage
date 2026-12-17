@@ -125,6 +125,7 @@ def load_ruleset(root: Path | None = None) -> list[Rule]:
                 when=RuleWhen.model_validate(item.get("when") or {}),
                 source_url=str(item.get("source_url", "")),
                 priority=int(item.get("priority", 50)),
+                axis=str(item.get("axis", "")),
             )
         )
     return rules

@@ -1,0 +1,12 @@
+id: s6_saas
+title: "SaaS·생성형 AI 구독 — 클릭 약관·자동갱신·과금 단가·학습 opt-out·국외이전"
+date: "2026-12-23"
+run_at: "2026-12-23T07:00:00+09:00"
+events_from: data/sample_events.json
+events_select: ["evt_20261217_0010"]
+available_min: 45
+out_dir: out/2026-12-23_saas
+expect:
+  rows: 8
+  cards: 3
+  deferred: 5

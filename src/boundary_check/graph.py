@@ -134,6 +134,7 @@ def node_gate(state: BoundaryState) -> dict[str, Any]:
                     "rule_title": rule.title if rule else None,
                     "check_key": result.check_key,
                     "domain": rule.domain if rule else "",
+                    "axis": rule.axis if rule else "",
                     "label": result.label,
                     "reason_code": result.reason_code,
                     "rules_fired": result.rules_fired,

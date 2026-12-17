@@ -41,6 +41,7 @@ CARD_TEMPLATE = Template(
          background: #eef1f4; border-radius: 999px; padding: 2px 10px; margin-bottom: 12px; }
   .tag.warn { color: #b42318; background: #fdecea; }
   .tag.domain { color: #1d4ed8; background: #e8efff; }
+  .tag.axis { color: #92400e; background: #fef3c7; }
   .q { font-size: 19px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.3px; }
   .why { font-size: 13px; color: #5b626e; margin: 0 0 14px; }
   ul.choices { list-style: none; margin: 0 0 14px; padding: 0; }
@@ -76,6 +77,7 @@ CARD_TEMPLATE = Template(
   {% for card in cards %}
   <section class="card{% if card.warning %} alert{% endif %}">
     <span class="tag domain">{{ card.domain }}</span>
+    {% if card.axis %}<span class="tag axis">사고지점 · {{ card.axis }}</span>{% endif %}
     <span class="tag{% if card.warning %} warn{% endif %}">카드 {{ card.rank }}/{{ cards|length }} ·
       기한 {{ card.deadline_label }}</span>
     <p class="q">{{ card.question }}</p>
@@ -156,6 +158,7 @@ def _kan(card: Card, event_deadline: datetime | None) -> dict[str, Any]:
     return {
         "rank": card.rank,
         "domain": card.domain or "체크",
+        "axis": card.axis,
         "question": card.question,
         "why_now": card.why_now,
         "deadline_label": _korean_deadline(event_deadline),

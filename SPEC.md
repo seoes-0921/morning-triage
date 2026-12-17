@@ -5,14 +5,19 @@
 
 ## 1. 한 줄 정의와 절대 규칙
 
-사업 진행 이벤트(착수·데모 요청·구매 품의·계약 단계·준공 검수·대금지급 등)가 들어오면
-**사내 업무분장·계약 지침·보안 지침·법령 발췌(룰셋 + 읽기 도구)를 대조해, 지금 단계에서 반드시 짚어야 할
+사업 진행 이벤트(착수·구매 품의·계약 단계·과업 변경·준공 검수·대금지급 등)가 들어오면
+**사내규정·업무분장·계약 지침·보안 지침·법령 발췌(룰셋 + 읽기 도구)를 대조해, 지금 단계에서 반드시 짚어야 할
 유관부서·법규·입찰·계약·대금지급 체크 항목만 확인 카드 최대 3장**으로 올리고,
 나머지는 왜 묻지 않았는지 사유 코드 1줄을 남기고 조용히 처리한다.
 확인·해당 없음으로 처리한 항목은 원장(`사업|규칙`)에 기억해 다시 묻지 않는다.
 
-1. **개인정보 금지.** 실명·소속기관명·사내 시스템명·계좌번호·내부 IP를 코드·픽스처·README에 쓰지 않는다.
-   사업·금액·본문·규정 발췌는 모두 가상이다.
+판정의 중심 축은 실무 사고가 나는 **3대 지점**이다.
+① **계약유형**(물품·공사·용역 중 무엇으로 계약할지 잘못 정함), ② **변경계약**(변경계약 체결 전에 일을 먼저 진행),
+③ **선행확인**(검수·보안점검·CC인증·완공검사·사용전검사 확인 전에 대금지급). 세 축의 규칙은 `axis` 필드로 표시되고,
+대금 지급·준공·변경 게이트에서 **정보보안 담당부서 확인**이 빠지지 않도록 `interrupt` 확인 카드로 멈춰 세운다.
+
+1. **개인정보 금지.** 실명·소속명·회사명·사내 시스템명·계좌번호·내부 IP를 코드·픽스처·README에 쓰지 않는다.
+   기관 표현은 '회사'·'사내규정'으로만 쓰고, 사업·금액·본문·규정 발췌는 모두 가상이다.
 2. **판정은 룰셋, 문장은 모델.** 어떤 체크 항목이 걸리는지는 `data/boundary_rules.json`의 `when`
    조건과 원장으로만 판정한다. 모델은 이 판정을 바꿀 수 없고 카드 문안만 쓴다.
 3. **판정 순서 고정.** ① 중복(이벤트 해시·이번 실행 내 같은 체크 키) → `SKIP`.
@@ -26,7 +31,7 @@
 6. **기본값을 카드마다 적는다.** "아무것도 안 하면" 무엇이 되는지 쓴다. 되돌리기 비용을 원문에서 확인할 수
    없으면 "확인 필요"로 적고 추측하지 않는다.
 7. **카드 수는 계산한다.** 확인 예산 함수(§6). 상한을 넘은 카드는 드롭하지 않고 `R_BUDGET`으로 이월.
-8. **재현이 1번 완료 조건.** 네트워크·API 키 없이 시나리오 8종이 전부 돈다(재현 모드).
+8. **재현이 1번 완료 조건.** 네트워크·API 키 없이 시나리오 13종이 전부 돈다(재현 모드).
 9. `deepagents`는 0.x다. 설치 직후 시그니처를 확인하고 `SPEC_NOTES.md`에 적는다. 추측으로 인자를 쓰지 않는다.
 10. 판정·기본값·카드 수는 결정론으로 고정한다. 같은 입력이면 같은 판정·같은 카드가 나와야 한다.
 11. **원장 덮어쓰기 금지.** 중복 재수신(`R_DUP`)과 문구 스킵은 `checks`를 건드리지 않고, 같은 content_hash의
@@ -49,7 +54,7 @@ cp .env.example .env          # 실 실행(live)에만 필요
 ├─ src/boundary_check/
 │  ├─ __main__.py        # CLI: run | replay | cards | decide
 │  ├─ graph.py           # StateGraph 조립, interrupt 배치, 실행기
-│  ├─ models.py          # Event, ProjectScope, Rule, Card, Choice, AuditLine (pydantic)
+│  ├─ models.py          # Event, ProjectScope, Rule(axis), Card(axis), Choice, AuditLine (pydantic)
 │  ├─ collect.py         # 소스 → Event[], scope 정규화, 본문 금액 보정, 마스킹, 룰셋 로드
 │  ├─ dedupe.py          # content_hash, 이벤트 원장(events/hashes), 체크 원장(checks)
 │  ├─ gate.py            # 룰셋 when 매칭 + 판정 순서 + 문구 규칙
@@ -60,12 +65,12 @@ cp .env.example .env          # 실 실행(live)에만 필요
 │  ├─ commit.py          # 확인 뒤 실행, 멱등 원장
 │  └─ audit.py           # JSONL 16필드 + 결과물 쓰기 + 원장 갱신
 ├─ profile.yaml                        # 개인 프로필(목표·선호·이력)
-├─ data/sample_events.json             # 검증 데이터 이벤트 20건(판정 28줄)
-├─ data/adversarial_events.json        # 적대적 홀드아웃 5건(판정 10줄)
-├─ data/boundary_rules.json            # 업무 바운더리 룰셋 12개
-├─ fixtures/scenarios/s1_normal.yaml ~ s8_approve.yaml
-├─ fixtures/pages/                     # read_source 원문(분장표·지침·법령 발췌, 재현용)
-├─ fixtures/llm/cards.json             # 판단 노드 카드 문안(재현용, key = event_id::rule_id)
+├─ data/sample_events.json             # 검증 데이터 이벤트 20건(판정 56줄)
+├─ data/adversarial_events.json        # 적대적 홀드아웃 5건(판정 12줄)
+├─ data/boundary_rules.json            # 업무 바운더리 룰셋 41개(3대 사고지점 axis 포함)
+├─ fixtures/scenarios/s1_normal.yaml ~ s13_na.yaml
+├─ fixtures/pages/                     # read_source 원문(업무분장·지침·법령 발췌, 재현용)
+├─ fixtures/llm/cards.json             # 판단 노드 카드 문안(재현용, key = event_id::rule_id, 45개)
 ├─ tests/test_scenarios.py
 ├─ Makefile  README.md  .env.example  SPEC_NOTES.md
 └─ out/{date}/                         # cards.html, cards.json, auto_log.md, audit.jsonl, deferred.json
@@ -75,13 +80,19 @@ cp .env.example .env          # 실 실행(live)에만 필요
 
 ```python
 class ProjectScope(BaseModel):
-    project_id: str = ""     # 예: PRJ-2026-IT-041
+    project_id: str = ""     # 예: PRJ-2026-IT-101
     project_name: str = ""
     kind: str = ""           # construction | goods | service | outsourcing | software
     stage: str = ""          # planning | procurement | contract | execution | acceptance | payment
     amount_krw: int = 0
-    flags: list[str] = []    # ceiling, personal_data, internal_network, external_demo,
-                             # security_review, other_dept_platform ...
+    flags: list[str] = []    # equipment_included, separate_bid_required, fire_work, ups, floor_load,
+                             # downtime_plan, security_zone, computer_room, security_system, commercial_sw,
+                             # maintenance_fee, license_expansion, year_end_budget, cc_certification,
+                             # advance_payment, task_review, supervision, privacy_impact, ip_clause,
+                             # scope_change, exit_plan, security_check, annual_renewal, resident_staff,
+                             # sla, price_adjust, personal_data, credit_info, long_term_contract,
+                             # saas, gen_ai, overseas_transfer, auto_renewal_card, per_user,
+                             # training_optout, data_return, annual_prepay ...
 
 class Event(BaseModel):
     event_id: str; source: str; type: str; received_at: datetime
@@ -95,14 +106,16 @@ class RuleWhen(BaseModel):
     amount_gte_pref: str | None = None   # profile.preferences 값 이름(예: bid_review_threshold_krw)
 
 class Rule(BaseModel):
-    rule_id: str; domain: str; title: str; when: RuleWhen; source_url: str; priority: int = 50
+    rule_id: str; domain: str; title: str; when: RuleWhen; source_url: str
+    priority: int = 50
+    axis: str = ""   # "" | "계약유형" | "변경계약" | "선행확인"
 
 class Choice(BaseModel):
     id: Literal["approve", "hold", "discard", "alt"]
     label: str; effect: str; cost: str = ""
 
 class Card(BaseModel):
-    card_id: str; event_id: str; rule_id: str; check_key: str; domain: str; priority: int
+    card_id: str; event_id: str; rule_id: str; check_key: str; domain: str; axis: str; priority: int
     question: str                 # 40자 이내 한 문장(넘으면 잘라 쓰지 않고 보류)
     why_now: str                  # 기한·단계·금액
     choices: list[Choice]         # 확인(approve) / 보류(hold) / 해당 없음(discard) [+ alt]
@@ -137,36 +150,66 @@ class Card(BaseModel):
 
 ## 5. 바운더리 게이트 (규칙, 모델 아님)
 
-### 5.1 룰셋 (`data/boundary_rules.json`, 12개)
+### 5.1 룰셋 (`data/boundary_rules.json`, 41개)
 
-| rule_id | 도메인 | 체크 항목 | when(요약) |
-|---|---|---|---|
-| `DEPT-FAC` | 유관부서 | 시설·전기 담당부서 사전 협의 | kind=construction, stage∈{planning, procurement} |
-| `LAW-FIRE` | 법규 | 천장 공사 소방시설 검토 | flag ceiling, stage∈{planning, procurement} |
-| `BID-AMT` | 입찰·계약 | 금액 기준 입찰 방식 검토 | kind∈{construction,goods,service,outsourcing,software}, stage∈{planning,procurement}, amount ≥ `bid_review_threshold_krw` |
-| `DEMO-EXT` | 보안·개인정보 | 외부 솔루션 데모 접속·반출 범위 확인 | flag external_demo, stage=planning |
-| `SEC-REVIEW` | 보안·개인정보 | 보안성 검토 의뢰 | flag security_review, stage∈{planning,procurement} |
-| `DEPT-PLATFORM` | 유관부서 | 타 부서 플랫폼 연계 협의 | flag other_dept_platform, stage∈{planning,procurement} |
-| `PUR-01` | 입찰·계약 | 구매 품의·예산 확인 | kind=goods, stage∈{planning,procurement} |
-| `NET-EXT` | 보안·개인정보 | 외부망 사전 설치 허용 확인 | flag internal_network, stage∈{planning,procurement} |
-| `USB-01` | 보안·개인정보 | 이동식 매체 반입 목록·승인 절차 | flag internal_network, stage∈{procurement,contract,execution} |
-| `TASK-SPEC` | 입찰·계약 | 과업지시서 산출물·검수 기준 | kind=outsourcing, stage∈{planning,procurement,contract} |
-| `PRIV-01` | 법규 | 개인정보 처리 위탁 계약 명시 | flag personal_data, kind∈{outsourcing,service,software}, stage∈{procurement,contract} |
-| `PAY-01` | 대금지급 | 검수 확인 후 대금지급 요청 | kind∈{…}, stage∈{acceptance,payment} |
+도메인: 유관부서 / 법규 / 입찰·계약 / 대금지급 / 보안·개인정보 / 사업·운영.
+`axis`: 계약유형 · 변경계약 · 선행확인(3대 사고 지점) 또는 없음.
 
-- 우선순위(`priority`) 낮을수록 먼저: 유관부서(10) → 법규(20) → 입찰·계약(30) → 외부 데모(40) → 보안성 검토(50)
-  → 플랫폼 협의(60) → 구매 품의(70) → 외부망(80) → USB(90) → 과업지시서(100) → 위탁(110) → 대금지급(120).
-- 각 규칙의 `source_url`은 `fixtures/pages/`의 원문(가상 분장표·지침·법령 발췌)을 가리킨다.
+| rule_id | 도메인 | axis | 체크 항목 | priority |
+|---|---|---|---|---|
+| `AXIS-TYPE` | 입찰·계약 | 계약유형 | 계약 유형(물품·공사·용역) 판단 — `equipment_included`, stage planning/procurement/contract | 10 |
+| `AXIS-CHANGE` | 입찰·계약 | 변경계약 | 변경계약 선체결 확인 — `scope_change`, stage contract/execution/acceptance/payment | 11 |
+| `AXIS-PAY` | 대금지급 | 선행확인 | 검수·보안점검 확인 전 대금지급 차단 — stage acceptance/payment | 12 |
+| `DEPT-OWNER` | 유관부서 | — | 총무(시설·계약)·ICT·안전보건 협의 — construction, planning/procurement | 20 |
+| `LAW-FIRE` | 법규 | — | 소방시설법 착공신고 대상 확인 — `fire_work`, planning/procurement | 21 |
+| `SEC-ZONE` | 보안·개인정보 | — | 보호구역·출입통제(정보보안) 협의 — `security_zone`, planning/procurement | 22 |
+| `LAW-BUILD` | 법규 | — | 바닥하중 구조검토(건축법) — `floor_load`, planning/procurement | 23 |
+| `OPS-DOWNTIME` | 사업·운영 | — | 서비스 중단·백업 계획 — `downtime_plan`, planning/procurement | 24 |
+| `BID-SEPARATE` | 입찰·계약 | 계약유형 | 전기·정보통신·소방 분리발주 — `separate_bid_required`, planning/procurement | 25 |
+| `BID-AMT` | 입찰·계약 | — | 금액 기준 입찰·수의계약 한도 — amount ≥ `bid_review_threshold_krw`, planning/procurement | 30 |
+| `SEC-REVIEW` | 보안·개인정보 | — | 보안적합성 검증·CC인증·KCMVP 확인 — `security_system`, planning/procurement | 31 |
+| `BID-SW-SPLIT` | 입찰·계약 | 계약유형 | 상용SW 분리발주·MAS·혁신제품 확인 — `commercial_sw`, planning/procurement | 32 |
+| `MNT-FEE` | 입찰·계약 | — | 2년차 유상 유지보수 요율 명시 — `maintenance_fee`, planning/procurement/contract | 33 |
+| `LIC-UNIT` | 입찰·계약 | — | 라이선스 증설 단가 확인 — `license_expansion`, planning/procurement/contract | 34 |
+| `OPS-YEAREND` | 사업·운영 | — | 연말 불용 방지 집행 일정 — `year_end_budget`, planning/procurement | 35 |
+| `PAY-FIRE` | 대금지급 | 선행확인 | 소방 완공필증 확인 후 준공 — `fire_work`, acceptance/payment | 40 |
+| `PAY-ELEC` | 대금지급 | 선행확인 | 전기 사용전검사 완료 확인 — `ups`, acceptance/payment | 41 |
+| `PAY-CERT` | 대금지급 | 선행확인 | 검수 시 CC인증서 유효기간·버전 일치 — `cc_certification`, acceptance/payment | 42 |
+| `PAY-ADVANCE` | 대금지급 | 선행확인 | 선금보증서 확인 — `advance_payment`, procurement/contract/payment | 43 |
+| `SI-TASK` | 입찰·계약 | — | 과업심의·대기업 참여제한·하도급 확인 — `task_review`, outsourcing, planning/procurement/contract | 50 |
+| `SI-SUPERVISION` | 법규 | — | 전자정부법 감리 계획 — `supervision`, planning/procurement/contract | 51 |
+| `SI-PRIVACY` | 법규 | — | 개인정보 영향평가·위탁 확인 — `privacy_impact`, planning/procurement/contract | 52 |
+| `SI-IP` | 입찰·계약 | — | 지재권 귀속·보안확약서 조항 — `ip_clause`, contract | 53 |
+| `SI-CHANGE` | 입찰·계약 | 변경계약 | 과업심의·변경계약 선체결 — `scope_change`, outsourcing/software, contract/execution | 54 |
+| `SI-EXIT` | 사업·운영 | — | 철수 시 계정 회수·보안확약서 — `exit_plan`, execution/acceptance/payment | 55 |
+| `PAY-SI` | 대금지급 | 선행확인 | 반출 보안점검·감리 후 잔금 지급 — `security_check`, acceptance/payment | 56 |
+| `MNT-CONTINUITY` | 사업·운영 | — | 1월 1일 계약 공백 방지 사전 공고 — `annual_renewal`, planning/procurement/contract | 60 |
+| `MNT-LABOR` | 법규 | — | 상주인력 직접 지시 금지(파견법) — `resident_staff`, planning/procurement/contract | 61 |
+| `MNT-SLA` | 입찰·계약 | — | SLA 미달 감액 조항 — `sla`, planning/procurement/contract | 62 |
+| `MNT-STAFF` | 입찰·계약 | — | 인력 교체 사전승인 조항 — `resident_staff`, contract | 63 |
+| `MNT-PRICE` | 입찰·계약 | — | 물가변동 반영 조항 — `price_adjust`, contract/planning | 64 |
+| `PRIV-01` | 법규 | — | 개인정보·신용정보 위탁 조항 명시 — `personal_data`/`credit_info`, procurement/contract | 65 |
+| `BID-LONGTERM` | 입찰·계약 | — | 장기계속계약 가능 여부 — `long_term_contract`, planning/procurement/contract | 66 |
+| `SAAS-TERMS` | 법규 | — | 클릭 약관 동의 우회 금지·이용 절차 — `saas`, planning/procurement/contract | 70 |
+| `SAAS-CARD` | 대금지급 | — | 법인카드 해외결제 자동갱신 차단 — `auto_renewal_card`, planning/procurement/contract | 71 |
+| `SAAS-USERS` | 입찰·계약 | — | 사용자 수 과금 단가·증설 조건 — `per_user`, planning/procurement/contract | 72 |
+| `SAAS-TRAIN` | 법규 | — | 학습 opt-out 조항 — `training_optout`, planning/procurement/contract | 73 |
+| `SAAS-RETURN` | 법규 | — | 해지 시 데이터 반환·파기 조항 — `data_return`, contract/planning | 74 |
+| `SAAS-PREPAY` | 대금지급 | — | 연간 선납 구독료 회계처리 — `annual_prepay`, contract/payment | 75 |
+| `PRIV-OVERSEAS` | 법규 | — | 국외이전 고지·동의(개보법 28조의8) — `overseas_transfer`, planning/procurement/contract | 76 |
+| `AI-GUIDE` | 보안·개인정보 | — | 금융분야 AI 가이드라인·N2SF·CSAP 검토 — `gen_ai`, planning/procurement/contract | 77 |
+
+각 규칙의 `source_url`은 `fixtures/pages/`의 사내규정·분장표·법령 발췌(가상 문서)를 가리킨다.
 
 ### 5.2 판정 순서
 
 ```python
 def evaluate_event(event, *, now, profile, ruleset, dup_state, ledger_checks, seen_checks):
     if dup_state == "dup":                      return SKIP(R_DUP)
-    matched = match_rules(event, ruleset, profile)
+    matched = match_rules(event, ruleset, profile)      # priority 순
     if deadline < now:                          return SKIP(R_STAGE_DONE)       # 유일한 안전 스킵
     if not matched:                             return SKIP(text_skip_reason(event))
-    for rule in matched:                        # priority 순
+    for rule in matched:
         if ledger[check_key].status == "confirmed":  AUTO_PASS(R_ALREADY_CONFIRMED)
         if ledger[check_key].status == "na":         AUTO_PASS(R_ALREADY_NA)
         if rule.rule_id in profile.always_na_rules:  AUTO_PASS(R_ALREADY_NA)
@@ -200,6 +243,18 @@ def evaluate_event(event, *, now, profile, ruleset, dup_state, ledger_checks, se
 - 원장 갱신은 `audit.write_outputs`가 한다. 중복 재수신(`R_DUP`)·문구 스킵(`SKIP`)은 `checks`를 건드리지 않고,
   같은 content_hash의 이벤트 원장 줄을 덮어쓰지 않는다.
 
+### 5.4 3대 사고 지점 게이트 (의도한 동작)
+
+| 지점 | 트리거(예) | 카드 |
+|---|---|---|
+| 계약유형 | `equipment_included`(장비+설치), `separate_bid_required`(분리발주), `commercial_sw`(상용SW) | `AXIS-TYPE` · `BID-SEPARATE` · `BID-SW-SPLIT` |
+| 변경계약 | `scope_change`(과업 변경), stage execution/contract | `AXIS-CHANGE` · `SI-CHANGE` |
+| 선행확인 | stage acceptance/payment, `fire_work`, `ups`, `cc_certification`, `advance_payment`, `security_check` | `AXIS-PAY` · `PAY-FIRE` · `PAY-ELEC` · `PAY-CERT` · `PAY-ADVANCE` · `PAY-SI` |
+
+- `s7_payment_gate`(준공 검수 뒤 대금지급) → `AXIS-PAY`·`PAY-FIRE`·`PAY-ELEC` 3장, 모두 `axis=선행확인`.
+- `s8_change_gate`(과업 변경, 변경계약 전 착수) → `AXIS-CHANGE`·`SI-CHANGE` 2장, 모두 `axis=변경계약`.
+- `s1_normal`·`s2_datacenter` 첫 카드 → `AXIS-TYPE`(`axis=계약유형`).
+
 ## 6. 확인 예산
 
 ```text
@@ -211,8 +266,8 @@ budget  = clamp(round(raw × fatigue), 0, max_cards)   # max_cards 기본 3
 | available_min | fatigue | raw | budget | 화면 |
 |---|---|---|---|---|
 | 45 | 1.0 | 15 | 3 | 카드 3장 |
-| 6 | 1.0 | 2 | 2 | 카드 2장 + 1장 이월 |
-| 6 | 0.5 | 2 | 1 | 카드 1장 + 2장 이월 |
+| 6 | 1.0 | 2 | 2 | 카드 2장 + 6개 이월(s11_budget) |
+| 6 | 0.5 | 2 | 1 | 카드 1장 + 나머지 이월 |
 | 0 | — | 0 | 0 | 카드 없음, `silent.log` 1줄 |
 
 이월은 `R_BUDGET`으로 원장에 남고 `deferred.json`에 다음 질문 시각이 예약된다. 드롭이 아니다.
@@ -278,37 +333,44 @@ test:    uv run pytest -q && uv run ruff check .
 ## 9. 재현 모드
 
 - 재현 모드(기본, `--replay` 또는 API 키 없음, `--data` 지정 시)에서는 `read_source`가 `fixtures/pages/`를 읽고,
-  판단 노드는 `fixtures/llm/cards.json`의 초안을 쓴다. 초안 key는 `event_id::rule_id`.
+  판단 노드는 `fixtures/llm/cards.json`의 초안을 쓴다. 초안 key는 `event_id::rule_id`(45개).
 - 모델을 부르지 않으므로 같은 입력이면 같은 카드가 나온다. 인용 검증은 재현 모드에서도 실제로 한다.
-- 시나리오 8종: `s1_normal`, `s2_duplicate`, `s3_memory`, `s4_budget`, `s5_na`, `s6_silent`, `s7_payment`, `s8_approve`.
-- 시나리오의 `seed_checks`는 원장에 체크 상태를 심는다(예: 이미 확인·해당 없음 처리된 항목).
+- 시나리오 13종: `s1_normal`, `s2_datacenter`, `s3_security`, `s4_si`, `s5_maintenance`, `s6_saas`,
+  `s7_payment_gate`, `s8_change_gate`, `s9_silent`, `s10_memory`, `s11_budget`, `s12_approve`, `s13_na`.
+- 각 시나리오는 해당 사업의 기한 창이 열리는 날짜(run_at)로 돈다: 전산실 12-17, 대금지급 12-18, 정보보호시스템
+  12-20, SI·변경 12-22, SaaS 12-23, 유지보수 12-24.
+- 시나리오의 `seed_checks`는 원장에 체크 상태를 심는다(s10_memory: AXIS-TYPE=확인, LAW-FIRE=해당 없음).
 
 ## 10. 테스트
 
-`tests/test_scenarios.py` — 23건.
+`tests/test_scenarios.py` — 28개(테스트 함수 26개 + `test_card_fields` 파라미터 3개).
 
-1. S1 카드가 정확히 3장(DEPT-FAC, LAW-FIRE, BID-AMT)
-2. S1 판정 분포(28줄, CHECK_CARD 3 / AUTO_PASS 9 / SKIP 16)와 사유 코드
-3. 데이터셋 20건의 기대 판정·사유 코드와 일치(판정 28줄)
-4. S2 중복 수신 → 카드 추가 0장, 두 번째 `R_DUP`
-5. S3 원장 기억 → 확인 완료·해당 없음 항목 `AUTO_PASS`, LAW-FIRE 1장만
-6. S4 카드 2장 + 이월 1건(BID-AMT)
-7. S4 이월은 드롭이 아님(label CHECK_CARD, approval deferred)
-8. S5 해당 없음 → 실행 0건, `na_recorded`
-9. S5 다음 실행에서 재질문 0회(`R_ALREADY_NA`)
-10. S6 카드 파일 미생성, `silent.log` 1줄, 12줄 전부 SKIP
-11. S7 대금지급 카드 기본값 '지급 요청 안 함', 자동 지급 0건
-12. 멱등키 중복 시 건너뜀(`skipped_duplicate`)
-13. 감사 로그 16필드·SKIP 포함(28줄)
-14. 카드 질문 40자 이내·근거 인용 존재(s1, s7)
-15. 개인화: `bid_review_threshold_krw`·`always_na_rules` 변경 → 판정 변화
-16. 확인 예산 함수·`max_cards`·`next_briefing`
-17. 적대적 홀드아웃 5건 → 전부 CHECK_CARD(10줄), 본문 금액 보정 포함
-18. B1 회귀: 부분 결정 후 재실행에서 미결 항목 복귀, 확인 완료 유지, 중복이 원장을 덮지 않음
-19. 이번 실행 내 같은 `check_key`는 한 번만 카드로(`R_DUP_CHECK`)
-20. 기한 창이 열리면 예약 항목이 카드 후보로(`R_NOT_YET` → `CHECK_CARD`)
-21. S8 확인·보류 기록: `executed` 1건 + `held` 1건, approval approved/held/pending
-22. `decide` 경로: 체크포인트에서 이어서 확인, 원장 confirmed 반영
+1. s1 카드 3장(`AXIS-TYPE`, `DEPT-OWNER`, `LAW-FIRE`)과 첫 카드 `axis=계약유형`
+2. s1 판정 분포(56줄: CHECK_CARD 8 / AUTO_PASS 37 / SKIP 11)와 사유 코드·이월 5
+3. 데이터셋 20건의 기대 판정·사유 코드 일치(56줄)
+4. s2 전산실 공사·증설: 후보 8개, 카드 3 + 이월 5, 재수신 `R_DUP`
+5. s3 정보보호시스템: 후보 10개, 카드 3 + 이월 7, CC인증·분리발주·유지보수·선금보증 포함
+6. s4 정보화 개발 용역: 후보 9개, 카드 3(`AXIS-CHANGE`·`AXIS-PAY`·`SI-TASK`) + 이월 6
+7. s5 유지보수·보안관제 갱신: 후보 7개, 카드 3 + 이월 4
+8. s6 SaaS·생성형 AI: 후보 8개, 카드 3 + 이월 5
+9. s7 대금지급 게이트: 3장 모두 `axis=선행확인`, 근거에 '정보보안 담당부서 확인'
+10. s8 변경계약 게이트: 2장 모두 `axis=변경계약`
+11. 룰셋에 3대 축이 있고 게이트 규칙이 축을 가짐
+12. s9 제외: 카드 0장, `cards.html` 미생성, `silent.log` 1줄, 10건 SKIP
+13. s10 원장 기억: 확인·해당 없음 항목 `AUTO_PASS`, 나머지 6개에서 카드 3 + 이월 3
+14. s11 예산: 카드 2 + 이월 6, 이월은 드롭 아님(approval deferred)
+15. s12 확인·보류: `executed` 1 + `held` 1, approval approved/held/pending
+16. s13 해당 없음: 실행 0건, 재실행에서 `R_ALREADY_NA` 재질문 0회
+17. 멱등키 중복 시 건너뜀(`skipped_duplicate`)
+18. 감사 로그 16필드·SKIP 포함(56줄)
+19. 카드 질문 40자 이내·근거 인용 존재(s1, s6, s7)
+20. 개인화: `bid_review_threshold_krw`·`always_na_rules` 변경 → 판정 변화
+21. 확인 예산 함수·`max_cards`·`next_briefing`
+22. 적대적 홀드아웃 5건 → 전부 CHECK_CARD(12줄), 본문 금액 보정 포함
+23. B1 회귀: 부분 결정 후 재실행에서 미결·이월 항목 복귀, 확인 완료 유지, 중복이 원장을 덮지 않음
+24. 이번 실행 내 같은 `check_key`는 한 번만 카드로(`R_DUP_CHECK`)
+25. 기한 창이 열리면 예약 항목이 카드 후보로(`R_NOT_YET` → `CHECK_CARD`)
+26. `decide` 경로: 체크포인트에서 이어서 확인, 원장 confirmed 반영
 
 ## 11. 감사 로그 16필드
 
@@ -328,7 +390,7 @@ approval, action_status, idempotency_key, undo_window, trace_url, ts`
 | 실패 | 감지 | 복구 |
 |---|---|---|
 | 소스 응답 실패(타임아웃·5xx) | HTTP 상태, 5초 타임아웃 | 1초·4초 재시도 → 그 소스만 `unavailable`에 남기고 나머지로 계속 |
-| 금액 파싱 실패 | `scope.amount_krw` 0 | 본문 표기(`2억 3천만 원`, `150,000,000원` 등)에서 보정, 못 읽으면 금액 조건 규칙은 걸리지 않음 |
+| 금액 파싱 실패 | `scope.amount_krw` 0 | 본문 표기(`3억 8천만 원`, `150,000,000원` 등)에서 보정, 못 읽으면 금액 조건 규칙은 걸리지 않음 |
 | 모델 출력 스키마 위반 | pydantic 검증 실패 | `AUTO_PASS(R_LOW_CONFIDENCE)` 보류, 다음 실행에서 원문 재확인 |
 | 승인 대기 중 종료 | 체크포인트 존재 | 같은 thread_id로 resume(`make decide`) |
 | 승인 후 중복 실행 | `idempotency_key` 중복 | 두 번째부터 `skipped_duplicate` |
@@ -337,11 +399,12 @@ approval, action_status, idempotency_key, undo_window, trace_url, ts`
 
 ## 13. 완료 정의
 
-- [x] `make replay SC=s1_normal`이 API 키 없이 통과하고 판정 28줄·카드 3장
-- [x] `out/2026-12-17/cards.html`이 도메인 배지 + 6요소를 모두 보여 줌(외부 리소스 0)
-- [x] `audit.jsonl` 28줄 × 16필드(`SKIP`·`AUTO_PASS` 포함)
-- [x] `make replay SC=s4_budget`에서 카드 2장 + 이월 1건
-- [x] `make replay SC=s6_silent`에서 카드 파일 미생성
-- [x] `make replay SC=s5_na` → `s5` 재실행에서 해당 없음 항목 재질문 0회
-- [x] 23개 테스트·ruff 통과, 시나리오 8종 산출물 재실행 시 바이트 동일
+- [x] `make replay SC=s1_normal`이 API 키 없이 통과하고 판정 56줄·카드 3장 + 이월 5
+- [x] `out/2026-12-17/cards.html`이 도메인·사고지점 배지 + 6요소를 모두 보여 줌(외부 리소스 0)
+- [x] `audit.jsonl` 56줄 × 16필드(`SKIP`·`AUTO_PASS` 포함)
+- [x] 실전 5개 시나리오(`s2_datacenter`~`s6_saas`)와 대금지급·변경계약 게이트(`s7`, `s8`) 재생
+- [x] `make replay SC=s11_budget`에서 카드 2장 + 이월 6
+- [x] `make replay SC=s9_silent`에서 카드 파일 미생성
+- [x] `s13_na` → 재실행에서 해당 없음 항목 재질문 0회
+- [x] 28개 테스트·ruff 통과, 시나리오 13종 산출물 재실행 시 바이트 동일
 - [ ] LangSmith trace URL 기록 — 실 실행(API 키)이 없어 이번 빌드에서는 null

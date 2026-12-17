@@ -1,0 +1,15 @@
+id: s13_na
+title: "해당 없음 — 카드 2(유관부서 협의) 해당 없음 → 실행 0건, 재질문 0회"
+date: "2026-12-17"
+run_at: "2026-12-17T07:00:00+09:00"
+events_from: data/sample_events.json
+events_select: ["evt_20261217_0001"]
+available_min: 45
+out_dir: out/2026-12-17_na
+decisions:
+  card_02: discard
+expect:
+  cards: 3
+  executed: 0
+  na_recorded: 1
+  resurface: 0

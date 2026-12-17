@@ -1,0 +1,60 @@
+{
+  "deferred": [
+    {
+      "card_id": "card_04",
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-SUPERVISION",
+      "rule_id": "SI-SUPERVISION",
+      "question": "전자정부법 감리 계획을 반영했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_05",
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-PRIVACY",
+      "rule_id": "SI-PRIVACY",
+      "question": "개인정보 영향평가·위탁 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_06",
+      "event_id": "evt_20261217_0006",
+      "check_key": "PRJ-2026-SW-070|SI-IP",
+      "rule_id": "SI-IP",
+      "question": "지재권 귀속·보안확약서 조항이 있나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_07",
+      "event_id": "evt_20261217_0007",
+      "check_key": "PRJ-2026-SW-070|SI-CHANGE",
+      "rule_id": "SI-CHANGE",
+      "question": "과업 변경 시 과업심의·변경계약을 먼저 했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_08",
+      "event_id": "evt_20261217_0008",
+      "check_key": "PRJ-2026-SW-070|SI-EXIT",
+      "rule_id": "SI-EXIT",
+      "question": "철수 시 계정 회수·보안확약서를 확인했나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    },
+    {
+      "card_id": "card_09",
+      "event_id": "evt_20261217_0008",
+      "check_key": "PRJ-2026-SW-070|PAY-SI",
+      "rule_id": "PAY-SI",
+      "question": "반출 보안점검·감리 결과 확인 후 지급하나요?",
+      "reason_code": "R_BUDGET",
+      "next_ask_at": "2026-12-23T07:00:00+09:00"
+    }
+  ],
+  "held": [],
+  "reserved": []
+}
