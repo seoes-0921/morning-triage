@@ -18,9 +18,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from typing import Any
 
+from . import rag as rag_mod
 from .budget import next_briefing
 from .dedupe import check_key
 from .models import Event, Label, Profile, Rule
@@ -115,6 +117,24 @@ class ItemResult:
     check_key: str | None = None
     reserved_at: datetime | None = None
     carry: bool = False
+    citations: list[dict[str, Any]] = field(default_factory=list)
+
+
+def citations_for(rule: Rule, event: Event, profile: Profile) -> list[dict[str, Any]]:
+    """걸린 체크 항목에 대한 규정 조항·부서 소관 인용(근거 ID 포함).
+
+    판정을 바꾸지 않는다. 색인을 못 만들면 인용 없이 판정만 남긴다.
+    """
+    try:
+        found = rag_mod.retrieve(
+            rule,
+            event,
+            top_k=profile.rag_top_k,
+            min_score=profile.rag_min_score,
+        )
+    except Exception:  # 색인 손상이 판정을 막지 않게 한다
+        return []
+    return [citation.as_evidence() for citation in found]
 
 
 def evaluate_event(
@@ -178,6 +198,8 @@ def evaluate_event(
         ck = check_key(event.scope.project_id or event.event_id, rule.rule_id)
         state = ledger_checks.get(ck) or {}
         status = state.get("status")
+        # 걸린 항목마다 규정 조항·부서 소관을 원문에서 찾아 둔다(판정은 바꾸지 않는다).
+        citations = citations_for(rule, event, profile)
         if status == "confirmed":
             results.append(
                 ItemResult(
@@ -188,6 +210,7 @@ def evaluate_event(
                     detail=f"원장 {ck} 상태=confirmed",
                     rule=rule,
                     check_key=ck,
+                    citations=citations,
                 )
             )
             continue
@@ -201,6 +224,7 @@ def evaluate_event(
                     detail=f"원장 {ck} 상태=na",
                     rule=rule,
                     check_key=ck,
+                    citations=citations,
                 )
             )
             continue
@@ -214,6 +238,7 @@ def evaluate_event(
                     detail=f"프로필 always_na_rules에 {rule.rule_id} 포함",
                     rule=rule,
                     check_key=ck,
+                    citations=citations,
                 )
             )
             continue
@@ -233,6 +258,7 @@ def evaluate_event(
                     detail=f"기한 창 {opens_at:%Y-%m-%d %H:%M} 열림",
                     rule=rule,
                     check_key=ck,
+                    citations=citations,
                     reserved_at=reserved_at,
                 )
             )
@@ -247,6 +273,7 @@ def evaluate_event(
                     detail=f"이번 실행에서 이미 카드로 올린 항목 {ck}",
                     rule=rule,
                     check_key=ck,
+                    citations=citations,
                 )
             )
             continue
@@ -259,6 +286,7 @@ def evaluate_event(
                 action="확인 카드로 올린다",
                 rule=rule,
                 check_key=ck,
+                citations=citations,
                 carry=status in {"pending", "held", "deferred"},
             )
         )

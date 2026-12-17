@@ -42,6 +42,9 @@
                border-radius: 0 8px 8px 0; font-size: 13px; color: #3d434d; }
   blockquote cite { display: block; margin-top: 4px; font-size: 11.5px; color: #8b929d; font-style: normal;
                     word-break: break-all; }
+  blockquote .ref { display: inline-block; font-size: 11px; font-weight: 700; color: #1d4ed8;
+                    background: #e8efff; border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+  blockquote .dept { color: #92400e; font-weight: 600; }
   .deferred { font-size: 13px; color: #5b626e; background: #eef1f4; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
   footer { margin-top: 24px; font-size: 12px; color: #8b929d; }
   footer code { background: #eceff2; border-radius: 4px; padding: 1px 5px; }
@@ -52,6 +55,7 @@
   <header>
     <h1>업무 바운더리 체크리스트 — 2026-12-23 07:00</h1>
     <p class="summary">오늘 확인 카드 <b>3장</b> · 자동 처리 <b>0줄</b>
+      · 규정 조항 인용 <b>4건</b>
       · 심사위원용 재현 <code>make replay SC=s6_saas</code></p>
   </header>
 
@@ -86,7 +90,9 @@
       <div><dt>되돌리기</dt><dd>가입 뒤에는 약관을 되돌리기 어렵습니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다.”<cite>ai://guide</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다.”<cite>ai://guide</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다. 서비스 해지 시 데이터 반환과 파기 조항을 계약서에서 확인한다.”<cite>rule://infosys/full · 제16조 · REG-INFOSYS#제16조 · <span class="dept">소관 정보보안 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>클릭 약관 동의 대신 내부 이용 절차를 먼저 밟는 편이 낫습니다.</dd></div>
@@ -123,7 +129,9 @@
       <div><dt>되돌리기</dt><dd>결제 뒤에는 환불 절차가 필요합니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다.”<cite>rule://ops</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다.”<cite>rule://ops</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다.”<cite>rule://budget/full · 제5조 · REG-BUDGET#제5조 · <span class="dept">소관 예산 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>법인카드 해외결제 자동갱신을 먼저 막는 편이 낫습니다.</dd></div>
@@ -160,7 +168,11 @@
       <div><dt>되돌리기</dt><dd>도입 뒤에는 단가 협상이 어렵습니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인한다.”<cite>rule://ops</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인한다.”<cite>rule://ops</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인하고, 사용자 수가 늘어날 때의 추가 비용을 예산에 반영한다.”<cite>rule://budget/full · 제10조 · REG-BUDGET#제10조 · <span class="dept">소관 예산 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.”<cite>rule://org/duties/full · 제4조 · ORG-DUTIES#제4조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>사용자 수 과금 단가와 증설 조건을 계약서에 먼저 적는 편이 낫습니다.</dd></div>

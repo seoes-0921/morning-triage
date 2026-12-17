@@ -141,14 +141,14 @@ def node_gate(state: BoundaryState) -> dict[str, Any]:
                     "rules_fired": result.rules_fired,
                     "action": result.action,
                     "detail": result.detail,
-                    "evidence": [],
+                    "evidence": list(result.citations),
                     "reserved_at": result.reserved_at.isoformat() if result.reserved_at else None,
                     "carry": result.carry,
                     "card_id": None,
                 }
             )
             if result.label == "CHECK_CARD" and rule is not None:
-                candidates.append({"event": event, "rule": rule})
+                candidates.append({"event": event, "rule": rule, "citations": list(result.citations)})
     return {"labeled": rows, "candidates": candidates}
 
 
@@ -179,7 +179,7 @@ def node_judge(state: BoundaryState) -> dict[str, Any]:
             continue
         card = kept.get(row.get("check_key") or "")
         if card is not None:
-            row["evidence"] = [{"url": e.url, "quote": e.quote} for e in card.evidence]
+            row["evidence"] = [e.model_dump(mode="json") for e in card.evidence]
         else:
             # 근거 부족·스키마 위반은 카드 대신 보류로 내린다(추측해서 채우지 않는다).
             row["label"] = "AUTO_PASS"

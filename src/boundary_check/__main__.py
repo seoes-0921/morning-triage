@@ -21,6 +21,7 @@ from typing import Any
 
 from . import collect as collect_mod
 from . import graph as graph_mod
+from . import rag as rag_mod
 
 
 def _split_kv(items: list[str]) -> dict[str, str]:
@@ -175,6 +176,26 @@ def _print_summary(scenario: str, definition: dict[str, Any], result: graph_mod.
                 print(f"  out: {path}")
 
 
+def cmd_rag(argv: list[str]) -> int:
+    """조직도·내부규정 색인을 직접 검색해 본다 — 카드에 붙을 인용을 눈으로 확인할 때 쓴다."""
+    parser = argparse.ArgumentParser(prog="boundary_check rag")
+    parser.add_argument("query", nargs="*")
+    parser.add_argument("--index", default=rag_mod.INDEX_REGULATIONS, choices=["regulations", "org"])
+    parser.add_argument("--k", type=int, default=3)
+    parser.add_argument("--min-score", type=float, default=1.0)
+    args = parser.parse_args(argv)
+    query = " ".join(args.query).strip()
+    if not query:
+        print('사용법: rag "대금지급 전 검수 확인" [--index org] [--k 3]')
+        return 2
+    hits = rag_mod.search(query, index=args.index, k=args.k, min_score=args.min_score)
+    chunks = rag_mod.get_index(args.index, collect_mod.repo_root()).chunks
+    print(f"[{args.index}] 색인 {len(chunks)}개 조항 · '{query}' → {len(hits)}건")
+    for citation in hits:
+        print(f"  - {citation.line()}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -184,6 +205,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if command == "replay":
         return cmd_replay(_split_kv(rest))
+    if command == "rag":
+        return cmd_rag(rest)
     if command == "decide":
         return cmd_decide(_split_kv(rest))
     if command == "cards":

@@ -110,8 +110,20 @@ class Rule(BaseModel):
 
 
 class Evidence(BaseModel):
+    """카드·감사 로그의 근거 1건.
+
+    발췌 문서 인용은 `url`+`quote`만, RAG 조항 인용은 `chunk_id`(근거 ID)·`article`(조항 번호)·
+    `dept`(소관 부서)까지 남긴다. 그래서 "어느 규정 제○조, 어느 부서 소관"인지가 카드와 감사 로그에서
+    같은 값으로 추적된다.
+    """
+
     url: str
     quote: str
+    chunk_id: str = ""  # 예: REG-CONTRACT#제11조
+    doc: str = ""  # 문서 이름
+    article: str = ""  # 조항 번호 (예: 제11조)
+    dept: str = ""  # 소관 부서
+    source: str = ""  # regulations | org | ""(발췌)
 
     @field_validator("quote")
     @classmethod
@@ -236,6 +248,16 @@ class Profile(BaseModel):
     @property
     def bid_review_threshold_krw(self) -> int:
         return int(self.preferences.get("bid_review_threshold_krw", 0))
+
+    @property
+    def rag_top_k(self) -> int:
+        """카드 하나에 붙일 규정 조항 인용 수(조직도는 소관 부서별로 최대 +1)."""
+        return int(self.preferences.get("rag_top_k", 2))
+
+    @property
+    def rag_min_score(self) -> float:
+        """RAG 인용으로 인정할 최소 BM25 점수. 낮추면 인용이 늘고 근거가 약해진다."""
+        return float(self.preferences.get("rag_min_score", 32))
 
     @property
     def always_na_rules(self) -> list[str]:

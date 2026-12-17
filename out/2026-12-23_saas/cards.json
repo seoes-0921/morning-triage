@@ -38,7 +38,21 @@
       "evidence": [
         {
           "url": "ai://guide",
-          "quote": "클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다."
+          "quote": "클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://infosys/full",
+          "quote": "클라우드 서비스 이용은 이용 절차에 따라 사전 확인을 받고, 클릭 약관 동의로 절차를 대신하지 않는다. 서비스 해지 시 데이터 반환과 파기 조항을 계약서에서 확인한다.",
+          "chunk_id": "REG-INFOSYS#제16조",
+          "doc": "사내 정보화사업 처리기준",
+          "article": "제16조",
+          "dept": "정보보안 담당부서",
+          "source": "regulations"
         }
       ],
       "recommendation": "클릭 약관 동의 대신 내부 이용 절차를 먼저 밟는 편이 낫습니다.",
@@ -86,7 +100,21 @@
       "evidence": [
         {
           "url": "rule://ops",
-          "quote": "법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다."
+          "quote": "법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://budget/full",
+          "quote": "법인카드 해외결제 자동갱신은 사전 승인 없이 결제되지 않도록 막는다.",
+          "chunk_id": "REG-BUDGET#제5조",
+          "doc": "사내 예산집행 규정",
+          "article": "제5조",
+          "dept": "예산 담당부서",
+          "source": "regulations"
         }
       ],
       "recommendation": "법인카드 해외결제 자동갱신을 먼저 막는 편이 낫습니다.",
@@ -134,7 +162,30 @@
       "evidence": [
         {
           "url": "rule://ops",
-          "quote": "구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인한다."
+          "quote": "구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인한다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://budget/full",
+          "quote": "구독형 서비스의 사용자 수 과금 단가와 증설 조건을 확인하고, 사용자 수가 늘어날 때의 추가 비용을 예산에 반영한다.",
+          "chunk_id": "REG-BUDGET#제10조",
+          "doc": "사내 예산집행 규정",
+          "article": "제10조",
+          "dept": "예산 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.",
+          "chunk_id": "ORG-DUTIES#제4조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제4조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "사용자 수 과금 단가와 증설 조건을 계약서에 먼저 적는 편이 낫습니다.",

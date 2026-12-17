@@ -42,6 +42,9 @@
                border-radius: 0 8px 8px 0; font-size: 13px; color: #3d434d; }
   blockquote cite { display: block; margin-top: 4px; font-size: 11.5px; color: #8b929d; font-style: normal;
                     word-break: break-all; }
+  blockquote .ref { display: inline-block; font-size: 11px; font-weight: 700; color: #1d4ed8;
+                    background: #e8efff; border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+  blockquote .dept { color: #92400e; font-weight: 600; }
   .deferred { font-size: 13px; color: #5b626e; background: #eef1f4; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
   footer { margin-top: 24px; font-size: 12px; color: #8b929d; }
   footer code { background: #eceff2; border-radius: 4px; padding: 1px 5px; }
@@ -52,6 +55,7 @@
   <header>
     <h1>업무 바운더리 체크리스트 — 2026-12-17 07:00</h1>
     <p class="summary">오늘 확인 카드 <b>3장</b> · 자동 처리 <b>1줄</b>
+      · 규정 조항 인용 <b>10건</b>
       · 심사위원용 재현 <code>make replay SC=s2_datacenter</code></p>
   </header>
 
@@ -86,7 +90,13 @@
       <div><dt>되돌리기</dt><dd>발주 뒤 계약 유형을 바꾸면 절차를 다시 밟아야 합니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다.”<cite>rule://contract</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다.”<cite>rule://contract</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다. 설치·시공이 주된 부분이면 공사로 보고, 장비만 사는 경우에는 물품으로 본다.”<cite>rule://contract/full · 제4조 · REG-CONTRACT#제4조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“정보화 사업이라도 장비 설치가 주된 부분이면 공사로, 개발·운영 용역이면 용역으로 계약 유형을 나누어 판단한다.”<cite>rule://infosys/full · 제19조 · REG-INFOSYS#제19조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.”<cite>rule://org/duties/full · 제4조 · ORG-DUTIES#제4조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>장비와 설치를 나누어 계약 유형을 먼저 정하는 편이 낫습니다.</dd></div>
@@ -123,7 +133,15 @@
       <div><dt>되돌리기</dt><dd>착수 뒤에는 설계 변경 비용이 듭니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다.”<cite>rule://org/chart</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다.”<cite>rule://org/chart</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“계약 업무는 총무(시설·계약) 담당부서가 총괄한다. 사업 부서는 발주 전에 계약 담당부서와 계약 방법을 협의한다.”<cite>rule://contract/full · 제3조 · REG-CONTRACT#제3조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“공사 착공 전 안전보건 담당부서와 위험성 평가를 확인한다.”<cite>rule://org/duties/full · 제8조 · ORG-DUTIES#제8조 · <span class="dept">소관 안전보건 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.”<cite>rule://org/duties/full · 제4조 · ORG-DUTIES#제4조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“전산실 인프라 공사는 ICT 담당부서와 일정·중단 범위를 협의한다. 서버·네트워크 증설, 서비스 중단 시간과 백업 계획을 확인한다.”<cite>rule://org/duties/full · 제6조 · ORG-DUTIES#제6조 · <span class="dept">소관 ICT 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>발주 전에 총무(시설·계약)와 ICT·안전보건 협의를 먼저 하는 편이 낫습니다.</dd></div>
@@ -160,7 +178,13 @@
       <div><dt>되돌리기</dt><dd>착공 뒤에는 착공신고와 완공필증 절차가 지연됩니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“소화설비 등 소방시설 공사는 착공 전에 소방시설 착공신고 대상인지 확인한다.”<cite>law://fire</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“소화설비 등 소방시설 공사는 착공 전에 소방시설 착공신고 대상인지 확인한다.”<cite>law://fire</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“소화설비 등 소방시설 공사는 착공 전에 소방시설 착공신고 대상인지 확인한다.”<cite>law://fire · LAW-FIRE#01 · <span class="dept">소관 소방안전관리자</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“소방시설 공사의 완공을 확인하려면 소방시설 완공필증을 확인한다.”<cite>law://fire · LAW-FIRE#02 · <span class="dept">소관 소방안전관리자</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“소방시설 공사는 소방안전관리자의 검토를 받는다. 착공신고 대상 여부와 완공필증 확인을 담당한다.”<cite>rule://org/duties/full · 제9조 · ORG-DUTIES#제9조 · <span class="dept">소관 소방안전관리자</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>소화설비 착공 전에 착공신고 대상인지 먼저 확인하는 편이 낫습니다.</dd></div>

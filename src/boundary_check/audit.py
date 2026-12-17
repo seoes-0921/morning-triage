@@ -57,7 +57,18 @@ def build_lines(
     for row in labeled:
         event = events_by_id[row["event_id"]]
         card = card_by_key.get(row.get("check_key") or "")
-        evidence = [Evidence(url=e["url"], quote=e["quote"]) for e in row.get("evidence") or []]
+        evidence = [
+            Evidence(
+                url=str(e.get("url") or ""),
+                quote=str(e.get("quote") or ""),
+                chunk_id=str(e.get("chunk_id") or ""),
+                doc=str(e.get("doc") or ""),
+                article=str(e.get("article") or ""),
+                dept=str(e.get("dept") or ""),
+                source=str(e.get("source") or ""),
+            )
+            for e in row.get("evidence") or []
+        ]
         check_key_value = row.get("check_key") or ""
         if card is not None:
             card_id: str | None = card.card_id

@@ -38,7 +38,30 @@
       "evidence": [
         {
           "url": "rule://contract",
-          "quote": "1월 1일 시작되는 연간 용역은 예산 성립을 조건으로 사전 공고하여 계약 공백을 막는다."
+          "quote": "1월 1일 시작되는 연간 용역은 예산 성립을 조건으로 사전 공고하여 계약 공백을 막는다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://contract/full",
+          "quote": "1월 1일 시작되는 연간 용역은 예산 성립을 조건으로 사전 공고하여 계약 공백을 막는다.",
+          "chunk_id": "REG-CONTRACT#제13조",
+          "doc": "사내 계약사무 처리규정",
+          "article": "제13조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "파견·도급 인력 운영과 계약 조항(지재권·보안확약서)은 인사·법무 담당부서와 확인한다.",
+          "chunk_id": "ORG-DUTIES#제12조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제12조",
+          "dept": "법무·인사 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "예산 성립을 조건으로 사전 공고해 계약 공백을 막는 편이 낫습니다.",
@@ -86,7 +109,30 @@
       "evidence": [
         {
           "url": "rule://ops",
-          "quote": "상주 인력에게 직접 업무 지시를 하지 않는다. (파견법)"
+          "quote": "상주 인력에게 직접 업무 지시를 하지 않는다. (파견법)",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://infosys/full",
+          "quote": "상주 인력에게 직접 업무 지시를 하지 않는다. 도급 인력 운영은 파견법에 따라 인사·법무 담당부서와 확인한다.",
+          "chunk_id": "REG-INFOSYS#제15조",
+          "doc": "사내 정보화사업 처리기준",
+          "article": "제15조",
+          "dept": "법무·인사 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "파견·도급 인력 운영과 계약 조항(지재권·보안확약서)은 인사·법무 담당부서와 확인한다.",
+          "chunk_id": "ORG-DUTIES#제12조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제12조",
+          "dept": "법무·인사 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "상주 인력에게는 직접 업무 지시를 하지 않는 편이 낫습니다.",
@@ -134,7 +180,30 @@
       "evidence": [
         {
           "url": "rule://contract",
-          "quote": "SLA 미달 시 감액 기준을 계약서에 명시한다."
+          "quote": "SLA 미달 시 감액 기준을 계약서에 명시한다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://contract/full",
+          "quote": "SLA 미달 시 감액 기준을 계약서에 명시한다.",
+          "chunk_id": "REG-CONTRACT#제17조",
+          "doc": "사내 계약사무 처리규정",
+          "article": "제17조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "파견·도급 인력 운영과 계약 조항(지재권·보안확약서)은 인사·법무 담당부서와 확인한다.",
+          "chunk_id": "ORG-DUTIES#제12조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제12조",
+          "dept": "법무·인사 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "SLA 미달 시 감액 기준을 계약서에 명시하는 편이 낫습니다.",

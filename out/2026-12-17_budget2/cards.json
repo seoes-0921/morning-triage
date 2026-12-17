@@ -38,7 +38,39 @@
       "evidence": [
         {
           "url": "rule://contract",
-          "quote": "계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다."
+          "quote": "계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://contract/full",
+          "quote": "계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다. 설치·시공이 주된 부분이면 공사로 보고, 장비만 사는 경우에는 물품으로 본다.",
+          "chunk_id": "REG-CONTRACT#제4조",
+          "doc": "사내 계약사무 처리규정",
+          "article": "제4조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://infosys/full",
+          "quote": "정보화 사업이라도 장비 설치가 주된 부분이면 공사로, 개발·운영 용역이면 용역으로 계약 유형을 나누어 판단한다.",
+          "chunk_id": "REG-INFOSYS#제19조",
+          "doc": "사내 정보화사업 처리기준",
+          "article": "제19조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.",
+          "chunk_id": "ORG-DUTIES#제4조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제4조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "장비와 설치를 나누어 계약 유형을 먼저 정하는 편이 낫습니다.",
@@ -86,7 +118,48 @@
       "evidence": [
         {
           "url": "rule://org/chart",
-          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다."
+          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://contract/full",
+          "quote": "계약 업무는 총무(시설·계약) 담당부서가 총괄한다. 사업 부서는 발주 전에 계약 담당부서와 계약 방법을 협의한다.",
+          "chunk_id": "REG-CONTRACT#제3조",
+          "doc": "사내 계약사무 처리규정",
+          "article": "제3조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "공사 착공 전 안전보건 담당부서와 위험성 평가를 확인한다.",
+          "chunk_id": "ORG-DUTIES#제8조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제8조",
+          "dept": "안전보건 담당부서",
+          "source": "org"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.",
+          "chunk_id": "ORG-DUTIES#제4조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제4조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "org"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "전산실 인프라 공사는 ICT 담당부서와 일정·중단 범위를 협의한다. 서버·네트워크 증설, 서비스 중단 시간과 백업 계획을 확인한다.",
+          "chunk_id": "ORG-DUTIES#제6조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제6조",
+          "dept": "ICT 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "발주 전에 총무(시설·계약)와 ICT·안전보건 협의를 먼저 하는 편이 낫습니다.",

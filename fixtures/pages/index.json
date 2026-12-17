@@ -1,6 +1,10 @@
 {
   "rule://org/chart": "p_org_chart.txt",
+  "rule://org/duties/full": "p_org_duties_full.txt",
   "rule://contract": "p_contract_rule.txt",
+  "rule://contract/full": "p_reg_contract_full.txt",
+  "rule://budget/full": "p_reg_budget_full.txt",
+  "rule://infosys/full": "p_reg_infosys_full.txt",
   "law://fire": "p_law_fire.txt",
   "law://electric": "p_law_electric.txt",
   "law://build": "p_law_build.txt",

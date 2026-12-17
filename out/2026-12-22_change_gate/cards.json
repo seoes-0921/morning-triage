@@ -38,7 +38,30 @@
       "evidence": [
         {
           "url": "rule://contract",
-          "quote": "변경계약은 작업을 진행하기 전에 체결한다."
+          "quote": "변경계약은 작업을 진행하기 전에 체결한다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://contract/full",
+          "quote": "변경계약은 작업을 진행하기 전에 체결한다. 과업이나 물량이 바뀌면 변경계약 체결 전에 착수하지 않는다.",
+          "chunk_id": "REG-CONTRACT#제11조",
+          "doc": "사내 계약사무 처리규정",
+          "article": "제11조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.",
+          "chunk_id": "ORG-DUTIES#제4조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제4조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "과업심의와 변경계약을 작업 전에 먼저 체결하는 편이 낫습니다.",
@@ -86,7 +109,39 @@
       "evidence": [
         {
           "url": "rule://si",
-          "quote": "과업 변경 시에는 과업심의와 변경계약을 먼저 체결한다."
+          "quote": "과업 변경 시에는 과업심의와 변경계약을 먼저 체결한다.",
+          "chunk_id": "",
+          "doc": "",
+          "article": "",
+          "dept": "",
+          "source": ""
+        },
+        {
+          "url": "rule://contract/full",
+          "quote": "변경계약은 작업을 진행하기 전에 체결한다. 과업이나 물량이 바뀌면 변경계약 체결 전에 착수하지 않는다.",
+          "chunk_id": "REG-CONTRACT#제11조",
+          "doc": "사내 계약사무 처리규정",
+          "article": "제11조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://infosys/full",
+          "quote": "정보화 개발 용역은 과업심의위원회 심의 대상인지 확인한다. 심의 대상이면 과업지시서를 확정하기 전에 심의를 받는다.",
+          "chunk_id": "REG-INFOSYS#제3조",
+          "doc": "사내 정보화사업 처리기준",
+          "article": "제3조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "regulations"
+        },
+        {
+          "url": "rule://org/duties/full",
+          "quote": "전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.",
+          "chunk_id": "ORG-DUTIES#제4조",
+          "doc": "사내 업무분장표(조직도)",
+          "article": "제4조",
+          "dept": "총무(시설·계약) 담당부서",
+          "source": "org"
         }
       ],
       "recommendation": "과업 변경은 과업심의와 변경계약을 먼저 체결하는 편이 낫습니다.",

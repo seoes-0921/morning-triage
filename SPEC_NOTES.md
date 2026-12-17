@@ -44,6 +44,31 @@
   - 추가 수정: 같은 상태 디렉터리에서 같은 날 재실행할 때 이전 `interrupt` 응답이 새 카드에 이어지던 문제.
     실행마다 `run-{date}`, `run-{date}-r2`… 새 체크포인트 스레드를 쓴다.
 
+## 0.5 조직도·내부규정 RAG 추가 (3차, 2026-12-17)
+
+요청: "일반 AX 에이전트는 아는 범위(일반 상식) 정도로만 답하지만, 기업에 특화하려면 조직도(업무분장) +
+내부규정(예산·계약·정보화사업 등)을 담아두고, 팀 범위를 넘어서는 일을 할 때 그때그때 RAG처럼 검색해
+관련 조항과 부서를 근거로 가이드" — 이를 코드·문서·산출물에 반영했다.
+
+- 문서: `fixtures/pages/p_reg_contract_full.txt`(20조), `p_reg_budget_full.txt`(10조),
+  `p_reg_infosys_full.txt`(19조), `p_org_duties_full.txt`(13조, 부서별 소관). 모두 데모용 가상 문서이며
+  `소관: …` 줄로 부서를 붙였다. 기존 발췌 페이지(`p_contract_rule.txt` 등)는 `read_source` 원문으로 그대로 두었다.
+- 색인: `fixtures/rag/manifest.json` → `rag.py`. 조항 단위(제○조) 청크 68개(내부규정 45 + 조직도 13 + 법령 발췌 10).
+  순수 파이썬 BM25(k1=1.2, b=0.75) + 한글 음절 2-gram. 외부 패키지·임베딩 API를 추가하지 않았다.
+- 판정과 인용의 분리: `gate.py`가 `when` 매칭으로 항목을 정하고, 같은 함수 안에서 `rag.retrieve`로 조항·부서 인용을
+  붙인다(판정은 바뀌지 않음 — `test_rag_does_not_change_verdicts`). `judge.py`는 인용을 카드 근거에 합치고
+  `verify_quote(..., chunk_id=...)`로 조항 본문과 대조한 뒤에만 남긴다.
+- 근거 스키마: `Evidence`에 `chunk_id`·`doc`·`article`·`dept`·`source` 추가. 감사 로그 필드는 16개 그대로이고
+  `evidence` 안에 들어간다.
+- 도구: 판단 노드 도구가 4종 → 6종(`search_regulations`, `search_org_chart` 추가). 쓰기 도구는 여전히 없다.
+- 개인화: `profile.yaml`의 `rag_top_k`(2)·`rag_min_score`(32)로 인용 수·정밀도를 바꿀 수 있다.
+- CLI: `python -m boundary_check rag "질의" [--index org]`, `make rag QUERY=...`.
+- 검증: `pytest` 44개 통과(시나리오 28 + `test_rag.py` 16), `ruff check .` 통과, 시나리오 13종 산출물을 두 번 다시
+  돌려 66개 파일 sha256 동일(바이트 재현). 41개 룰 모두 최소 1건의 조항·부서 인용을 얻는 것을 테스트로 고정했다.
+- 정직하게 남기는 것: ① 색인 문서는 가상 사내규정이다 ② 검색은 어휘 기반 BM25라 표현이 크게 다른 질문은 놓칠 수
+  있다(임베딩·리랭커 없음) ③ 법령 발췌 인용에는 조항 번호가 없고 `law://` url이 근거 ID를 대신한다 ④ 목적·정의 조항은
+  색인에서 제외했다 ⑤ 조직도 조항 중 소관 부서가 없는 구조 조항은 `search_org_chart` 결과에 나오지 않는다.
+
 ## 1. 실제로 확인한 버전과 시그니처
 
 `uv sync` 뒤 이 저장소의 `.venv`(2026-12-17 확인):

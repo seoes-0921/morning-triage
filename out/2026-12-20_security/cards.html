@@ -42,6 +42,9 @@
                border-radius: 0 8px 8px 0; font-size: 13px; color: #3d434d; }
   blockquote cite { display: block; margin-top: 4px; font-size: 11.5px; color: #8b929d; font-style: normal;
                     word-break: break-all; }
+  blockquote .ref { display: inline-block; font-size: 11px; font-weight: 700; color: #1d4ed8;
+                    background: #e8efff; border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+  blockquote .dept { color: #92400e; font-weight: 600; }
   .deferred { font-size: 13px; color: #5b626e; background: #eef1f4; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
   footer { margin-top: 24px; font-size: 12px; color: #8b929d; }
   footer code { background: #eceff2; border-radius: 4px; padding: 1px 5px; }
@@ -52,6 +55,7 @@
   <header>
     <h1>업무 바운더리 체크리스트 — 2026-12-20 07:00</h1>
     <p class="summary">오늘 확인 카드 <b>3장</b> · 자동 처리 <b>0줄</b>
+      · 규정 조항 인용 <b>9건</b>
       · 심사위원용 재현 <code>make replay SC=s3_security</code></p>
   </header>
 
@@ -86,7 +90,13 @@
       <div><dt>되돌리기</dt><dd>발주 뒤 계약 유형을 바꾸면 절차를 다시 밟아야 합니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다.”<cite>rule://contract</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다.”<cite>rule://contract</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“계약 유형(물품·공사·용역)은 사업의 실질에 따라 먼저 정하고, 장비와 설치가 섞인 사업은 유형을 나누어 판단한다. 설치·시공이 주된 부분이면 공사로 보고, 장비만 사는 경우에는 물품으로 본다.”<cite>rule://contract/full · 제4조 · REG-CONTRACT#제4조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“정보화 사업이라도 장비 설치가 주된 부분이면 공사로, 개발·운영 용역이면 용역으로 계약 유형을 나누어 판단한다.”<cite>rule://infosys/full · 제19조 · REG-INFOSYS#제19조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.”<cite>rule://org/duties/full · 제4조 · ORG-DUTIES#제4조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>장비와 설치를 나누어 계약 유형을 먼저 정하는 편이 낫습니다.</dd></div>
@@ -123,7 +133,15 @@
       <div><dt>되돌리기</dt><dd>지급한 뒤에는 환수 절차가 필요합니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“대금지급·준공·변경계약 전에는 검수 결과와 함께 정보보안 담당부서의 확인을 거친다.”<cite>rule://security</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“대금지급·준공·변경계약 전에는 검수 결과와 함께 정보보안 담당부서의 확인을 거친다.”<cite>rule://security</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“외주 개발의 반출 자료는 보안점검을 거친 뒤 반출하며, 잔금은 반출 보안점검과 감리 결과를 확인한 뒤 지급한다.”<cite>rule://infosys/full · 제13조 · REG-INFOSYS#제13조 · <span class="dept">소관 정보보안 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“검수는 과업지시서의 검수 기준으로 한다. 대금지급·준공·변경계약 전에는 검수 결과와 함께 정보보안 담당부서의 확인을 거친다.”<cite>rule://contract/full · 제19조 · REG-CONTRACT#제19조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“전산실 보호구역과 출입통제, 정보보호시스템 도입은 정보보안 담당부서의 확인을 거친다. 보안성 검토, 보안적합성 검증, 반출 보안점검, 계정 회수를 담당한다.”<cite>rule://org/duties/full · 제7조 · ORG-DUTIES#제7조 · <span class="dept">소관 정보보안 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“제4조부터 제12조까지의 협의·확인을 마치지 않은 사업은 발주하거나 대금을 지급하지 않는다. 협의 결과는 사업 기록에 남긴다.”<cite>rule://org/duties/full · 제13조 · ORG-DUTIES#제13조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>검수 결과와 정보보안 담당부서 확인을 거친 뒤 지급하는 편이 낫습니다.</dd></div>
@@ -160,7 +178,11 @@
       <div><dt>되돌리기</dt><dd>계약 체결 후에는 발주 방식을 되돌리기 어렵습니다</dd></div>
       <div><dt>근거</dt><dd>
         
-        <blockquote>“추정가격 1억 원 이상인 공사·용역·물품은 경쟁입찰을 원칙으로 한다.”<cite>rule://contract</cite></blockquote>
+        <blockquote><span class="ref">원문 발췌</span>“추정가격 1억 원 이상인 공사·용역·물품은 경쟁입찰을 원칙으로 한다.”<cite>rule://contract</cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“추정가격 1억 원 이상인 물품·공사·용역은 경쟁입찰을 원칙으로 한다. 추정가격 5천만 원 이상 1억 원 미만은 수의계약 사유를 적어 계약 담당부서의 검토를 받고, 5천만 원 미만은 부서장 전결로 수의계약할 수 있다. 금액 기준은 예시이며 계약 유형에 따라 달라질 수 있다.”<cite>rule://contract/full · 제6조 · REG-CONTRACT#제6조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
+        
+        <blockquote><span class="ref">조항 인용</span>“전산실 등 특수 공간의 공사·증설은 발주 전에 총무(시설·계약) 담당부서와 협의한다. 계약 유형 결정, 분리발주, 입찰 방법, 변경계약 체결, 검수조서 작성을 총괄한다.”<cite>rule://org/duties/full · 제4조 · ORG-DUTIES#제4조 · <span class="dept">소관 총무(시설·계약) 담당부서</span></cite></blockquote>
         
       </dd></div>
       <div><dt>추천</dt><dd>금액 기준을 넘으면 경쟁입찰·수의계약 한도를 먼저 확인하는 편이 낫습니다.</dd></div>

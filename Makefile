@@ -6,8 +6,10 @@ CHOICE ?= discard
 AT ?= 07:00
 DATA ?=
 DECISIONS ?=
+QUERY ?= 대금지급 전 검수 확인
+INDEX ?= regulations
 
-.PHONY: setup replay approve cards live decide test lint clean
+.PHONY: setup replay approve cards live decide rag test lint clean
 
 setup:
 	uv sync
@@ -31,6 +33,10 @@ live:
 # 확인 대기 중인 실행을 이어서 결정한다.
 decide:
 	uv run python -m boundary_check decide CARD=$(CARD) CHOICE=$(CHOICE)
+
+# 조직도·내부규정 색인 검색(조항 번호·소관 부서 확인)
+rag:
+	uv run python -m boundary_check rag "$(QUERY)" --index $(INDEX)
 
 test:
 	uv run pytest -q

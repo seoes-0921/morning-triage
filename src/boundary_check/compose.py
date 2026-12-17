@@ -61,6 +61,9 @@ CARD_TEMPLATE = Template(
                border-radius: 0 8px 8px 0; font-size: 13px; color: #3d434d; }
   blockquote cite { display: block; margin-top: 4px; font-size: 11.5px; color: #8b929d; font-style: normal;
                     word-break: break-all; }
+  blockquote .ref { display: inline-block; font-size: 11px; font-weight: 700; color: #1d4ed8;
+                    background: #e8efff; border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+  blockquote .dept { color: #92400e; font-weight: 600; }
   .deferred { font-size: 13px; color: #5b626e; background: #eef1f4; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
   footer { margin-top: 24px; font-size: 12px; color: #8b929d; }
   footer code { background: #eceff2; border-radius: 4px; padding: 1px 5px; }
@@ -71,6 +74,7 @@ CARD_TEMPLATE = Template(
   <header>
     <h1>업무 바운더리 체크리스트 — {{ date }} {{ run_time }}</h1>
     <p class="summary">오늘 확인 카드 <b>{{ cards|length }}장</b> · 자동 처리 <b>{{ auto_count }}줄</b>
+      · 규정 조항 인용 <b>{{ rag_count }}건</b>
       · 심사위원용 재현 <code>make replay SC={{ scenario }}</code></p>
   </header>
 
@@ -95,7 +99,7 @@ CARD_TEMPLATE = Template(
       <div><dt>되돌리기</dt><dd>{{ card.undo_cost }}</dd></div>
       <div><dt>근거</dt><dd>
         {% for ev in card.evidence %}
-        <blockquote>“{{ ev.quote }}”<cite>{{ ev.url }}</cite></blockquote>
+        <blockquote><span class="ref">{{ ev.label }}</span>“{{ ev.quote }}”<cite>{{ ev.url }}{% if ev.article %} · {{ ev.article }}{% endif %}{% if ev.chunk_id %} · {{ ev.chunk_id }}{% endif %}{% if ev.dept %} · <span class="dept">소관 {{ ev.dept }}</span>{% endif %}</cite></blockquote>
         {% else %}
         <span>근거 인용 없음 — 추천 없이 질문만 올렸습니다.</span>
         {% endfor %}
@@ -166,7 +170,17 @@ def _kan(card: Card, event_deadline: datetime | None) -> dict[str, Any]:
         "default_outcome": card.default_outcome,
         "default_risk": default_risk,
         "undo_cost": card.undo_cost,
-        "evidence": [{"quote": e.quote, "url": e.url} for e in card.evidence],
+        "evidence": [
+            {
+                "quote": e.quote,
+                "url": e.url,
+                "chunk_id": e.chunk_id,
+                "article": e.article,
+                "dept": e.dept,
+                "label": "조항 인용" if e.chunk_id else "원문 발췌",
+            }
+            for e in card.evidence
+        ],
         "recommendation": card.recommendation,
         "warning": card.warning,
     }
@@ -203,6 +217,7 @@ def render_cards_html(
         deferred=deferred_view,
         reserved=reserved_view,
         auto_count=auto_count,
+        rag_count=sum(1 for card in cards for e in card.evidence if e.chunk_id),
     )
 
 

@@ -9,7 +9,8 @@
 **사내규정·업무분장·계약 지침·보안 지침·법령 발췌(룰셋 + 읽기 도구)를 대조해, 지금 단계에서 반드시 짚어야 할
 유관부서·법규·입찰·계약·대금지급 체크 항목만 확인 카드 최대 3장**으로 올리고,
 나머지는 왜 묻지 않았는지 사유 코드 1줄을 남기고 조용히 처리한다.
-확인·해당 없음으로 처리한 항목은 원장(`사업|규칙`)에 기억해 다시 묻지 않는다.
+카드에는 **조직도(업무분장)·내부규정을 조항 단위로 담은 BM25 RAG 색인**에서 찾은 규정 제○조와 소관 부서가
+근거로 붙는다. 확인·해당 없음으로 처리한 항목은 원장(`사업|규칙`)에 기억해 다시 묻지 않는다.
 
 판정의 중심 축은 실무 사고가 나는 **3대 지점**이다.
 ① **계약유형**(물품·공사·용역 중 무엇으로 계약할지 잘못 정함), ② **변경계약**(변경계약 체결 전에 일을 먼저 진행),
@@ -25,8 +26,9 @@
    버리지 않는다. ④ 항목마다 원장 확인: 확인 완료 → `AUTO_PASS(R_ALREADY_CONFIRMED)`, 해당 없음 →
    `AUTO_PASS(R_ALREADY_NA)`, 기한 창 밖 → `AUTO_PASS(R_NOT_YET, 예약)`, 나머지 → `CHECK_CARD`.
    ⑤ 맞는 항목이 없을 때만 문구 규칙으로 `SKIP(R_AD / R_NOTICE / R_NO_ACTION / R_OUT_OF_SCOPE)`.
-4. **모델에 쓰기 도구를 주지 않는다.** 판단 노드의 도구는 읽기 4종(`read_source`, `read_rule`, `read_ledger`,
-   `read_profile`)뿐이다. 실행은 확인 게이트 뒤 `commit` 노드가 한다.
+4. **모델에 쓰기 도구를 주지 않는다.** 판단 노드의 도구는 읽기 6종(`read_source`, `read_rule`, `read_ledger`,
+   `read_profile`, `search_regulations`, `search_org_chart`)뿐이다. 실행은 확인 게이트 뒤 `commit` 노드가 한다.
+   인용은 모델이 아니라 `rag.py` 색인이 먼저 찾고, 모델은 그 인용을 바꾸지 못한다.
 5. **확인 없이 부작용 0건.** `commit` 앞에 LangGraph `interrupt()`.
 6. **기본값을 카드마다 적는다.** "아무것도 안 하면" 무엇이 되는지 쓴다. 되돌리기 비용을 원문에서 확인할 수
    없으면 "확인 필요"로 적고 추측하지 않는다.
@@ -57,8 +59,9 @@ cp .env.example .env          # 실 실행(live)에만 필요
 │  ├─ models.py          # Event, ProjectScope, Rule(axis), Card(axis), Choice, AuditLine (pydantic)
 │  ├─ collect.py         # 소스 → Event[], scope 정규화, 본문 금액 보정, 마스킹, 룰셋 로드
 │  ├─ dedupe.py          # content_hash, 이벤트 원장(events/hashes), 체크 원장(checks)
-│  ├─ gate.py            # 룰셋 when 매칭 + 판정 순서 + 문구 규칙
-│  ├─ judge.py           # Deep Agents 판단 노드(읽기 도구 4종) + 인용 검증
+│  ├─ gate.py            # 룰셋 when 매칭 + 판정 순서 + 문구 규칙 + 조항·부서 인용 연결
+│  ├─ rag.py             # 조직도·내부규정 조항 색인(BM25) + search_regulations/search_org_chart
+│  ├─ judge.py           # Deep Agents 판단 노드(읽기 4종 + RAG 검색 2종) + 인용 검증
 │  ├─ cards.py           # 카드 조립·검증·정렬·이월
 │  ├─ budget.py          # 확인 예산, 다음 브리핑, 보류 시각
 │  ├─ compose.py         # cards.html, auto_log.md, deferred.json
@@ -70,6 +73,9 @@ cp .env.example .env          # 실 실행(live)에만 필요
 ├─ data/boundary_rules.json            # 업무 바운더리 룰셋 41개(3대 사고지점 axis 포함)
 ├─ fixtures/scenarios/s1_normal.yaml ~ s13_na.yaml
 ├─ fixtures/pages/                     # read_source 원문(업무분장·지침·법령 발췌, 재현용)
+├─ fixtures/pages/p_reg_*_full.txt     # 조항 단위 내부규정 3종(계약사무·예산집행·정보화사업)
+├─ fixtures/pages/p_org_duties_full.txt# 조항 단위 업무분장표(조직도)
+├─ fixtures/rag/manifest.json          # RAG 색인 문서 목록(문서 → 색인 방식)
 ├─ fixtures/llm/cards.json             # 판단 노드 카드 문안(재현용, key = event_id::rule_id, 45개)
 ├─ tests/test_scenarios.py
 ├─ Makefile  README.md  .env.example  SPEC_NOTES.md
@@ -255,6 +261,43 @@ def evaluate_event(event, *, now, profile, ruleset, dup_state, ledger_checks, se
 - `s8_change_gate`(과업 변경, 변경계약 전 착수) → `AXIS-CHANGE`·`SI-CHANGE` 2장, 모두 `axis=변경계약`.
 - `s1_normal`·`s2_datacenter` 첫 카드 → `AXIS-TYPE`(`axis=계약유형`).
 
+## 5.5 조직도·내부규정 RAG (규칙 다음, 문장 전)
+
+판정이 끝난 체크 항목마다 "어느 규정 제○조가, 어느 부서 소관인지"를 원문에서 찾아 근거로 붙인다.
+판정과 인용과 문장은 서로를 바꾸지 못한다.
+
+| 순서 | 주체 | 하는 일 | 바꿀 수 있는 것 |
+|---|---|---|---|
+| ① | `gate.py` (코드) | 룰셋 `when`·원장으로 체크 항목 결정 | 판정 |
+| ② | `rag.py` (코드) | 항목마다 조항·소관 부서 검색, `chunk_id`·`article`·`dept` 부여 | 없다(검색만) |
+| ③ | `judge.py` (Deep Agents) | 찾아온 인용을 넣어 카드 문안 작성 | 문장만 |
+
+**색인** `fixtures/rag/manifest.json`의 문서를 프로세스 시작 시 한 번 센다.
+
+- `articles: true` 문서(내부규정 3종·업무분장표)는 `## 제○조 (제목)` 단위로 자르고,
+  조항 본문의 `소관: …` 줄을 `dept`로 분리한다. 목적·정의 조항은 색인에서 뺀다(근거가 되지 않음).
+- 나머지(법령 발췌)는 줄 단위로 자른다. 규정 본문과 중복되는 요약 지침 페이지는 색인에 넣지 않는다(원문은 `read_source`가 읽는다).
+- 색인 두 개: `regulations`(내부규정+법령, 조직도 제외) / `org`(업무분장표 중 소관 부서가 있는 조항만).
+
+**검색** 순수 파이썬 BM25(k1=1.2, b=0.75) + 한글 음절 2-gram. 외부 패키지·임베딩 API 없음.
+
+- 질의는 `rag.build_query(rule, event, index)`가 만든다: 규칙 제목(3회 반복 가중)·도메인·축 +
+  그 규칙의 `when.flags_any/flags_all`에 있는 플래그의 한국어 표기 + 사건 유형/단계.
+  (사건의 모든 플래그를 넣으면 그 사업의 다른 항목이 1위로 올라온다.)
+- `retrieve(rule, event, top_k, min_score)` → 규정 조항 `top_k`건 + 조직도 소관 부서 최대 `top_k+1`건(부서 중복 제거),
+  합계 `top_k+2`건 상한. 기본값은 `profile.yaml`의 `rag_top_k: 2`, `rag_min_score: 32`(조직도는 0.4배).
+- 동점은 `chunk_id` 순 — 같은 입력이면 같은 인용이 나온다.
+
+**근거 스키마** `Evidence`에 `chunk_id`(`REG-CONTRACT#제11조`), `doc`, `article`("제11조"), `dept`, `source`(regulations|org)
+필드가 추가된다. 카드(`cards.json`·`cards.html`)와 감사 로그(`evidence`)에 같은 값이 들어간다.
+인용 검증: `chunk_id`가 있으면 그 조항 본문과 대조하고, 없으면 기존대로 규칙 원문 페이지·사건 본문과 대조한다.
+
+```python
+evidence = {"url": "rule://contract/full", "quote": "변경계약은 작업을 진행하기 전에 체결한다. …",
+            "chunk_id": "REG-CONTRACT#제11조", "doc": "사내 계약사무 처리규정", "article": "제11조",
+            "dept": "총무(시설·계약) 담당부서", "source": "regulations"}
+```
+
 ## 6. 확인 예산
 
 ```text
@@ -300,14 +343,15 @@ app = g.compile(checkpointer=SqliteSaver(sqlite3.connect("state/checkpoints.sqli
 ```python
 create_deep_agent(
     model=DEFAULT_MODEL,
-    tools=[read_source, read_rule, read_ledger, read_profile],   # 쓰기 도구 없음
+    tools=[read_source, read_rule, read_ledger, read_profile,
+           search_regulations, search_org_chart],          # 읽기 6종. 쓰기 도구 없음
     system_prompt=JUDGE_PROMPT,
     subagents=[{"name": "source_verifier", "description": "...", "system_prompt": "...",
-                "tools": [read_source]}],
+                "tools": [read_source, search_regulations, search_org_chart]}],
 )
 ```
 
-시스템 프롬프트의 네 줄: ① 판정을 바꾸지 말고 문안만 쓴다 ② 근거 인용을 못 찾으면 `recommendation`을 null로
+시스템 프롬프트의 다섯 줄: ① 판정을 바꾸지 말고 문안만 쓴다 ② 근거 인용을 못 찾으면 `recommendation`을 null로
 둔다 ③ 질문은 40자 이내 한 문장 ④ 기본값과 되돌리기 비용은 원문에 있는 것만 쓴다.
 
 ## 8. CLI와 Makefile
@@ -318,6 +362,8 @@ python -m boundary_check replay SC=s1_normal BUDGET=3
 python -m boundary_check replay SC=s1_normal DECISIONS=card_01:approve,card_02:hold
 python -m boundary_check cards --date 2026-12-17
 python -m boundary_check decide CARD=card_02 CHOICE=discard
+python -m boundary_check rag "대금지급 전 검수 확인"            # 규정 조항 검색
+python -m boundary_check rag "소방시설 공사 착공신고" --index org  # 소관 부서 검색
 ```
 
 ```make
@@ -344,6 +390,7 @@ test:    uv run pytest -q && uv run ruff check .
 ## 10. 테스트
 
 `tests/test_scenarios.py` — 28개(테스트 함수 26개 + `test_card_fields` 파라미터 3개).
+`tests/test_rag.py` — 16개(테스트 함수 11개 + `test_scenarios_keep_counts_with_rag` 파라미터 5개). 전체 44개.
 
 1. s1 카드 3장(`AXIS-TYPE`, `DEPT-OWNER`, `LAW-FIRE`)과 첫 카드 `axis=계약유형`
 2. s1 판정 분포(56줄: CHECK_CARD 8 / AUTO_PASS 37 / SKIP 11)와 사유 코드·이월 5
@@ -372,6 +419,21 @@ test:    uv run pytest -q && uv run ruff check .
 25. 기한 창이 열리면 예약 항목이 카드 후보로(`R_NOT_YET` → `CHECK_CARD`)
 26. `decide` 경로: 체크포인트에서 이어서 확인, 원장 confirmed 반영
 
+RAG 회귀(`test_rag.py`):
+
+27. 색인에 내부규정 3종·업무분장표가 조항 단위로 있고 조직도 조항에 소관 부서가 붙음
+28. 같은 질의는 같은 순위(동점은 `chunk_id` 순), 점수 내림차순
+29. `search_org_chart`가 소관 부서를 돌려주고, 규정 색인에는 조직도 조항이 없음
+30. 룰셋 41개 모두 최소 1건의 조항·부서 인용을 얻고, 그 인용문이 조항 본문에 실재함
+31. 3대 축 인용이 맞는 조항으로 감(`AXIS-TYPE`→계약사무 제4조, `AXIS-CHANGE`→제11조, `AXIS-PAY`→대금지급·보안, `DEPT-OWNER`→총무·ICT)
+32. 없는 문장·없는 `chunk_id`는 인용 검증을 통과하지 못함
+33. s1 카드·감사 로그에 `chunk_id`·조항·부서가 남고, `SKIP` 줄은 인용하지 않음
+34. `tools_called`에 `search_regulations`가 있고 쓰기 도구는 없음
+35. s7 대금지급 게이트 카드 모두 조항 인용을 가짐
+36. `rag_top_k` 프로필 값으로 인용 수가 달라짐
+37. 인용을 붙여도 룰셋 판정(8개 CHECK_CARD·순서)은 그대로
+38. 실전 5개 시나리오 모두 카드 3장 유지 + 조항 인용 존재
+
 ## 11. 감사 로그 16필드
 
 `run_id, event_id, label, card_id, reason_code, effects, rules_fired, evidence, tools_called, budget,
@@ -384,6 +446,8 @@ approval, action_status, idempotency_key, undo_window, trace_url, ts`
 - `action_status`: `executed / held_for_reask / na_recorded / proposed / deferred / dropped / reserved /
   already_confirmed / already_na / auto_passed / skipped_duplicate / held_for_review`.
 - 판정 단위는 체크 항목이다. 사업 이벤트 1건이 여러 체크 항목을 부르면 `event_id`가 같은 줄이 여러 개 나온다.
+- `evidence`의 각 원소는 발췌 인용이면 `url`·`quote`만, RAG 인용이면 `chunk_id`·`article`·`dept`·`source`까지 갖는다.
+  `SKIP` 줄은 인용하지 않고 비운다. `tools_called`에는 실제로 쓴 읽기·검색 도구 이름이 들어간다.
 
 ## 12. 실패와 복구
 
@@ -407,4 +471,7 @@ approval, action_status, idempotency_key, undo_window, trace_url, ts`
 - [x] `make replay SC=s9_silent`에서 카드 파일 미생성
 - [x] `s13_na` → 재실행에서 해당 없음 항목 재질문 0회
 - [x] 28개 테스트·ruff 통과, 시나리오 13종 산출물 재실행 시 바이트 동일
+- [x] 조직도·내부규정 조항 단위 RAG 색인(68청크) + `search_regulations`·`search_org_chart` 도구
+- [x] 룰셋 41개 모두 최소 1건의 조항·부서 인용, 카드·감사 로그에 `chunk_id`·조항 번호·소관 부서
+- [x] 테스트 44개(시나리오 28 + RAG 16)·ruff 통과, 13종 산출물 재실행 시 바이트 동일
 - [ ] LangSmith trace URL 기록 — 실 실행(API 키)이 없어 이번 빌드에서는 null

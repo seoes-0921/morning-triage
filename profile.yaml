@@ -11,6 +11,8 @@ preferences:
   per_card_min: 3                       # 카드 1장에 드는 시간(분): 읽기 1 + 확인 1 + 후속 1
   stage_notice_days: 7                  # 기한이 이보다 멀면 오늘은 묻지 않고 다음 브리핑에 예약
   bid_review_threshold_krw: 100000000   # 이 금액 이상이면 '입찰 방식 검토' 체크 항목을 올린다
+  rag_top_k: 2                          # 카드 한 장에 붙이는 규정 조항 인용 수(조직도는 소관 부서별로 최대 +1)
+  rag_min_score: 32                     # 이 점수 미만의 검색 결과는 인용하지 않는다(낮추면 인용이 늘고 근거가 약해진다)
   always_na_rules: []                   # 늘 해당 없음으로 보는 규칙 ID (예: ["OPS-DOWNTIME"])
   briefing_at: "07:00"
   quiet_hours: ["22:00", "07:00"]

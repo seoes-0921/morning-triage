@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "purpose": "조직도·내부규정 RAG 색인의 문서 목록(예시). 모든 문서는 데모용 가상 문서이며 회사·기관을 특정하는 이름이 없다.",
+    "chunking": "kind=regulation|org(제○조 문서)는 조항 단위로, 법령 발췌(kind=law)는 줄 단위로 자른다. 같은 문장을 요약한 지침 발췌 페이지는 규정 본문과 중복되므로 색인에서 뺀다(원문은 read_source가 읽는다).",
+    "indexes": {
+      "regulations": "search_regulations 가 보는 색인 — 내부규정 3종과 법령 발췌",
+      "org": "search_org_chart 가 보는 색인 — 업무분장표(조직도)"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "REG-CONTRACT",
+      "url": "rule://contract/full",
+      "file": "p_reg_contract_full.txt",
+      "title": "사내 계약사무 처리규정",
+      "kind": "regulation",
+      "articles": true,
+      "default_dept": "총무(시설·계약) 담당부서"
+    },
+    {
+      "doc_id": "REG-BUDGET",
+      "url": "rule://budget/full",
+      "file": "p_reg_budget_full.txt",
+      "title": "사내 예산집행 규정",
+      "kind": "regulation",
+      "articles": true,
+      "default_dept": "예산 담당부서"
+    },
+    {
+      "doc_id": "REG-INFOSYS",
+      "url": "rule://infosys/full",
+      "file": "p_reg_infosys_full.txt",
+      "title": "사내 정보화사업 처리기준",
+      "kind": "regulation",
+      "articles": true,
+      "default_dept": ""
+    },
+    {
+      "doc_id": "ORG-DUTIES",
+      "url": "rule://org/duties/full",
+      "file": "p_org_duties_full.txt",
+      "title": "사내 업무분장표(조직도)",
+      "kind": "org",
+      "articles": true,
+      "default_dept": ""
+    },
+    {
+      "doc_id": "LAW-FIRE",
+      "url": "law://fire",
+      "file": "p_law_fire.txt",
+      "title": "소방시설 설치 및 관리에 관한 법률 안내 발췌",
+      "kind": "law",
+      "articles": false,
+      "default_dept": "소방안전관리자"
+    },
+    {
+      "doc_id": "LAW-ELECTRIC",
+      "url": "law://electric",
+      "file": "p_law_electric.txt",
+      "title": "전기안전관리법 안내 발췌",
+      "kind": "law",
+      "articles": false,
+      "default_dept": ""
+    },
+    {
+      "doc_id": "LAW-BUILD",
+      "url": "law://build",
+      "file": "p_law_build.txt",
+      "title": "건축법 안내 발췌",
+      "kind": "law",
+      "articles": false,
+      "default_dept": ""
+    },
+    {
+      "doc_id": "LAW-PRIVACY",
+      "url": "law://privacy",
+      "file": "p_law_privacy.txt",
+      "title": "개인정보 보호법·신용정보법 안내 발췌",
+      "kind": "law",
+      "articles": false,
+      "default_dept": "개인정보보호 담당부서"
+    }
+  ]
+}
