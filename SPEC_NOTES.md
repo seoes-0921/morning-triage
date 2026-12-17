@@ -6,7 +6,9 @@
 
 이 저장소는 2026-12-15 커밋(`bda3a55`, 태그 `v1.0-submit`)의 **결정함(Decision Inbox)** 구현을
 **업무 바운더리 체크리스트(Boundary Checklist)** 주제로 덮어쓴 피벗이다. 로컬 브랜치
-`pivot/boundary-checklist`에만 커밋하고 원격은 아직 바꾸지 않았다.
+`pivot/boundary-checklist`(`80a0d68`, `ce60cd9`)를 2026-12-17에 `main`으로 fast-forward 병합해
+`origin main`에 올렸고, 제출 태그는 `v2.0-submit`이다. 2026-12-15의 산출물(`out/2026-12-15*`, 태그
+`v1.0-submit`)은 이력에만 남아 있고 현재 트리에는 없다.
 
 - 패키지 `decision_inbox` → `boundary_check`, 명령 `python -m boundary_check`.
 - 되돌릴 수 없음 4항 게이트 → **룰셋(`data/boundary_rules.json`, 41개) `when` 매칭 게이트**.
@@ -153,6 +155,8 @@ $ .venv/bin/python -c "import inspect, deepagents; print(inspect.signature(deepa
 
 - 추가 시나리오 예시가 더 오면 `data/sample_events.json`(또는 새 데이터 파일)과 `data/boundary_rules.json`,
   `fixtures/llm/cards.json`에 반영하고 판정 분포·테스트 기대값을 함께 갱신한다.
-- 10쪽 설명서·3분 영상 대본은 아직 결정함 기준 초안이다. 이 저장소 기준으로 다시 써야 한다(범위는 별도 보고).
+- 10쪽 설명서·3분 영상 대본은 2026-12-17에 이 저장소(업무 바운더리 체크리스트) 기준으로 다시 썼다.
+  두 문서는 제출 양식이라 저장소 밖(`work/contest/drafts/`)에 있고, 저장소 안 문서는 README·SPEC·SPEC_NOTES뿐이다.
 - `ANTHROPIC_API_KEY`·`LANGSMITH_API_KEY`로 `run` 1회 실행해 `create_deep_agent` 호출과 `trace_url`을 확인.
-- 팀명·참가 등록 상태 확인(AIFactory 페이지 + Luma 두 곳) 후 `main`으로 합치고 푸시할지 결정.
+- 팀명·참가 등록 상태 확인(AIFactory 페이지 + Luma 두 곳). 저장소는 `main` 병합·푸시와 태그
+  `v2.0-submit`까지 끝났으므로, 남은 것은 등록 화면의 팀명과 문서 표지의 팀명이 같은지 확인하는 일이다.
